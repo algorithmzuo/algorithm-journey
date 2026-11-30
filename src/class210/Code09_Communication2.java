@@ -157,7 +157,7 @@ package class210;
 //}
 //
 //void merge(int l, int mid, int r) {
-//    ll preVal = arr[idx[l]];
+//    ll preVal = 0;
 //    int preNode = ++n;
 //    ll curVal;
 //    int curNode;
@@ -181,7 +181,7 @@ package class210;
 //            addEdge(preNode, idx[p2], 0, -c);
 //        }
 //    }
-//    preVal = arr[idx[mid]];
+//    preVal = 0;
 //    preNode = ++n;
 //    for (int p1 = mid, p2 = r; p2 > mid; p2--) {
 //        while (p1 >= l && arr[idx[p1]] > arr[idx[p2]]) {

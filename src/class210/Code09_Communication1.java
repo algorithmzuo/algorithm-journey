@@ -150,7 +150,7 @@ public class Code09_Communication1 {
 
 	public static void merge(int l, int mid, int r) {
 		// 只处理 左侧频段 <= 右侧频段 的连接
-		long preVal = arr[idx[l]];
+		long preVal = 0;
 		int preNode = ++n;
 		long curVal;
 		int curNode;
@@ -177,7 +177,7 @@ public class Code09_Communication1 {
 			}
 		}
 		// 只处理 左侧频段 > 右侧频段 的连接
-		preVal = arr[idx[mid]];
+		preVal = 0;
 		preNode = ++n;
 		for (int p1 = mid, p2 = r; p2 > mid; p2--) {
 			// 左侧频段 > 当前频段，左侧从右向左滑动，沿途生成虚点，优化建图
