@@ -167,9 +167,9 @@ package class210;
 //            curVal = arr[idx[p1]];
 //            curNode = ++n;
 //            c = curVal - preVal;
-//            addEdge(curNode, preNode, k, c);
+//            addEdge(curNode, preNode, INF, c);
 //            addEdge(preNode, curNode, 0, -c);
-//            addEdge(curNode, idx[p1] + k, 1, 0);
+//            addEdge(curNode, idx[p1] + k, INF, 0);
 //            addEdge(idx[p1] + k, curNode, 0, 0);
 //            preVal = curVal;
 //            preNode = curNode;
@@ -177,7 +177,7 @@ package class210;
 //        }
 //        if (p1 > l) {
 //            c = arr[idx[p2]] - preVal;
-//            addEdge(idx[p2], preNode, 1, c);
+//            addEdge(idx[p2], preNode, INF, c);
 //            addEdge(preNode, idx[p2], 0, -c);
 //        }
 //    }
@@ -188,9 +188,9 @@ package class210;
 //            curVal = arr[idx[p1]];
 //            curNode = ++n;
 //            c = preVal - curVal;
-//            addEdge(curNode, preNode, k, c);
+//            addEdge(curNode, preNode, INF, c);
 //            addEdge(preNode, curNode, 0, -c);
-//            addEdge(curNode, idx[p1] + k, 1, 0);
+//            addEdge(curNode, idx[p1] + k, INF, 0);
 //            addEdge(idx[p1] + k, curNode, 0, 0);
 //            preVal = curVal;
 //            preNode = curNode;
@@ -198,7 +198,7 @@ package class210;
 //        }
 //        if (p1 < mid) {
 //            c = preVal - arr[idx[p2]];
-//            addEdge(idx[p2], preNode, 1, c);
+//            addEdge(idx[p2], preNode, INF, c);
 //            addEdge(preNode, idx[p2], 0, -c);
 //        }
 //    }
