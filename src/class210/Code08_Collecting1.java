@@ -144,9 +144,8 @@ public class Code08_Collecting1 {
 				h[out] = h[i] - sum[i];
 				for (int e = head[out]; e > 0; e = nxt[e]) {
 					int v = to[e];
-					long c = cost[e];
 					if (weight[e] > 0) {
-						h[v] = Math.min(h[v], h[out] + c);
+						h[v] = Math.min(h[v], h[out]);
 					}
 				}
 			}
