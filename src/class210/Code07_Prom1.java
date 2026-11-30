@@ -152,28 +152,25 @@ public class Code07_Prom1 {
 	public static boolean check(double x) {
 		Arrays.fill(head, 1, n + 1, 0);
 		cntg = 1;
-		// 男生i的编号为i，女生i的编号为k + i，都是最多被选一次
+		// 男生i的编号为i，女生i的编号为k + i
 		for (int i = 1; i <= k; i++) {
 			addEdge(s, i, 1, 0);
 			addEdge(i, s, 0, 0);
 			addEdge(k + i, t, 1, 0);
 			addEdge(t, k + i, 0, 0);
 		}
-		// 男生i选女生j，只能配对一次，注意费用的设置，就是01分数规划
+		// 01分数规划的常见转化
 		for (int i = 1; i <= k; i++) {
 			for (int j = 1; j <= k; j++) {
-				// 方案得分至少为x，等价于，喜爱值之和 - x * 讨厌值之和 >= 0
-				// 男生i和女生j配对，对这个差值的贡献为c
-				// 正向边的费用取-c，转成用最小费用流求出最大的总贡献
+				// 男生i和女生j配对的贡献值 = 喜爱值 - 讨厌值 * x
+				// 贡献值取相反数，求出最大的贡献和
 				double c = a[i][j] - x * b[i][j];
 				addEdge(i, k + j, 1, -c);
 				addEdge(k + j, i, 0, c);
 			}
 		}
 		ssp(s, t);
-		// 任意男女都能配对，每人最多配对一次，所以最大流恰好为k
-		// 每次增广的流量都是1，所以恰好成功增广k次，最终选出k对舞伴
-		// -mincost是完整配对的最大总贡献，-mincost >= 0，说明存在得分至少为x的方案
+		// -mincost是最大贡献和
 		return -mincost >= 0;
 	}
 
