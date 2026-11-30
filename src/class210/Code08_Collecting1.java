@@ -110,16 +110,16 @@ public class Code08_Collecting1 {
 		cntg = 1;
 		addEdge(s, belong[1], k, 0);
 		addEdge(belong[1], s, 0, 0);
-		for (int i = 1; i <= sccCnt; i++) {
+		for (int i = 1, out = i + sccCnt; i <= sccCnt; i++, out++) {
 			// 第一个经过的人，拿走所有物品，收益为sum[i]
-			addEdge(i, i + sccCnt, 1, -sum[i]);
-			addEdge(i + sccCnt, i, 0, sum[i]);
+			addEdge(i, out, 1, -sum[i]);
+			addEdge(out, i, 0, sum[i]);
 			// 后续的人也可以经过，但是收益为0
-			addEdge(i, i + sccCnt, k - 1, 0);
-			addEdge(i + sccCnt, i, 0, 0);
+			addEdge(i, out, k - 1, 0);
+			addEdge(out, i, 0, 0);
 			// 每个人都可以在当前分量，选择结束行程
-			addEdge(i + sccCnt, t, k, 0);
-			addEdge(t, i + sccCnt, 0, 0);
+			addEdge(out, t, k, 0);
+			addEdge(t, out, 0, 0);
 		}
 		for (int i = 1; i <= m; i++) {
 			int u = belong[a[i]];
@@ -136,10 +136,10 @@ public class Code08_Collecting1 {
 	public static void init(int s) {
 		Arrays.fill(h, 1, n + 1, INF);
 		h[s] = h[belong[1]] = 0;
-		// 分量编号从大到小，对应拓扑序，讲解190讲了
-		// 分量的入点是i，出点是out
-		for (int i = sccCnt, out = sccCnt << 1; i >= 1; i--, out--) {
+		// 分量编号从大到小，对应拓扑序从前到后，讲解190讲了
+		for (int i = sccCnt, out = i + sccCnt; i >= 1; i--, out--) {
 			if (h[i] != INF) {
+				// 建图时费用已经转化，从入点到出点，收集物品的那条边，费用为-sum[i]
 				h[out] = h[i] - sum[i];
 				for (int e = head[out]; e > 0; e = nxt[e]) {
 					int v = to[e];

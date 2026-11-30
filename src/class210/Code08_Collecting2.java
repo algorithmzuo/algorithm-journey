@@ -112,13 +112,13 @@ package class210;
 //    cntg = 1;
 //    addEdge(s, belong[1], k, 0);
 //    addEdge(belong[1], s, 0, 0);
-//    for (int i = 1; i <= sccCnt; i++) {
-//        addEdge(i, i + sccCnt, 1, -sum[i]);
-//        addEdge(i + sccCnt, i, 0, sum[i]);
-//        addEdge(i, i + sccCnt, k - 1, 0);
-//        addEdge(i + sccCnt, i, 0, 0);
-//        addEdge(i + sccCnt, t, k, 0);
-//        addEdge(t, i + sccCnt, 0, 0);
+//    for (int i = 1, out = i + sccCnt; i <= sccCnt; i++, out++) {
+//        addEdge(i, out, 1, -sum[i]);
+//        addEdge(out, i, 0, sum[i]);
+//        addEdge(i, out, k - 1, 0);
+//        addEdge(out, i, 0, 0);
+//        addEdge(out, t, k, 0);
+//        addEdge(t, out, 0, 0);
 //    }
 //    for (int i = 1; i <= m; i++) {
 //        int u = belong[a[i]];
@@ -133,7 +133,7 @@ package class210;
 //void init(int s) {
 //    fill(h + 1, h + n + 1, INF);
 //    h[s] = h[belong[1]] = 0;
-//    for (int i = sccCnt, out = sccCnt << 1; i >= 1; i--, out--) {
+//    for (int i = sccCnt, out = i + sccCnt; i >= 1; i--, out--) {
 //        if (h[i] != INF) {
 //            h[out] = h[i] - sum[i];
 //            for (int e = head[out]; e > 0; e = nxt[e]) {
