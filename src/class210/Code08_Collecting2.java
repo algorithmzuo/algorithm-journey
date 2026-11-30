@@ -113,13 +113,12 @@ package class210;
 //    addEdge(s, belong[1], k, 0);
 //    addEdge(belong[1], s, 0, 0);
 //    for (int i = 1; i <= sccCnt; i++) {
-//        int out = i + sccCnt;
-//        addEdge(i, out, 1, -sum[i]);
-//        addEdge(out, i, 0, sum[i]);
-//        addEdge(i, out, k - 1, 0);
-//        addEdge(out, i, 0, 0);
-//        addEdge(out, t, k, 0);
-//        addEdge(t, out, 0, 0);
+//        addEdge(i, i + sccCnt, 1, -sum[i]);
+//        addEdge(i + sccCnt, i, 0, sum[i]);
+//        addEdge(i, i + sccCnt, k - 1, 0);
+//        addEdge(i + sccCnt, i, 0, 0);
+//        addEdge(i + sccCnt, t, k, 0);
+//        addEdge(t, i + sccCnt, 0, 0);
 //    }
 //    for (int i = 1; i <= m; i++) {
 //        int u = belong[a[i]];

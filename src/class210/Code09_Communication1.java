@@ -150,56 +150,52 @@ public class Code09_Communication1 {
 
 	public static void merge(int l, int mid, int r) {
 		// 建立 左侧频段 <= 右侧频段 的连接
-		long curVal = arr[idx[l]];
-		int curNode = ++n;
-		long newVal;
-		int newNode;
+		long preVal = arr[idx[l]];
+		int preNode = ++n;
+		long curVal;
+		int curNode;
 		long c;
 		for (int p1 = l, p2 = mid + 1; p2 <= r; p2++) {
 			while (p1 <= mid && arr[idx[p1]] <= arr[idx[p2]]) {
-				newVal = arr[idx[p1]];
-				if (newVal != curVal) {
-					newNode = ++n;
-					c = newVal - curVal;
-					addEdge(newNode, curNode, k, c);
-					addEdge(curNode, newNode, 0, -c);
-					curVal = newVal;
-					curNode = newNode;
-				}
+				curVal = arr[idx[p1]];
+				curNode = ++n;
+				c = curVal - preVal;
+				addEdge(curNode, preNode, k, c);
+				addEdge(preNode, curNode, 0, -c);
 				addEdge(curNode, idx[p1] + k, 1, 0);
 				addEdge(idx[p1] + k, curNode, 0, 0);
+				preVal = curVal;
+				preNode = curNode;
 				p1++;
 			}
-			// 左侧频段 <= 当前右侧频段的频段，真的存在这个部分，才去连边
+			// 左侧频段 <= 当前频段，真的存在这个部分，才去连边
 			if (p1 > l) {
-				c = arr[idx[p2]] - curVal;
-				addEdge(idx[p2], curNode, 1, c);
-				addEdge(curNode, idx[p2], 0, -c);
+				c = arr[idx[p2]] - preVal;
+				addEdge(idx[p2], preNode, 1, c);
+				addEdge(preNode, idx[p2], 0, -c);
 			}
 		}
 		// 建立 左侧频段 > 右侧频段 的连接
-		curVal = arr[idx[mid]];
-		curNode = ++n;
+		preVal = arr[idx[mid]];
+		preNode = ++n;
 		for (int p1 = mid, p2 = r; p2 > mid; p2--) {
 			while (p1 >= l && arr[idx[p1]] > arr[idx[p2]]) {
-				newVal = arr[idx[p1]];
-				if (newVal != curVal) {
-					newNode = ++n;
-					c = curVal - newVal;
-					addEdge(newNode, curNode, k, c);
-					addEdge(curNode, newNode, 0, -c);
-					curVal = newVal;
-					curNode = newNode;
-				}
+				curVal = arr[idx[p1]];
+				curNode = ++n;
+				c = preVal - curVal;
+				addEdge(curNode, preNode, k, c);
+				addEdge(preNode, curNode, 0, -c);
 				addEdge(curNode, idx[p1] + k, 1, 0);
 				addEdge(idx[p1] + k, curNode, 0, 0);
+				preVal = curVal;
+				preNode = curNode;
 				p1--;
 			}
-			// 左侧频段 > 当前右侧哨站的频段，真的存在这个部分，才去连边
+			// 左侧频段 > 当前频段，真的存在这个部分，才去连边
 			if (p1 < mid) {
-				c = curVal - arr[idx[p2]];
-				addEdge(idx[p2], curNode, 1, c);
-				addEdge(curNode, idx[p2], 0, -c);
+				c = preVal - arr[idx[p2]];
+				addEdge(idx[p2], preNode, 1, c);
+				addEdge(preNode, idx[p2], 0, -c);
 			}
 		}
 		// 归并
@@ -242,7 +238,7 @@ public class Code09_Communication1 {
 		int t = ++n;
 		cntg = 1;
 		// 节点i，代表哨站i做的选择，我要连接谁
-		// 节点i + k，代表哨站i提供的接收名额，谁可以连接我
+		// 节点i + k，代表哨站i提供的接收名额，谁来连接我
 		for (int i = 1; i <= k; i++) {
 			arr[i] = in.nextInt();
 			idx[i] = i;

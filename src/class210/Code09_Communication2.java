@@ -157,53 +157,49 @@ package class210;
 //}
 //
 //void merge(int l, int mid, int r) {
-//    ll curVal = arr[idx[l]];
-//    int curNode = ++n;
-//    ll newVal;
-//    int newNode;
+//    ll preVal = arr[idx[l]];
+//    int preNode = ++n;
+//    ll curVal;
+//    int curNode;
 //    ll c;
 //    for (int p1 = l, p2 = mid + 1; p2 <= r; p2++) {
 //        while (p1 <= mid && arr[idx[p1]] <= arr[idx[p2]]) {
-//            newVal = arr[idx[p1]];
-//            if (newVal != curVal) {
-//                newNode = ++n;
-//                c = newVal - curVal;
-//                addEdge(newNode, curNode, k, c);
-//                addEdge(curNode, newNode, 0, -c);
-//                curVal = newVal;
-//                curNode = newNode;
-//            }
+//            curVal = arr[idx[p1]];
+//            curNode = ++n;
+//            c = curVal - preVal;
+//            addEdge(curNode, preNode, k, c);
+//            addEdge(preNode, curNode, 0, -c);
 //            addEdge(curNode, idx[p1] + k, 1, 0);
 //            addEdge(idx[p1] + k, curNode, 0, 0);
+//            preVal = curVal;
+//            preNode = curNode;
 //            p1++;
 //        }
 //        if (p1 > l) {
-//            c = arr[idx[p2]] - curVal;
-//            addEdge(idx[p2], curNode, 1, c);
-//            addEdge(curNode, idx[p2], 0, -c);
+//            c = arr[idx[p2]] - preVal;
+//            addEdge(idx[p2], preNode, 1, c);
+//            addEdge(preNode, idx[p2], 0, -c);
 //        }
 //    }
-//    curVal = arr[idx[mid]];
-//    curNode = ++n;
+//    preVal = arr[idx[mid]];
+//    preNode = ++n;
 //    for (int p1 = mid, p2 = r; p2 > mid; p2--) {
 //        while (p1 >= l && arr[idx[p1]] > arr[idx[p2]]) {
-//            newVal = arr[idx[p1]];
-//            if (newVal != curVal) {
-//                newNode = ++n;
-//                c = curVal - newVal;
-//                addEdge(newNode, curNode, k, c);
-//                addEdge(curNode, newNode, 0, -c);
-//                curVal = newVal;
-//                curNode = newNode;
-//            }
+//            curVal = arr[idx[p1]];
+//            curNode = ++n;
+//            c = preVal - curVal;
+//            addEdge(curNode, preNode, k, c);
+//            addEdge(preNode, curNode, 0, -c);
 //            addEdge(curNode, idx[p1] + k, 1, 0);
 //            addEdge(idx[p1] + k, curNode, 0, 0);
+//            preVal = curVal;
+//            preNode = curNode;
 //            p1--;
 //        }
 //        if (p1 < mid) {
-//            c = curVal - arr[idx[p2]];
-//            addEdge(idx[p2], curNode, 1, c);
-//            addEdge(curNode, idx[p2], 0, -c);
+//            c = preVal - arr[idx[p2]];
+//            addEdge(idx[p2], preNode, 1, c);
+//            addEdge(preNode, idx[p2], 0, -c);
 //        }
 //    }
 //    int p1 = l, p2 = mid + 1, ti = 0;

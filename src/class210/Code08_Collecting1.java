@@ -111,16 +111,15 @@ public class Code08_Collecting1 {
 		addEdge(s, belong[1], k, 0);
 		addEdge(belong[1], s, 0, 0);
 		for (int i = 1; i <= sccCnt; i++) {
-			int out = i + sccCnt;
 			// 第一个经过的人，拿走所有物品，收益为sum[i]
-			addEdge(i, out, 1, -sum[i]);
-			addEdge(out, i, 0, sum[i]);
+			addEdge(i, i + sccCnt, 1, -sum[i]);
+			addEdge(i + sccCnt, i, 0, sum[i]);
 			// 后续的人也可以经过，但是收益为0
-			addEdge(i, out, k - 1, 0);
-			addEdge(out, i, 0, 0);
-			// 每个人都可以在当前分量结束行程
-			addEdge(out, t, k, 0);
-			addEdge(t, out, 0, 0);
+			addEdge(i, i + sccCnt, k - 1, 0);
+			addEdge(i + sccCnt, i, 0, 0);
+			// 每个人都可以在当前分量，选择结束行程
+			addEdge(i + sccCnt, t, k, 0);
+			addEdge(t, i + sccCnt, 0, 0);
 		}
 		for (int i = 1; i <= m; i++) {
 			int u = belong[a[i]];
