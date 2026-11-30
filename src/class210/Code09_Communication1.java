@@ -149,13 +149,14 @@ public class Code09_Communication1 {
 	}
 
 	public static void merge(int l, int mid, int r) {
-		// 建立 左侧频段 <= 右侧频段 的连接
+		// 只处理 左侧频段 <= 右侧频段 的连接
 		long preVal = arr[idx[l]];
 		int preNode = ++n;
 		long curVal;
 		int curNode;
 		long c;
 		for (int p1 = l, p2 = mid + 1; p2 <= r; p2++) {
+			// 左侧频段 <= 当前频段，左侧从左向右滑动，沿途生成虚点，优化建图
 			while (p1 <= mid && arr[idx[p1]] <= arr[idx[p2]]) {
 				curVal = arr[idx[p1]];
 				curNode = ++n;
@@ -175,10 +176,11 @@ public class Code09_Communication1 {
 				addEdge(preNode, idx[p2], 0, -c);
 			}
 		}
-		// 建立 左侧频段 > 右侧频段 的连接
+		// 只处理 左侧频段 > 右侧频段 的连接
 		preVal = arr[idx[mid]];
 		preNode = ++n;
 		for (int p1 = mid, p2 = r; p2 > mid; p2--) {
+			// 左侧频段 > 当前频段，左侧从右向左滑动，沿途生成虚点，优化建图
 			while (p1 >= l && arr[idx[p1]] > arr[idx[p2]]) {
 				curVal = arr[idx[p1]];
 				curNode = ++n;
