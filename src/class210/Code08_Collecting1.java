@@ -106,6 +106,7 @@ public class Code08_Collecting1 {
 	}
 
 	public static void condense(int s, int t) {
+		// 原图清空，复用链式前向星，建立费用流的图
 		Arrays.fill(head, 1, n + 1, 0);
 		cntg = 1;
 		addEdge(s, belong[1], k, 0);
