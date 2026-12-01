@@ -1,6 +1,6 @@
 package class211;
 
-// 士兵与旅行，java版
+// 士兵旅行，java版
 // 一共k个城市，m条双向道路，没有自环和重边，给定城市i初始士兵数a[i]
 // 每名士兵可以留在原城市，也可以沿一条道路走到相邻城市，最多移动一次
 // 希望移动结束后，每个城市i都恰好有b[i]个士兵，如果无解打印"NO"
@@ -18,7 +18,7 @@ import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 
-public class Code01_SoldierAndTraveling1 {
+public class Code01_SoldierTraveling1 {
 
 	public static int MAXN = 501;
 	public static int MAXM = 1001;
