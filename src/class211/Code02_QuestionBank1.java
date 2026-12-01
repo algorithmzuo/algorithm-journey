@@ -1,6 +1,6 @@
 package class211;
 
-// 试题库问题，java版
+// 试题库，java版
 // 一共k种题型，q道题目，希望出一份试卷，具体要求如下
 // 1，每种题型给定出现在试卷中的题目数量
 // 2，每道题目给定所属的题目类型，可能属于一种或多种题型
@@ -18,7 +18,7 @@ import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 
-public class Code02_ItemPool1 {
+public class Code02_QuestionBank1 {
 
 	public static int MAXN = 2001;
 	public static int MAXM = 30001;
