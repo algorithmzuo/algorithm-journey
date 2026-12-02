@@ -175,6 +175,7 @@ public class Code06_Lnds1 {
 
 	// 读写工具类
 	static class FastReader {
+
 		private final byte[] buffer = new byte[1 << 16];
 		private int ptr = 0, len = 0;
 		private final InputStream in;
@@ -210,6 +211,7 @@ public class Code06_Lnds1 {
 			}
 			return neg ? -val : val;
 		}
+
 	}
 
 }
