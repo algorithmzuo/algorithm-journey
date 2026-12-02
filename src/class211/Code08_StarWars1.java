@@ -138,7 +138,7 @@ public class Code08_StarWars1 {
 				l = mid;
 			}
 		}
-		return r;
+		return l;
 	}
 
 	public static void main(String[] args) throws Exception {
