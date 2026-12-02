@@ -138,7 +138,7 @@ public class Code06_Lnds1 {
 
 	// 第三问
 	// 原有容量1的基础上，首尾位置各增加k-1的容量，保留第二问的残量网络，转移边的容量仍为1
-	// 再次调用maxflow得到新增流量，要加上第二问已经得到的答案，才是第三问的答案
+	// 再次调用maxflow得到新增流量，注意要加上第二问的答案，才是第三问的答案
 	public static int compute3(int ans2, int k, int s, int t) {
 		addEdge(1, k + 1, k - 1);
 		addEdge(k + 1, 1, 0);
