@@ -134,12 +134,12 @@ public class Code04_Lizard1 {
 					// 每次从这根石柱起跳都消耗1点高度
 					addEdge(u, k + u, height[i][j]);
 					addEdge(k + u, u, 0);
-					// 满足逃走的条件，边用total作容量，足够所有蜥蜴通过
+					// 如果满足逃走的条件，边的容量设置为total，足够所有蜥蜴通过
 					if (i <= d || i + d > r || j <= d || j + d > c) {
 						addEdge(k + u, t, total);
 						addEdge(t, k + u, 0);
 					}
-					// 枚举落点，平面距离不超过d，从当前出点连向落点的入点
+					// 枚举可能的落点，平面距离要求 <= d，起点的出点连向落点的入点
 					for (int x = 1; x <= r; x++) {
 						for (int y = 1; y <= c; y++) {
 							int v = (x - 1) * c + y;
