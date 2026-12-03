@@ -1,14 +1,17 @@
 package class212;
 
-// 最长不下降子序列问题，java版
-// 给定长度为k的数组arr，下标1~k，打印以下三个问题的答案
-// 1，求最长不下降子序列的长度x
-// 2，每个位置最多使用一次，求最多能同时取出多少个长度为x的不同的不下降子序列
-// 3，位置1和位置k可以被不同子序列重复使用，其他位置仍然最多使用一次，
-//    求最多能同时取出多少个长度为x的不同的不下降子序列
-// 两个子序列只要有一个所选的下标不同，就算不同的子序列
-// 1 <= k <= 500
-// 测试链接 : https://www.luogu.com.cn/problem/P2766
+// 银行家，java版
+// 一共有b个箱子，给定数组coin，coin[i]表示i号箱子的初始金币数
+// 一共有k个客户，按编号从1到k依次到达，每个客户给定的数据如下
+// 数据格式 siz <给出siz个箱子的编号> need
+// 表示客户能使用的箱子数量，这些箱子的编号，这个客户的取款需求
+// 客户能在这些箱子中取款，金币充足则取走need枚，不充足则取走全部剩余
+// 每个客户离开前，可以在这些箱子之间任意分配剩余金币
+// 求所有客户取走的金币总数最大是多少，题目保证答案不超过100000
+// 1 <= b <= 2500
+// 1 <= k <= 600
+// 0 <= 初始金币数、取款需求 <= 10000 
+// 测试链接 : https://www.luogu.com.cn/problem/P4638
 // 提交以下的code，提交时请把类名改成"Main"，可以通过所有测试用例
 
 import java.io.IOException;
@@ -16,16 +19,16 @@ import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 
-public class Code02_Lnds1 {
+public class Code03_Banker1 {
 
-	public static int MAXK = 501;
-	public static int MAXN = 2001;
-	public static int MAXM = 100001;
+	public static int MAXB = 3001;
+	public static int MAXN = 701;
+	public static int MAXM = 2000001;
 	public static int INF = 1 << 30;
 	public static int n;
 
-	public static int[] arr = new int[MAXK];
-	public static int[] dp = new int[MAXK];
+	public static int[] coin = new int[MAXB];
+	public static int[] lastCustomer = new int[MAXB];
 
 	public static int[] head = new int[MAXN];
 	public static int[] nxt = new int[MAXM << 1];
@@ -95,80 +98,41 @@ public class Code02_Lnds1 {
 		return flow;
 	}
 
-	// 第一问
-	public static int compute1(int k) {
-		int ans = 0;
-		for (int i = 1; i <= k; i++) {
-			dp[i] = 1;
-			for (int j = 1; j < i; j++) {
-				if (arr[j] <= arr[i]) {
-					dp[i] = Math.max(dp[i], dp[j] + 1);
-				}
-			}
-			ans = Math.max(ans, dp[i]);
-		}
-		return ans;
-	}
-
-	// 第二问
-	public static int compute2(int x, int k, int s, int t) {
-		for (int i = 1; i <= k; i++) {
-			// 每个位置最多使用一次
-			addEdge(i, k + i, 1);
-			addEdge(k + i, i, 0);
-			// 起止边的容量给k，位置的使用次数统一由拆点边限制
-			if (dp[i] == 1) {
-				addEdge(s, i, k);
-				addEdge(i, s, 0);
-			}
-			if (dp[i] == x) {
-				addEdge(k + i, t, k);
-				addEdge(t, k + i, 0);
-			}
-			// 从上一层的位置j接到当前位置i，保留所有可能的最优转移
-			for (int j = 1; j < i; j++) {
-				if (arr[j] <= arr[i] && dp[j] + 1 == dp[i]) {
-					addEdge(k + j, i, 1);
-					addEdge(i, k + j, 0);
-				}
-			}
-		}
-		return (int) maxflow(s, t);
-	}
-
-	// 第三问
-	// 原有容量1的基础上，首尾位置各增加k-1的容量，保留第二问的残量网络，转移边的容量仍为1
-	// 再次调用maxflow得到新增流量，注意要加上第二问的答案，才是第三问的答案
-	public static int compute3(int ans2, int k, int s, int t) {
-		addEdge(1, k + 1, k - 1);
-		addEdge(k + 1, 1, 0);
-		addEdge(k, k + k, k - 1);
-		addEdge(k + k, k, 0);
-		return (int) maxflow(s, t) + ans2;
-	}
-
 	public static void main(String[] args) throws Exception {
 		FastReader in = new FastReader(System.in);
 		PrintWriter out = new PrintWriter(new OutputStreamWriter(System.out));
+		int b = in.nextInt();
 		int k = in.nextInt();
-		for (int i = 1; i <= k; i++) {
-			arr[i] = in.nextInt();
+		n = k;
+		int s = ++n;
+		int t = ++n;
+		cntg = 1;
+		for (int i = 1; i <= b; i++) {
+			coin[i] = in.nextInt();
 		}
-		int ans1, ans2, ans3;
-		ans1 = compute1(k);
-		if (ans1 == 1) {
-			ans2 = ans3 = k;
-		} else {
-			n = k << 1;
-			int s = ++n;
-			int t = ++n;
-			cntg = 1;
-			ans2 = compute2(ans1, k, s, t);
-			ans3 = compute3(ans2, k, s, t);
+		for (int i = 1, siz, box, need; i <= k; i++) {
+			siz = in.nextInt();
+			for (int j = 1; j <= siz; j++) {
+				box = in.nextInt();
+				if (lastCustomer[box] == 0) {
+					// 第一次使用这个箱子，初始金币都可以流入当前客户节点
+					addEdge(s, i, coin[box]);
+					addEdge(i, s, 0);
+				} else {
+					// 上一位使用这个箱子的客户，可能把其他箱子的金币也移入了这个箱子
+					// 总之留在这个箱子里的任意数量的金币都可以由之前客户传给当前客户
+					addEdge(lastCustomer[box], i, INF);
+					addEdge(i, lastCustomer[box], 0);
+				}
+				// 当前客户成为最近一次使用这个箱子的人
+				lastCustomer[box] = i;
+			}
+			// 连向汇点的边，容量根据当前客户的需求进行设置
+			need = in.nextInt();
+			addEdge(i, t, need);
+			addEdge(t, i, 0);
 		}
-		out.println(ans1);
-		out.println(ans2);
-		out.println(ans3);
+		out.println(maxflow(s, t));
 		out.flush();
 		out.close();
 	}
