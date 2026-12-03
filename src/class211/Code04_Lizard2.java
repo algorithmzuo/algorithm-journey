@@ -129,7 +129,7 @@ package class211;
 //                addEdge(u, k + u, height[i][j]);
 //                addEdge(k + u, u, 0);
 //                if (i <= d || i + d > r || j <= d || j + d > c) {
-//                    addEdge(k + u, t, total);
+//                    addEdge(k + u, t, INF);
 //                    addEdge(t, k + u, 0);
 //                }
 //                for (int x = 1; x <= r; x++) {
@@ -137,7 +137,7 @@ package class211;
 //                        int v = (x - 1) * c + y;
 //                        int dist = (x - i) * (x - i) + (y - j) * (y - j);
 //                        if (u != v && height[x][y] > 0 && dist <= d * d) {
-//                            addEdge(k + u, v, total);
+//                            addEdge(k + u, v, INF);
 //                            addEdge(v, k + u, 0);
 //                        }
 //                    }
