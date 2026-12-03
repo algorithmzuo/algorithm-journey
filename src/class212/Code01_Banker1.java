@@ -120,7 +120,7 @@ public class Code01_Banker1 {
 					addEdge(i, s, 0);
 				} else {
 					// 上一位使用这个箱子的客户，可能把其他箱子的金币也移入了这个箱子
-					// 总之，留在这个箱子里的金币都可以传给当前客户，所以边的容量为INF
+					// 总之留在这个箱子里的任意数量的金币都可以由之前客户传给当前客户
 					addEdge(lastCustomer[box], i, INF);
 					addEdge(i, lastCustomer[box], 0);
 				}
