@@ -95,13 +95,13 @@ public class Code05_NetworkThroughput1 {
 	}
 
 	public static long maxflow(int s, int t) {
-		long ans = 0;
+		long flow = 0;
 		bfs(s);
 		while (dis[t] != n) {
-			ans += dfs(s, INF, t);
+			flow += dfs(s, INF, t);
 			bfs(s);
 		}
-		return ans;
+		return flow;
 	}
 
 	public static void dijkstra(int s, int k) {

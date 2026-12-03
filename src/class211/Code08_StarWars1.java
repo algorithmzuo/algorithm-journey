@@ -90,13 +90,13 @@ public class Code08_StarWars1 {
 	}
 
 	public static double maxflow(int s, int t) {
-		double ans = 0;
+		double flow = 0;
 		bfs(s);
 		while (dis[t] != n) {
-			ans += dfs(s, INF, t);
+			flow += dfs(s, INF, t);
 			bfs(s);
 		}
-		return ans;
+		return flow;
 	}
 
 	// 检查能否在x秒内摧毁所有机甲，sum为所有机甲的初始装甲值之和
