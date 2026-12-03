@@ -22,7 +22,7 @@ public class Code02_QuestionBank1 {
 
 	public static int MAXN = 2001;
 	public static int MAXM = 30001;
-	public static long INF = 1L << 60;
+	public static int INF = 1 << 30;
 	public static int n;
 
 	public static int[] head = new int[MAXN];
@@ -63,17 +63,17 @@ public class Code02_QuestionBank1 {
 		}
 	}
 
-	public static long dfs(int u, long rest, int t) {
+	public static int dfs(int u, int rest, int t) {
 		if (u == t) {
 			return rest;
 		}
-		long flow = 0;
+		int flow = 0;
 		for (int e = cur[u]; e > 0 && rest > 0; e = nxt[e]) {
 			cur[u] = e;
 			int v = to[e];
 			int lim = limit[e];
 			if (dis[u] + 1 == dis[v] && lim > 0) {
-				long k = dfs(v, Math.min(rest, lim), t);
+				int k = dfs(v, Math.min(rest, lim), t);
 				flow += k;
 				rest -= k;
 				limit[e] -= k;
@@ -83,14 +83,14 @@ public class Code02_QuestionBank1 {
 		return flow;
 	}
 
-	public static long maxflow(int s, int t) {
-		long ans = 0;
+	public static int maxflow(int s, int t) {
+		int flow = 0;
 		bfs(s);
 		while (dis[t] != n) {
-			ans += dfs(s, INF, t);
+			flow += dfs(s, INF, t);
 			bfs(s);
 		}
-		return ans;
+		return flow;
 	}
 
 	public static void main(String[] args) throws Exception {
@@ -102,7 +102,7 @@ public class Code02_QuestionBank1 {
 		int s = ++n;
 		int t = ++n;
 		cntg = 1;
-		long sum = 0;
+		int sum = 0;
 		for (int i = 1, need; i <= k; i++) {
 			need = in.nextInt();
 			sum += need;
