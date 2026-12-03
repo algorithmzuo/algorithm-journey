@@ -126,7 +126,8 @@ public class Code02_Home1 {
 		for (int i = 1; i <= p; i++) {
 			curNode[i] = i;
 		}
-		int flow = 0, day = 0;
+		int flow = 0;
+		int day = 0;
 		while (flow < k) {
 			day++;
 			// 每过一天，当前状态变成之前状态
@@ -136,7 +137,7 @@ public class Code02_Home1 {
 			// 每个太空站获得新状态，在太空站等一天的人，从之前状态流入当前状态
 			for (int i = 1; i <= p; i++) {
 				curNode[i] = ++n;
-				addEdge(preNode[i], curNode[i], k);
+				addEdge(preNode[i], curNode[i], INF);
 				addEdge(curNode[i], preNode[i], 0);
 			}
 			// 枚举每艘飞船，第day天，飞船从source飞到target
@@ -146,7 +147,7 @@ public class Code02_Home1 {
 				// 已经到达月球，或者去往地球，这一步都不需要走
 				if (source != moon && target != earth) {
 					// 从上一时刻的出发站，飞到当前时刻的到达站
-					addEdge(preNode[source], curNode[target], Math.min(cap[i], k));
+					addEdge(preNode[source], curNode[target], cap[i]);
 					addEdge(curNode[target], preNode[source], 0);
 				}
 			}
@@ -168,6 +169,8 @@ public class Code02_Home1 {
 		}
 		for (int i = 1; i <= m; i++) {
 			cap[i] = in.nextInt();
+			// 一共k人，载客上限大于k无意义，限制一下也能避免溢出风险
+			cap[i] = Math.min(cap[i], k);
 			siz[i] = in.nextInt();
 			for (int j = 1; j <= siz[i]; j++) {
 				route[i][j] = in.nextInt();
