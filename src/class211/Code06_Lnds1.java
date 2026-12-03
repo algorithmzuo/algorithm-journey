@@ -1,4 +1,4 @@
-package class212;
+package class211;
 
 // 最长不下降子序列问题，java版
 // 给定长度为k的数组arr，下标1~k，打印以下三个问题的答案
@@ -16,7 +16,7 @@ import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 
-public class Code01_Lnds1 {
+public class Code06_Lnds1 {
 
 	public static int MAXK = 501;
 	public static int MAXN = 2001;

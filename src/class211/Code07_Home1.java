@@ -1,4 +1,4 @@
-package class212;
+package class211;
 
 // 家园，java版
 // 地球站点编号为0，月球站点编号为-1，地月之间有p个太空站点，编号1~p
@@ -17,7 +17,7 @@ import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 
-public class Code02_Home1 {
+public class Code07_Home1 {
 
 	public static int MAXT = 31;
 	public static int MAXN = 20001;

@@ -1,4 +1,4 @@
-package class211;
+package class212;
 
 // 秘密挤奶机，java版
 // 一共有n个区域，m条双向道路，给定每条道路的两个端点和长度
@@ -20,7 +20,7 @@ import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.util.Arrays;
 
-public class Code06_SecretMilkingMachine1 {
+public class Code01_SecretMilkingMachine1 {
 
 	public static int MAXN = 301;
 	public static int MAXM = 100001;

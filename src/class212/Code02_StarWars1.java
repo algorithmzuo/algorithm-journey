@@ -1,4 +1,4 @@
-package class211;
+package class212;
 
 // 星际战争，java版
 // 一共有k个机甲，m件武器，机甲j的初始装甲值为a[j]，武器i的攻击力为b[i]
@@ -19,7 +19,7 @@ import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.util.Arrays;
 
-public class Code07_StarWars1 {
+public class Code02_StarWars1 {
 
 	public static int MAXK = 51;
 	public static int MAXN = 201;
