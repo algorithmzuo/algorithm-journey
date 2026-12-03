@@ -34,14 +34,12 @@ public class Code05_NetworkThroughput1 {
 	public static long[] dist = new long[MAXN];
 	public static boolean[] vis = new boolean[MAXN];
 
-	// 网络流建图
 	public static int[] head = new int[MAXN];
 	public static int[] nxt = new int[MAXM << 1];
 	public static int[] to = new int[MAXM << 1];
 	public static long[] limit = new long[MAXM << 1];
 	public static int cntg;
 
-	// 最大流
 	public static int[] dis = new int[MAXN];
 	public static int[] que = new int[MAXN];
 	public static int[] cur = new int[MAXN];
