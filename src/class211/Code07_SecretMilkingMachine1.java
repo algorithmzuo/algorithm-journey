@@ -24,7 +24,7 @@ public class Code07_SecretMilkingMachine1 {
 
 	public static int MAXN = 301;
 	public static int MAXM = 100001;
-	public static long INF = 1L << 60;
+	public static int INF = 1 << 30;
 	public static int n, m, k;
 
 	public static int[] a = new int[MAXM];
@@ -69,17 +69,17 @@ public class Code07_SecretMilkingMachine1 {
 		}
 	}
 
-	public static long dfs(int u, long rest, int t) {
+	public static int dfs(int u, int rest, int t) {
 		if (u == t) {
 			return rest;
 		}
-		long flow = 0;
+		int flow = 0;
 		for (int e = cur[u]; e > 0 && rest > 0; e = nxt[e]) {
 			cur[u] = e;
 			int v = to[e];
 			int lim = limit[e];
 			if (dis[u] + 1 == dis[v] && lim > 0) {
-				long k = dfs(v, Math.min(rest, lim), t);
+				int k = dfs(v, Math.min(rest, lim), t);
 				flow += k;
 				rest -= k;
 				limit[e] -= k;
@@ -89,14 +89,14 @@ public class Code07_SecretMilkingMachine1 {
 		return flow;
 	}
 
-	public static long maxflow(int s, int t) {
-		long ans = 0;
+	public static int maxflow(int s, int t) {
+		int flow = 0;
 		bfs(s);
 		while (dis[t] != n) {
-			ans += dfs(s, INF, t);
+			flow += dfs(s, INF, t);
 			bfs(s);
 		}
-		return ans;
+		return flow;
 	}
 
 	// 只走长度<=x的道路，查看能否找到至少k条不共用道路的路线

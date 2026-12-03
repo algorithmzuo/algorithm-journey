@@ -97,13 +97,13 @@ public class Code02_Home1 {
 	}
 
 	public static int maxflow(int s, int t) {
-		int ans = 0;
+		int flow = 0;
 		bfs(s);
 		while (dis[t] != n) {
-			ans += dfs(s, INF, t);
+			flow += dfs(s, INF, t);
 			bfs(s);
 		}
-		return ans;
+		return flow;
 	}
 
 	public static int find(int x) {
