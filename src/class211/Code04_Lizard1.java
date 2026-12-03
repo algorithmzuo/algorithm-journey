@@ -108,13 +108,14 @@ public class Code04_Lizard1 {
 		int t = ++n;
 		cntg = 1;
 		// 第一张图给出石柱高度
+		char cha;
 		for (int i = 1; i <= r; i++) {
 			for (int j = 1; j <= c; j++) {
-				height[i][j] = in.nextChar() - '0';
+				cha = in.nextChar();
+				height[i][j] = cha - '0';
 			}
 		}
 		int total = 0;
-		char cha;
 		// 第二张图给出蜥蜴位置
 		for (int i = 1; i <= r; i++) {
 			for (int j = 1; j <= c; j++) {

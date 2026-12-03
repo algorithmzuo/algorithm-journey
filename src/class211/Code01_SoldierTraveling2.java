@@ -20,7 +20,7 @@ package class211;
 //
 //const int MAXN = 501;
 //const int MAXM = 1001;
-//const int INF = 1 << 30;
+//int INF = 1 << 30;
 //int n;
 //
 //int arr[MAXN];
