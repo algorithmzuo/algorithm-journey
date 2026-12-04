@@ -112,11 +112,11 @@ package class211;
 //        addEdge(i, k + i, 1);
 //        addEdge(k + i, i, 0);
 //        if (dp[i] == 1) {
-//            addEdge(s, i, k);
+//            addEdge(s, i, INF);
 //            addEdge(i, s, 0);
 //        }
 //        if (dp[i] == x) {
-//            addEdge(k + i, t, k);
+//            addEdge(k + i, t, INF);
 //            addEdge(t, k + i, 0);
 //        }
 //        for (int j = 1; j < i; j++) {
@@ -130,9 +130,9 @@ package class211;
 //}
 //
 //int compute3(int ans2, int k, int s, int t) {
-//    addEdge(1, k + 1, k - 1);
+//    addEdge(1, k + 1, INF);
 //    addEdge(k + 1, 1, 0);
-//    addEdge(k, k + k, k - 1);
+//    addEdge(k, k + k, INF);
 //    addEdge(k + k, k, 0);
 //    return (int) maxflow(s, t) + ans2;
 //}

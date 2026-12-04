@@ -113,16 +113,17 @@ public class Code06_Lnds1 {
 	// 第二问
 	public static int compute2(int x, int k, int s, int t) {
 		for (int i = 1; i <= k; i++) {
-			// 每个位置最多使用一次
+			// 每个位置最多使用一次，通过拆点边进行设置
 			addEdge(i, k + i, 1);
 			addEdge(k + i, i, 0);
-			// 起止边的容量给k，位置的使用次数统一由拆点边限制
+			// 源点连向起点的入点，可以没有容量限制
 			if (dp[i] == 1) {
-				addEdge(s, i, k);
+				addEdge(s, i, INF);
 				addEdge(i, s, 0);
 			}
+			// 终点的出点连向汇点，可以没有容量限制
 			if (dp[i] == x) {
-				addEdge(k + i, t, k);
+				addEdge(k + i, t, INF);
 				addEdge(t, k + i, 0);
 			}
 			// 从上一层的位置j接到当前位置i，保留所有可能的最优转移
@@ -137,12 +138,12 @@ public class Code06_Lnds1 {
 	}
 
 	// 第三问
-	// 原有容量1的基础上，首尾位置各增加k-1的容量，保留第二问的残量网络，转移边的容量仍为1
-	// 再次调用maxflow得到新增流量，注意要加上第二问的答案，才是第三问的答案
+	// 保留第二问的残量网络，位置1和位置k不再有限制，所以拆点边增加容量
+	// 再次调用maxflow得到新增流量，加上第二问的答案，得到第三问的答案
 	public static int compute3(int ans2, int k, int s, int t) {
-		addEdge(1, k + 1, k - 1);
+		addEdge(1, k + 1, INF);
 		addEdge(k + 1, 1, 0);
-		addEdge(k, k + k, k - 1);
+		addEdge(k, k + k, INF);
 		addEdge(k + k, k, 0);
 		return (int) maxflow(s, t) + ans2;
 	}
