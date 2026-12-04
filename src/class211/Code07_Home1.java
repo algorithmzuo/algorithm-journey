@@ -180,7 +180,8 @@ public class Code07_Home1 {
 				if (route[i][j] == -1) {
 					route[i][j] = p + 2;
 				}
-				// 航线是环，所以站点之间可以相互到达
+				// 载客上限 > 0，才算有效航线
+				// 因为航线是环，所以站点之间可以相互到达，各自的集合都进行合并
 				if (cap[i] > 0) {
 					fa[find(route[i][j])] = find(route[i][1]);
 				}
