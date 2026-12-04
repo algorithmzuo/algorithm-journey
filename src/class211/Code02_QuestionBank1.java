@@ -2,7 +2,7 @@ package class211;
 
 // 试题库，java版
 // 一共k种题型，q道题目，希望出一份试卷，具体要求如下
-// 1，每种题型给定出现在试卷中的题目数量
+// 1，每种题型都要恰好选够给定的题目数量
 // 2，每道题目给定所属的题目类型，可能属于一种或多种题型
 // 3，任何题目如果选入试卷，只能计入其中一种题型
 // 如果无解打印"No Solution!"，如果有解，输出k行
@@ -98,6 +98,7 @@ public class Code02_QuestionBank1 {
 		PrintWriter out = new PrintWriter(new OutputStreamWriter(System.out));
 		int k = in.nextInt();
 		int q = in.nextInt();
+		// 题型i的节点编号为i，题目i的节点编号为i + k
 		n = k + q;
 		int s = ++n;
 		int t = ++n;
@@ -111,14 +112,15 @@ public class Code02_QuestionBank1 {
 		}
 		for (int i = 1, p; i <= q; i++) {
 			// 每道题目最多选用一次，所以题目节点到汇点的容量为1
-			addEdge(k + i, t, 1);
-			addEdge(t, k + i, 0);
+			addEdge(i + k, t, 1);
+			addEdge(t, i + k, 0);
 			// 第i道题目属于p种题型
 			p = in.nextInt();
 			for (int j = 1, u; j <= p; j++) {
 				u = in.nextInt();
-				addEdge(u, k + i, 1);
-				addEdge(k + i, u, 0);
+				// 题型u连向题目i，表示题目i计入题型u
+				addEdge(u, i + k, 1);
+				addEdge(i + k, u, 0);
 			}
 		}
 		// 最大流达到总需求，说明每种题型都恰好选够
@@ -130,8 +132,8 @@ public class Code02_QuestionBank1 {
 				for (int e = head[i]; e > 0; e = nxt[e]) {
 					int v = to[e];
 					int problem = v - k;
-					// 题号为1到q，反向边残量为1，说明这道题最终分给了题型i
-					if (problem >= 1 && problem <= q && limit[e ^ 1] == 1) {
+					// 题号为1到q，反向边剩余容量 > 0，说明这道题最终分给了题型i
+					if (problem >= 1 && problem <= q && limit[e ^ 1] > 0) {
 						out.print(problem + " ");
 					}
 				}

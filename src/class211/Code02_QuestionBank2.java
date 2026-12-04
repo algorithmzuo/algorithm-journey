@@ -2,7 +2,7 @@ package class211;
 
 // 试题库，C++版
 // 一共k种题型，q道题目，希望出一份试卷，具体要求如下
-// 1，每种题型给定出现在试卷中的题目数量
+// 1，每种题型都要恰好选够给定的题目数量
 // 2，每道题目给定所属的题目类型，可能属于一种或多种题型
 // 3，任何题目如果选入试卷，只能计入其中一种题型
 // 如果无解打印"No Solution!"，如果有解，输出k行
@@ -108,13 +108,13 @@ package class211;
 //        addEdge(i, s, 0);
 //    }
 //    for (int i = 1, p; i <= q; i++) {
-//        addEdge(k + i, t, 1);
-//        addEdge(t, k + i, 0);
+//        addEdge(i + k, t, 1);
+//        addEdge(t, i + k, 0);
 //        cin >> p;
 //        for (int j = 1, u; j <= p; j++) {
 //            cin >> u;
-//            addEdge(u, k + i, 1);
-//            addEdge(k + i, u, 0);
+//            addEdge(u, i + k, 1);
+//            addEdge(i + k, u, 0);
 //        }
 //    }
 //    if (maxflow(s, t) != sum) {
@@ -125,7 +125,7 @@ package class211;
 //            for (int e = head[i]; e > 0; e = nxt[e]) {
 //                int v = to[e];
 //                int problem = v - k;
-//                if (problem >= 1 && problem <= q && limit[e ^ 1] == 1) {
+//                if (problem >= 1 && problem <= q && limit[e ^ 1] > 0) {
 //                    cout << problem << ' ';
 //                }
 //            }
