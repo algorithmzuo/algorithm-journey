@@ -4,7 +4,7 @@ package class211;
 // 一共k种题型，q道题目，希望出一份试卷，具体要求如下
 // 1，每种题型都要恰好选够给定的题目数量
 // 2，每道题目给定所属的题目类型，可能属于一种或多种题型
-// 3，任何题目如果选入试卷，只能计入其中一种题型
+// 3，每道题目如果选用，在试卷中不能重复出现，并且只计入一种题型
 // 如果无解打印"No Solution!"，如果有解，输出k行
 // 第i行的打印为 "i: <打印题型i的题目编号，编号之间用空格分隔>"
 // 如果有多个满足要求的方案，只要输出一个方案
@@ -107,6 +107,7 @@ public class Code02_QuestionBank1 {
 		for (int i = 1, need; i <= k; i++) {
 			need = in.nextInt();
 			sum += need;
+			// 源点连向题型，容量need，表示该题型的题目数量最大为need
 			addEdge(s, i, need);
 			addEdge(i, s, 0);
 		}
@@ -132,7 +133,7 @@ public class Code02_QuestionBank1 {
 				for (int e = head[i]; e > 0; e = nxt[e]) {
 					int v = to[e];
 					int problem = v - k;
-					// 题号为1到q，反向边剩余容量 > 0，说明这道题最终分给了题型i
+					// 题号范围合法，反向边剩余容量 > 0，说明这道题计入了题型i
 					if (problem >= 1 && problem <= q && limit[e ^ 1] > 0) {
 						out.print(problem + " ");
 					}
