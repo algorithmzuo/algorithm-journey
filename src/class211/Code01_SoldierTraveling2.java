@@ -94,12 +94,13 @@ package class211;
 //    return flow;
 //}
 //
-//void getAns(int k, int s, int t) {
-//    for (int i = 1; i <= k; i++) {
-//        for (int e = head[i]; e > 0; e = nxt[e]) {
+//void getAns(int k) {
+//    for (int source = 1; source <= k; source++) {
+//        for (int e = head[source]; e > 0; e = nxt[e]) {
 //            int v = to[e];
-//            if (k < v && v != s && v != t) {
-//                ans[i][v - k] = limit[e ^ 1];
+//            int target = v - k;
+//            if (target >= 1 && target <= k) {
+//                ans[source][target] = limit[e ^ 1];
 //            }
 //        }
 //    }
@@ -140,7 +141,7 @@ package class211;
 //    if (suma != sumb || maxflow(s, t) != suma) {
 //        cout << "NO" << '\n';
 //    } else {
-//        getAns(k, s, t);
+//        getAns(k);
 //        cout << "YES" << '\n';
 //        for (int i = 1; i <= k; i++) {
 //            for (int j = 1; j <= k; j++) {

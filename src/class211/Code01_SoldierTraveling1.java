@@ -96,12 +96,15 @@ public class Code01_SoldierTraveling1 {
 		return flow;
 	}
 
-	public static void getAns(int k, int s, int t) {
-		for (int i = 1; i <= k; i++) {
-			for (int e = head[i]; e > 0; e = nxt[e]) {
+	public static void getAns(int k) {
+		for (int source = 1; source <= k; source++) {
+			for (int e = head[source]; e > 0; e = nxt[e]) {
 				int v = to[e];
-				if (k < v && v != s && v != t) {
-					ans[i][v - k] = limit[e ^ 1];
+				int target = v - k;
+				if (target >= 1 && target <= k) {
+					// 如果条件成立，说明v是城市target移动后的状态节点
+					// 反向边的剩余容量等于正向边的实际流量，即移动人数
+					ans[source][target] = limit[e ^ 1];
 				}
 			}
 		}
@@ -112,6 +115,7 @@ public class Code01_SoldierTraveling1 {
 		PrintWriter out = new PrintWriter(new OutputStreamWriter(System.out));
 		int k = in.nextInt();
 		int m = in.nextInt();
+		// 城市i移动前的状态节点为i，移动后的状态节点为i + k
 		n = k << 1;
 		int s = ++n;
 		int t = ++n;
@@ -120,8 +124,10 @@ public class Code01_SoldierTraveling1 {
 		for (int i = 1; i <= k; i++) {
 			arr[i] = in.nextInt();
 			suma += arr[i];
+			// 源点连向移动前，代表初始人数
 			addEdge(s, i, arr[i]);
 			addEdge(i, s, 0);
+			// 移动前连向移动后，代表士兵不移动
 			addEdge(i, i + k, arr[i]);
 			addEdge(i + k, i, 0);
 		}
@@ -129,21 +135,25 @@ public class Code01_SoldierTraveling1 {
 		for (int i = 1, b; i <= k; i++) {
 			b = in.nextInt();
 			sumb += b;
+			// 移动后连向汇点，代表最终目标
 			addEdge(i + k, t, b);
 			addEdge(t, i + k, 0);
 		}
 		for (int i = 1, u, v; i <= m; i++) {
 			u = in.nextInt();
 			v = in.nextInt();
+			// 城市u移动前连向城市v移动后，代表士兵从u到v移动
 			addEdge(u, v + k, arr[u]);
 			addEdge(v + k, u, 0);
+			// 城市v移动前连向城市u移动后，代表士兵从v到u移动
 			addEdge(v, u + k, arr[v]);
 			addEdge(u + k, v, 0);
 		}
+		// 源点到汇点每通过1的流量，代表某个城市的最终状态，成功获得了一个士兵
 		if (suma != sumb || maxflow(s, t) != suma) {
 			out.println("NO");
 		} else {
-			getAns(k, s, t);
+			getAns(k);
 			out.println("YES");
 			for (int i = 1; i <= k; i++) {
 				for (int j = 1; j <= k; j++) {
