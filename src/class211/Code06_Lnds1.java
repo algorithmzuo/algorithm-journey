@@ -116,20 +116,20 @@ public class Code06_Lnds1 {
 			// 每个位置最多使用一次，通过拆点边进行设置
 			addEdge(i, k + i, 1);
 			addEdge(k + i, i, 0);
-			// 源点连向起点的入点，可以没有容量限制
+			// 源点连向起点的入点，没有容量限制
 			if (dp[i] == 1) {
 				addEdge(s, i, INF);
 				addEdge(i, s, 0);
 			}
-			// 终点的出点连向汇点，可以没有容量限制
+			// 终点的出点连向汇点，没有容量限制
 			if (dp[i] == x) {
 				addEdge(k + i, t, INF);
 				addEdge(t, k + i, 0);
 			}
-			// 从上一层的位置j接到当前位置i，保留所有可能的最优转移
+			// 之前位置的出点，连向当前位置的入点，没有容量限制
 			for (int j = 1; j < i; j++) {
 				if (arr[j] <= arr[i] && dp[j] + 1 == dp[i]) {
-					addEdge(k + j, i, 1);
+					addEdge(k + j, i, INF);
 					addEdge(i, k + j, 0);
 				}
 			}
@@ -140,12 +140,27 @@ public class Code06_Lnds1 {
 	// 第三问
 	// 保留第二问的残量网络，位置1和位置k不再有限制，所以拆点边增加容量
 	// 再次调用maxflow得到新增流量，加上第二问的答案，得到第三问的答案
-	public static int compute3(int ans2, int k, int s, int t) {
-		addEdge(1, k + 1, INF);
-		addEdge(k + 1, 1, 0);
-		addEdge(k, k + k, INF);
-		addEdge(k + k, k, 0);
-		return (int) maxflow(s, t) + ans2;
+	// 特别注意的情况，课上已经分析
+	public static int compute3(int ans1, int ans2, int k, int s, int t) {
+		if (ans1 >= 3 || arr[1] > arr[k]) {
+			// 如果最大长度 >= 3，那么答案也一定使用中间位置
+			// 如果最大长度 == 2，并且 arr[1] > arr[k]，那么构成答案，一定使用中间位置
+			// 这两种情况，都直接计算增量最大流即可，因为中间位置的限制，已经通过拆点边完成
+			addEdge(1, k + 1, INF);
+			addEdge(k + 1, 1, 0);
+			addEdge(k, k + k, INF);
+			addEdge(k + k, k, 0);
+			return ans2 + maxflow(s, t);
+		}
+		// 特别注意的情况，最大长度 == 2，并且 arr[1] <= arr[k]
+		// 任意中间位置i，如果有，arr[1] <= arr[i] <= arr[k]
+		// 那么下标(1, i, k)就构成长度为3的子序列，所以每个中间数字，只有如下两种情况
+		// 情况1，arr[i] < arr[1]时，取(i, k)构成答案，中间位置i就算用掉了
+		// 情况2，arr[i] > arr[k]时，取(1, i)构成答案，中间位置i也算用掉了
+		// 所有中间位置，能产生k-2个答案，此时每个中间位置，使用次数都已经用完
+		// 因为最大长度 == 2，所以(1, k)这个答案也只能统计一次
+		// 所以总答案数量为k - 1，不会有更多答案了
+		return k - 1;
 	}
 
 	public static void main(String[] args) throws Exception {
@@ -165,7 +180,7 @@ public class Code06_Lnds1 {
 			int t = ++n;
 			cntg = 1;
 			ans2 = compute2(ans1, k, s, t);
-			ans3 = compute3(ans2, k, s, t);
+			ans3 = compute3(ans1, ans2, k, s, t);
 		}
 		out.println(ans1);
 		out.println(ans2);

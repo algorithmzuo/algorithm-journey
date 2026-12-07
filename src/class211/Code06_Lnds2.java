@@ -121,7 +121,7 @@ package class211;
 //        }
 //        for (int j = 1; j < i; j++) {
 //            if (arr[j] <= arr[i] && dp[j] + 1 == dp[i]) {
-//                addEdge(k + j, i, 1);
+//                addEdge(k + j, i, INF);
 //                addEdge(i, k + j, 0);
 //            }
 //        }
@@ -129,12 +129,15 @@ package class211;
 //    return (int) maxflow(s, t);
 //}
 //
-//int compute3(int ans2, int k, int s, int t) {
-//    addEdge(1, k + 1, INF);
-//    addEdge(k + 1, 1, 0);
-//    addEdge(k, k + k, INF);
-//    addEdge(k + k, k, 0);
-//    return (int) maxflow(s, t) + ans2;
+//int compute3(int ans1, int ans2, int k, int s, int t) {
+//    if (ans1 >= 3 || arr[1] > arr[k]) {
+//        addEdge(1, k + 1, INF);
+//        addEdge(k + 1, 1, 0);
+//        addEdge(k, k + k, INF);
+//        addEdge(k + k, k, 0);
+//        return ans2 + maxflow(s, t);
+//    }
+//    return k - 1;
 //}
 //
 //int main() {
@@ -155,7 +158,7 @@ package class211;
 //        int t = ++n;
 //        cntg = 1;
 //        ans2 = compute2(ans1, k, s, t);
-//        ans3 = compute3(ans2, k, s, t);
+//        ans3 = compute3(ans1, ans2, k, s, t);
 //    }
 //    cout << ans1 << '\n';
 //    cout << ans2 << '\n';
