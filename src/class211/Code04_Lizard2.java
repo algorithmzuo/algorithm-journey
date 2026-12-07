@@ -106,17 +106,26 @@ package class211;
 //    char cha;
 //    for (int i = 1; i <= r; i++) {
 //        for (int j = 1; j <= c; j++) {
+//            int u = (i - 1) * c + j;
 //            cin >> cha;
 //            height[i][j] = cha - '0';
+//            if (height[i][j] > 0) {
+//                addEdge(u, k + u, height[i][j]);
+//                addEdge(k + u, u, 0);
+//                if (i <= d || i + d > r || j <= d || j + d > c) {
+//                    addEdge(k + u, t, INF);
+//                    addEdge(t, k + u, 0);
+//                }
+//            }
 //        }
 //    }
 //    int total = 0;
 //    for (int i = 1; i <= r; i++) {
 //        for (int j = 1; j <= c; j++) {
+//            int u = (i - 1) * c + j;
 //            cin >> cha;
 //            if (cha == 'L') {
 //                total++;
-//                int u = (i - 1) * c + j;
 //                addEdge(s, u, 1);
 //                addEdge(u, s, 0);
 //            }
@@ -124,14 +133,8 @@ package class211;
 //    }
 //    for (int i = 1; i <= r; i++) {
 //        for (int j = 1; j <= c; j++) {
+//            int u = (i - 1) * c + j;
 //            if (height[i][j] > 0) {
-//                int u = (i - 1) * c + j;
-//                addEdge(u, k + u, height[i][j]);
-//                addEdge(k + u, u, 0);
-//                if (i <= d || i + d > r || j <= d || j + d > c) {
-//                    addEdge(k + u, t, INF);
-//                    addEdge(t, k + u, 0);
-//                }
 //                for (int x = 1; x <= r; x++) {
 //                    for (int y = 1; y <= c; y++) {
 //                        int v = (x - 1) * c + y;
