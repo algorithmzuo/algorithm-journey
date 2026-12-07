@@ -118,7 +118,7 @@ public class Code04_Lizard1 {
 					// 拆点边的容量等于石柱的初始高度，表示最多能从这根石柱起跳几次
 					addEdge(u, k + u, height[i][j]);
 					addEdge(k + u, u, 0);
-					// 如果满足逃走的条件，就连向汇点
+					// 如果跳一步就能逃走，就连向汇点，边的容量给INF
 					if (i <= d || i + d > r || j <= d || j + d > c) {
 						addEdge(k + u, t, INF);
 						addEdge(t, k + u, 0);
@@ -139,7 +139,7 @@ public class Code04_Lizard1 {
 				}
 			}
 		}
-		// 枚举可能的落点，平面距离要求 <= d，起点的出点连向落点的入点
+		// 每个格子作为起点，枚举所有可能的落点
 		for (int i = 1; i <= r; i++) {
 			for (int j = 1; j <= c; j++) {
 				int u = (i - 1) * c + j;
@@ -148,6 +148,7 @@ public class Code04_Lizard1 {
 						for (int y = 1; y <= c; y++) {
 							int v = (x - 1) * c + y;
 							int dist = (x - i) * (x - i) + (y - j) * (y - j);
+							// 不能起跳后落回原地，去往的格子有石柱，距离在d以内
 							if (u != v && height[x][y] > 0 && dist <= d * d) {
 								addEdge(k + u, v, INF);
 								addEdge(v, k + u, 0);
