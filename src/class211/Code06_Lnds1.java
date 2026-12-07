@@ -95,7 +95,7 @@ public class Code06_Lnds1 {
 		return flow;
 	}
 
-	// 第一问
+	// 第一问，特别简单的动态规划
 	public static int compute1(int k) {
 		int ans = 0;
 		for (int i = 1; i <= k; i++) {
@@ -110,7 +110,7 @@ public class Code06_Lnds1 {
 		return ans;
 	}
 
-	// 第二问
+	// 第二问，点的限制变成拆点边的限制，根据转移方式建好图，求解最大流
 	public static int compute2(int x, int k, int s, int t) {
 		for (int i = 1; i <= k; i++) {
 			// 每个位置最多使用一次，通过拆点边进行设置
