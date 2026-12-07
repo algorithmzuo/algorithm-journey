@@ -110,7 +110,7 @@ public class Code06_Lnds1 {
 		return ans;
 	}
 
-	// 第二问，点的限制变成拆点边的限制，根据转移方式建好图，求解最大流
+	// 第二问，最佳转移指引建图，点的限制变成拆点边的限制，求解最大流即可
 	public static int compute2(int x, int k, int s, int t) {
 		for (int i = 1; i <= k; i++) {
 			// 每个位置最多使用一次，通过拆点边进行设置
