@@ -129,15 +129,15 @@ package class211;
 //    return (int) maxflow(s, t);
 //}
 //
-//int compute3(int ans1, int ans2, int k, int s, int t) {
-//    if (ans1 >= 3 || arr[1] > arr[k]) {
-//        addEdge(1, k + 1, INF);
-//        addEdge(k + 1, 1, 0);
-//        addEdge(k, k + k, INF);
-//        addEdge(k + k, k, 0);
-//        return ans2 + maxflow(s, t);
+//int compute3(int x, int ans2, int k, int s, int t) {
+//    if (x == 2 && arr[1] <= arr[k]) {
+//        return k - 1;
 //    }
-//    return k - 1;
+//    addEdge(1, k + 1, INF);
+//    addEdge(k + 1, 1, 0);
+//    addEdge(k, k + k, INF);
+//    addEdge(k + k, k, 0);
+//    return ans2 + maxflow(s, t);
 //}
 //
 //int main() {
