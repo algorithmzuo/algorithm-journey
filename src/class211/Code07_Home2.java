@@ -28,7 +28,6 @@ package class211;
 //int route[MAXT][MAXT];
 //
 //int fa[MAXT];
-//
 //int preNode[MAXT];
 //int curNode[MAXT];
 //
@@ -108,10 +107,24 @@ package class211;
 //}
 //
 //int compute(int p, int m, int k) {
-//    n = p + 2;
-//    cntg = 1;
 //    int earth = p + 1;
 //    int moon = p + 2;
+//    n = p + 2;
+//    cntg = 1;
+//    for (int i = 1; i <= n; i++) {
+//        fa[i] = i;
+//    }
+//    for (int i = 1; i <= m; i++) {
+//        cap[i] = min(cap[i], k);
+//        if (cap[i] > 0) {
+//            for (int j = 2; j <= siz[i]; j++) {
+//                fa[find(route[i][1])] = find(route[i][j]);
+//            }
+//        }
+//    }
+//    if (find(earth) != find(moon)) {
+//        return 0;
+//    }
 //    preNode[earth] = curNode[earth] = earth;
 //    preNode[moon] = curNode[moon] = moon;
 //    for (int i = 1; i <= p; i++) {
@@ -147,13 +160,8 @@ package class211;
 //    cin.tie(nullptr);
 //    int p, m, k;
 //    cin >> p >> m >> k;
-//    for (int i = 1; i <= p + 2; i++) {
-//        fa[i] = i;
-//    }
 //    for (int i = 1; i <= m; i++) {
-//        cin >> cap[i];
-//        cap[i] = min(cap[i], k);
-//        cin >> siz[i];
+//        cin >> cap[i] >> siz[i];
 //        for (int j = 1; j <= siz[i]; j++) {
 //            cin >> route[i][j];
 //            if (route[i][j] == 0) {
@@ -162,15 +170,8 @@ package class211;
 //            if (route[i][j] == -1) {
 //                route[i][j] = p + 2;
 //            }
-//            if (cap[i] > 0) {
-//                fa[find(route[i][j])] = find(route[i][1]);
-//            }
 //        }
 //    }
-//    if (find(p + 1) == find(p + 2)) {
-//        cout << compute(p, m, k) << '\n';
-//    } else {
-//        cout << 0 << '\n';
-//    }
+//    cout << compute(p, m, k) << '\n';
 //    return 0;
 //}

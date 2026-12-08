@@ -32,7 +32,6 @@ public class Code07_Home1 {
 
 	// 并查集检查地球和月球是否连通
 	public static int[] fa = new int[MAXT];
-
 	// preNode[i]表示站点i在上一时刻的状态节点编号
 	public static int[] preNode = new int[MAXT];
 	// curNode[i]表示站点i在当前时刻的状态节点编号
@@ -114,11 +113,26 @@ public class Code07_Home1 {
 	}
 
 	public static int compute(int p, int m, int k) {
-		// 初始0时刻，太空站编号为1到p，地球编号为p+1，月球编号为p+2
-		n = p + 2;
-		cntg = 1;
 		int earth = p + 1;
 		int moon = p + 2;
+		n = p + 2;
+		cntg = 1;
+		for (int i = 1; i <= n; i++) {
+			fa[i] = i;
+		}
+		for (int i = 1; i <= m; i++) {
+			// 载客上限大于总人数无意义，限制一下也能避免溢出
+			cap[i] = Math.min(cap[i], k);
+			// 只关心载客上限 > 0的航线，更新连通状况
+			if (cap[i] > 0) {
+				for (int j = 2; j <= siz[i]; j++) {
+					fa[find(route[i][1])] = find(route[i][j]);
+				}
+			}
+		}
+		if (find(earth) != find(moon)) {
+			return 0;
+		}
 		// 地球和月球，不需要建立不同状态，固定编号即可
 		preNode[earth] = curNode[earth] = earth;
 		preNode[moon] = curNode[moon] = moon;
@@ -151,7 +165,7 @@ public class Code07_Home1 {
 					addEdge(curNode[target], preNode[source], 0);
 				}
 			}
-			// 保留之前的残量网络，本次maxflow返回的是新增运力
+			// 保留之前的残量网络，调用maxflow求新增
 			flow += maxflow(earth, moon);
 		}
 		return day;
@@ -163,35 +177,22 @@ public class Code07_Home1 {
 		int p = in.nextInt();
 		int m = in.nextInt();
 		int k = in.nextInt();
-		// 地球站点编号0改为p+1，月球站点编号-1改为p+2
-		for (int i = 1; i <= p + 2; i++) {
-			fa[i] = i;
-		}
 		for (int i = 1; i <= m; i++) {
 			cap[i] = in.nextInt();
-			// 一共k人，载客上限大于k无意义，限制一下也能避免溢出风险
-			cap[i] = Math.min(cap[i], k);
 			siz[i] = in.nextInt();
 			for (int j = 1; j <= siz[i]; j++) {
 				route[i][j] = in.nextInt();
+				// 地球站点编号0，改为p + 1
 				if (route[i][j] == 0) {
 					route[i][j] = p + 1;
 				}
+				// 月球站点编号-1，改为p + 2
 				if (route[i][j] == -1) {
 					route[i][j] = p + 2;
 				}
-				// 载客上限 > 0，才算有效航线
-				// 因为航线是环，所以站点之间可以相互到达，各自的集合都进行合并
-				if (cap[i] > 0) {
-					fa[find(route[i][j])] = find(route[i][1]);
-				}
 			}
 		}
-		if (find(p + 1) == find(p + 2)) {
-			out.println(compute(p, m, k));
-		} else {
-			out.println(0);
-		}
+		out.println(compute(p, m, k));
 		out.flush();
 		out.close();
 	}
