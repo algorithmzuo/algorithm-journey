@@ -154,11 +154,12 @@ public class Code07_Home1 {
 				addEdge(preNode[i], curNode[i], INF);
 				addEdge(curNode[i], preNode[i], 0);
 			}
-			// 枚举每艘飞船，第day天，飞船从source飞到target
+			// 枚举每艘飞船
 			for (int i = 1; i <= m; i++) {
+				// 第day天，站点source，飞到，站点target
 				int source = route[i][(day - 1) % siz[i] + 1];
 				int target = route[i][day % siz[i] + 1];
-				// 从上一时刻的出发站，飞到当前时刻的到达站
+				// 之前时刻的出发站，连向，当前时刻的到达站
 				addEdge(preNode[source], curNode[target], cap[i]);
 				addEdge(curNode[target], preNode[source], 0);
 			}
