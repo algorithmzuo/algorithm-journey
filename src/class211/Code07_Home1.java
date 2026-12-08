@@ -158,12 +158,9 @@ public class Code07_Home1 {
 			for (int i = 1; i <= m; i++) {
 				int source = route[i][(day - 1) % siz[i] + 1];
 				int target = route[i][day % siz[i] + 1];
-				// 已经到达月球，或者去往地球，这一步都不需要走
-				if (source != moon && target != earth) {
-					// 从上一时刻的出发站，飞到当前时刻的到达站
-					addEdge(preNode[source], curNode[target], cap[i]);
-					addEdge(curNode[target], preNode[source], 0);
-				}
+				// 从上一时刻的出发站，飞到当前时刻的到达站
+				addEdge(preNode[source], curNode[target], cap[i]);
+				addEdge(curNode[target], preNode[source], 0);
 			}
 			// 保留之前的残量网络，调用maxflow求新增
 			flow += maxflow(earth, moon);

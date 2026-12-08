@@ -145,10 +145,8 @@ package class211;
 //        for (int i = 1; i <= m; i++) {
 //            int source = route[i][(day - 1) % siz[i] + 1];
 //            int target = route[i][day % siz[i] + 1];
-//            if (source != moon && target != earth) {
-//                addEdge(preNode[source], curNode[target], cap[i]);
-//                addEdge(curNode[target], preNode[source], 0);
-//            }
+//            addEdge(preNode[source], curNode[target], cap[i]);
+//            addEdge(curNode[target], preNode[source], 0);
 //        }
 //        flow += maxflow(earth, moon);
 //    }
