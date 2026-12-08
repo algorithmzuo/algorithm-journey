@@ -112,27 +112,32 @@ public class Code07_Home1 {
 		return fa[x];
 	}
 
-	public static int compute(int p, int m, int k) {
-		int earth = p + 1;
-		int moon = p + 2;
-		n = p + 2;
-		cntg = 1;
-		for (int i = 1; i <= n; i++) {
+	public static boolean check(int p, int m) {
+		for (int i = 1; i <= p + 2; i++) {
 			fa[i] = i;
 		}
 		for (int i = 1; i <= m; i++) {
-			// 载客上限大于总人数无意义，限制一下也能避免溢出
-			cap[i] = Math.min(cap[i], k);
-			// 只关心载客上限 > 0的航线，更新连通状况
+			// 只关心载客上限 > 0的航线
 			if (cap[i] > 0) {
 				for (int j = 2; j <= siz[i]; j++) {
 					fa[find(route[i][1])] = find(route[i][j]);
 				}
 			}
 		}
-		if (find(earth) != find(moon)) {
-			return 0;
-		}
+		return find(p + 1) == find(p + 2);
+	}
+
+	public static int compute(int p, int m, int k) {
+		n = p + 2;
+		cntg = 1;
+		int s = ++n;
+		int t = ++n;
+		int earth = p + 1;
+		int moon = p + 2;
+		addEdge(s, earth, k);
+		addEdge(earth, s, 0);
+		addEdge(moon, t, k);
+		addEdge(t, moon, 0);
 		// 地球和月球，不需要建立不同状态，固定编号即可
 		preNode[earth] = curNode[earth] = earth;
 		preNode[moon] = curNode[moon] = moon;
@@ -142,7 +147,7 @@ public class Code07_Home1 {
 		}
 		int flow = 0;
 		int day = 0;
-		while (flow < k) {
+		while (flow != k) {
 			day++;
 			// 每过一天，当前状态变成之前状态
 			for (int i = 1; i <= p; i++) {
@@ -163,8 +168,8 @@ public class Code07_Home1 {
 				addEdge(preNode[source], curNode[target], cap[i]);
 				addEdge(curNode[target], preNode[source], 0);
 			}
-			// 保留之前的残量网络，调用maxflow求新增
-			flow += maxflow(earth, moon);
+			// 保留之前的残量网络，调用maxflow求新增的到达人数
+			flow += maxflow(s, t);
 		}
 		return day;
 	}
@@ -190,7 +195,11 @@ public class Code07_Home1 {
 				}
 			}
 		}
-		out.println(compute(p, m, k));
+		if (check(p, m)) {
+			out.println(compute(p, m, k));
+		} else {
+			out.println(0);
+		}
 		out.flush();
 		out.close();
 	}

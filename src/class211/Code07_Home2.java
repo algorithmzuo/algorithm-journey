@@ -106,25 +106,31 @@ package class211;
 //    return fa[x];
 //}
 //
-//int compute(int p, int m, int k) {
-//    int earth = p + 1;
-//    int moon = p + 2;
-//    n = p + 2;
-//    cntg = 1;
-//    for (int i = 1; i <= n; i++) {
+//bool check(int p, int m) {
+//    for (int i = 1; i <= p + 2; i++) {
 //        fa[i] = i;
 //    }
 //    for (int i = 1; i <= m; i++) {
-//        cap[i] = min(cap[i], k);
 //        if (cap[i] > 0) {
 //            for (int j = 2; j <= siz[i]; j++) {
 //                fa[find(route[i][1])] = find(route[i][j]);
 //            }
 //        }
 //    }
-//    if (find(earth) != find(moon)) {
-//        return 0;
-//    }
+//    return find(p + 1) == find(p + 2);
+//}
+//
+//int compute(int p, int m, int k) {
+//    n = p + 2;
+//    cntg = 1;
+//    int s = ++n;
+//    int t = ++n;
+//    int earth = p + 1;
+//    int moon = p + 2;
+//    addEdge(s, earth, k);
+//    addEdge(earth, s, 0);
+//    addEdge(moon, t, k);
+//    addEdge(t, moon, 0);
 //    preNode[earth] = curNode[earth] = earth;
 //    preNode[moon] = curNode[moon] = moon;
 //    for (int i = 1; i <= p; i++) {
@@ -132,7 +138,7 @@ package class211;
 //    }
 //    int flow = 0;
 //    int day = 0;
-//    while (flow < k) {
+//    while (flow != k) {
 //        day++;
 //        for (int i = 1; i <= p; i++) {
 //            preNode[i] = curNode[i];
@@ -148,7 +154,7 @@ package class211;
 //            addEdge(preNode[source], curNode[target], cap[i]);
 //            addEdge(curNode[target], preNode[source], 0);
 //        }
-//        flow += maxflow(earth, moon);
+//        flow += maxflow(s, t);
 //    }
 //    return day;
 //}
@@ -170,6 +176,10 @@ package class211;
 //            }
 //        }
 //    }
-//    cout << compute(p, m, k) << '\n';
+//    if (check(p, m)) {
+//        cout << compute(p, m, k) << '\n';
+//    } else {
+//        cout << 0 << '\n';
+//    }
 //    return 0;
 //}
