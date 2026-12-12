@@ -10,7 +10,7 @@ package class212;
 // 2 <= n <= 500
 // 1 <= m <= 1000
 // 测试链接 : https://cses.fi/problemset/task/1711
-// 提交整个文件，去掉开头包名，类名改为"Main"，文件名改为"Main.java"，可以通过所有测试用例
+// 提交文件执行，去掉开头包名，类名改为"Main"，文件名改为"Main.java"，可以通过所有测试用例
 
 import java.io.IOException;
 import java.io.InputStream;
