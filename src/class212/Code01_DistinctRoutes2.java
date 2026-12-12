@@ -95,20 +95,21 @@ package class212;
 //}
 //
 //bool findPath(int u, int t) {
+//    if (vis[u]) {
+//        return false;
+//    }
+//    vis[u] = true;
 //    if (u == t) {
 //        path[++len] = u;
 //        return true;
 //    }
-//    vis[u] = true;
 //    for (int e = head[u]; e > 0; e = nxt[e]) {
 //        int v = to[e];
-//        if ((e & 1) == 0 && limit[e ^ 1] > 0 && !vis[v]) {
-//            if (findPath(v, t)) {
-//                path[++len] = u;
-//                limit[e]++;
-//                limit[e ^ 1]--;
-//                return true;
-//            }
+//        if ((e & 1) == 0 && limit[e ^ 1] > 0 && findPath(v, t)) {
+//            path[++len] = u;
+//            limit[e]++;
+//            limit[e ^ 1]--;
+//            return true;
 //        }
 //    }
 //    return false;

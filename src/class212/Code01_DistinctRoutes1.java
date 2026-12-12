@@ -100,23 +100,26 @@ public class Code01_DistinctRoutes1 {
 	// 找到一条路线，当前来到节点u，如果能走到汇点t返回true，否则返回false
 	// 找到汇点之后，在回溯的过程中记录节点，所以记录的是逆序的路线
 	public static boolean findPath(int u, int t) {
+		// 一直沿有实际流量的正向边移动，记录沿途的节点
+		// 遇到已经访问过的节点，直接返回，避免重复搜索和转圈
+		if (vis[u]) {
+			return false;
+		}
+		vis[u] = true;
 		if (u == t) {
 			path[++len] = u;
 			return true;
 		}
-		vis[u] = true;
 		for (int e = head[u]; e > 0; e = nxt[e]) {
 			int v = to[e];
 			// 边的编号为偶数，说明该边为原图的正向边
 			// 反向边有剩余容量，说明该边有实际流量通过
-			// 跳过已经访问过的点，只沿着有流量的正向边走，避免转圈
-			if ((e & 1) == 0 && limit[e ^ 1] > 0 && !vis[v]) {
-				if (findPath(v, t)) {
-					path[++len] = u;
-					limit[e]++;
-					limit[e ^ 1]--;
-					return true;
-				}
+			// 递归找路线，一旦找到立即返回
+			if ((e & 1) == 0 && limit[e ^ 1] > 0 && findPath(v, t)) {
+				path[++len] = u;
+				limit[e]++;
+				limit[e ^ 1]--;
+				return true;
 			}
 		}
 		return false;
