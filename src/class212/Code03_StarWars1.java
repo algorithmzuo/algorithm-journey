@@ -19,7 +19,7 @@ import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.util.Arrays;
 
-public class Code02_StarWars1 {
+public class Code03_StarWars1 {
 
 	public static int MAXK = 51;
 	public static int MAXN = 201;

@@ -1,35 +1,34 @@
 package class212;
 
-// 秘密挤奶机，java版
-// 一共有n个区域，m条双向道路，给定每条道路的两个端点和长度
-// 两个区域之间可能有多条道路，每条道路都可以单独使用
-// 你需要从1号区域走到n号区域，一共k次，每次返回都瞬移回到1号区域
-// 所有的k次路线中，每条道路最多走一次，但同一个区域可以重复经过
-// 一个方案的指标 = 走过的所有道路中，最长那条道路的长度
-// 求最小的方案指标是多少，题目保证一定有解
-// 2 <= n <= 200
-// 1 <= m <= 40000
-// 1 <= k <= 200
-// 道路长度 <= 10^6
-// 测试链接 : https://www.luogu.com.cn/problem/P1674
+// 银行家，java版
+// 一共有b个箱子，给定数组coin，coin[i]表示i号箱子的初始金币数
+// 一共有k个客户，按编号从1到k依次到达，每个客户给定的数据如下
+// 数据格式 siz <给出siz个箱子的编号> need
+// 表示客户能使用的箱子数量，这些箱子的编号，这个客户的取款需求
+// 客户能在这些箱子中取款，金币充足则取走need枚，不充足则取走全部剩余
+// 每个客户离开前，可以在这些箱子之间任意分配剩余金币
+// 求所有客户取走的金币总数最大是多少，题目保证答案不超过100000
+// 1 <= b <= 2500
+// 1 <= k <= 600
+// 0 <= 初始金币数、取款需求 <= 10000 
+// 测试链接 : https://www.luogu.com.cn/problem/P4638
 // 提交以下的code，提交时请把类名改成"Main"，可以通过所有测试用例
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
-import java.util.Arrays;
 
-public class Code01_SecretMilkingMachine1 {
+public class Code06_Banker1 {
 
-	public static int MAXN = 301;
-	public static int MAXM = 100001;
+	public static int MAXB = 3001;
+	public static int MAXN = 701;
+	public static int MAXM = 2000001;
 	public static int INF = 1 << 30;
-	public static int n, m, k;
+	public static int n;
 
-	public static int[] a = new int[MAXM];
-	public static int[] b = new int[MAXM];
-	public static int[] len = new int[MAXM];
+	public static int[] coin = new int[MAXB];
+	public static int[] lastCustomer = new int[MAXB];
 
 	public static int[] head = new int[MAXN];
 	public static int[] nxt = new int[MAXM << 1];
@@ -99,51 +98,41 @@ public class Code01_SecretMilkingMachine1 {
 		return flow;
 	}
 
-	// 只走长度<=x的道路，查看能否找到至少k条不共用道路的路线
-	public static boolean check(int x) {
-		Arrays.fill(head, 1, n + 1, 0);
-		cntg = 1;
-		for (int i = 1; i <= m; i++) {
-			// 一条无向道路拆成两个容量为1的有向边，各配一条容量为0的反向边
-			if (len[i] <= x) {
-				addEdge(a[i], b[i], 1);
-				addEdge(b[i], a[i], 0);
-				addEdge(b[i], a[i], 1);
-				addEdge(a[i], b[i], 0);
-			}
-		}
-		return maxflow(1, n) >= k;
-	}
-
-	public static int compute() {
-		int l = 0, r = 0, ans = -1;
-		for (int i = 1; i <= m; i++) {
-			r = Math.max(r, len[i]);
-		}
-		while (l <= r) {
-			int mid = (l + r) >> 1;
-			if (check(mid)) {
-				ans = mid;
-				r = mid - 1;
-			} else {
-				l = mid + 1;
-			}
-		}
-		return ans;
-	}
-
 	public static void main(String[] args) throws Exception {
 		FastReader in = new FastReader(System.in);
 		PrintWriter out = new PrintWriter(new OutputStreamWriter(System.out));
-		n = in.nextInt();
-		m = in.nextInt();
-		k = in.nextInt();
-		for (int i = 1; i <= m; i++) {
-			a[i] = in.nextInt();
-			b[i] = in.nextInt();
-			len[i] = in.nextInt();
+		int b = in.nextInt();
+		int k = in.nextInt();
+		n = k;
+		int s = ++n;
+		int t = ++n;
+		cntg = 1;
+		for (int i = 1; i <= b; i++) {
+			coin[i] = in.nextInt();
 		}
-		out.println(compute());
+		for (int i = 1, siz, box, need; i <= k; i++) {
+			siz = in.nextInt();
+			for (int j = 1; j <= siz; j++) {
+				box = in.nextInt();
+				if (lastCustomer[box] == 0) {
+					// 第一次使用这个箱子，初始金币都可以流入当前客户节点
+					addEdge(s, i, coin[box]);
+					addEdge(i, s, 0);
+				} else {
+					// 上一位使用这个箱子的客户，可能把其他箱子的金币也移入了这个箱子
+					// 总之留在这个箱子里的任意数量的金币都可以由之前客户传给当前客户
+					addEdge(lastCustomer[box], i, INF);
+					addEdge(i, lastCustomer[box], 0);
+				}
+				// 当前客户成为最近一次使用这个箱子的人
+				lastCustomer[box] = i;
+			}
+			// 连向汇点的边，容量根据当前客户的需求进行设置
+			need = in.nextInt();
+			addEdge(i, t, need);
+			addEdge(t, i, 0);
+		}
+		out.println(maxflow(s, t));
 		out.flush();
 		out.close();
 	}
