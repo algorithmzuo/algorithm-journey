@@ -27,6 +27,7 @@ public class Code01_DistinctRoutes1 {
 
 	public static boolean[] vis = new boolean[MAXN];
 	public static int[] path = new int[MAXN];
+	public static int len;
 
 	public static int[] head = new int[MAXN];
 	public static int[] nxt = new int[MAXM << 1];
@@ -96,12 +97,12 @@ public class Code01_DistinctRoutes1 {
 		return flow;
 	}
 
-	// 从最大流中取出一条路线，当前来到u，u是路线第i个点
-	// 如果能走到汇点t，返回整条路线经过点的数量，否则返回0
-	public static int getPath(int u, int i, int t) {
-		path[i] = u;
+	// 找到一条路线，当前来到节点u，如果能走到汇点t返回true，否则返回false
+	// 找到汇点之后，在回溯的过程中记录节点，所以记录的是逆序的路线
+	public static boolean findPath(int u, int t) {
 		if (u == t) {
-			return i;
+			path[++len] = u;
+			return true;
 		}
 		vis[u] = true;
 		for (int e = head[u]; e > 0; e = nxt[e]) {
@@ -110,15 +111,15 @@ public class Code01_DistinctRoutes1 {
 			// 反向边有剩余容量，说明该边有实际流量通过
 			// 跳过已经访问过的点，只沿着有流量的正向边走，避免转圈
 			if ((e & 1) == 0 && limit[e ^ 1] > 0 && !vis[v]) {
-				int size = getPath(v, i + 1, t);
-				if (size > 0) {
+				if (findPath(v, t)) {
+					path[++len] = u;
 					limit[e]++;
 					limit[e ^ 1]--;
-					return size;
+					return true;
 				}
 			}
 		}
-		return 0;
+		return false;
 	}
 
 	public static void main(String[] args) throws Exception {
@@ -138,11 +139,13 @@ public class Code01_DistinctRoutes1 {
 		int k = maxflow(s, t);
 		out.println(k);
 		// 每取出一条路线，剩余流量就减少1，一共取出k条路线
+		// 收集到的路径逆序打印，就是从1到n的路线
 		for (int i = 1; i <= k; i++) {
 			Arrays.fill(vis, 1, n + 1, false);
-			int len = getPath(s, 1, t);
+			len = 0;
+			findPath(s, t);
 			out.println(len);
-			for (int j = 1; j <= len; j++) {
+			for (int j = len; j >= 1; j--) {
 				out.print(path[j] + " ");
 			}
 			out.println();

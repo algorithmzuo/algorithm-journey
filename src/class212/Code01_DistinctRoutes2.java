@@ -11,7 +11,7 @@ package class212;
 // 1 <= m <= 1000
 // 测试链接 : https://cses.fi/problemset/task/1711
 // 如下实现是C++的版本，C++版本和java版本逻辑完全一样
-// 以下代码从注释恢复成逻辑实现，保存为"Main.cpp"文件，提交文件执行
+// 以下代码从注释恢复成逻辑实现，保存为"main.cpp"文件，提交文件执行
 
 //#include <bits/stdc++.h>
 //
@@ -24,6 +24,7 @@ package class212;
 //
 //bool vis[MAXN];
 //int path[MAXN];
+//int len;
 //
 //int head[MAXN];
 //int nxt[MAXM << 1];
@@ -93,24 +94,24 @@ package class212;
 //    return flow;
 //}
 //
-//int getPath(int u, int i, int t) {
-//    path[i] = u;
+//bool findPath(int u, int t) {
 //    if (u == t) {
-//        return i;
+//        path[++len] = u;
+//        return true;
 //    }
 //    vis[u] = true;
 //    for (int e = head[u]; e > 0; e = nxt[e]) {
 //        int v = to[e];
 //        if ((e & 1) == 0 && limit[e ^ 1] > 0 && !vis[v]) {
-//            int size = getPath(v, i + 1, t);
-//            if (size > 0) {
+//            if (findPath(v, t)) {
+//                path[++len] = u;
 //                limit[e]++;
 //                limit[e ^ 1]--;
-//                return size;
+//                return true;
 //            }
 //        }
 //    }
-//    return 0;
+//    return false;
 //}
 //
 //int main() {
@@ -130,9 +131,10 @@ package class212;
 //    cout << k << '\n';
 //    for (int i = 1; i <= k; i++) {
 //        fill(vis + 1, vis + n + 1, false);
-//        int len = getPath(s, 1, t);
+//        len = 0;
+//        findPath(s, t);
 //        cout << len << '\n';
-//        for (int j = 1; j <= len; j++) {
+//        for (int j = len; j >= 1; j--) {
 //            cout << path[j] << ' ';
 //        }
 //        cout << '\n';
