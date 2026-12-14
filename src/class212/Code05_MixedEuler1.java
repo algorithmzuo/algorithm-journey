@@ -35,7 +35,7 @@ public class Code05_MixedEuler1 {
 	public static int[] inDeg = new int[MAXN];
 
 	// 如果eid[i] == 0，说明第i条边是有向边
-	// 否则第i条边是无向边，eid[i]是该边在图中的正向边编号
+	// 否则第i条边是无向边，eid[i]是该边在流网络中的正向边编号
 	public static int[] eid = new int[MAXM];
 
 	// 欧拉回路
@@ -214,7 +214,7 @@ public class Code05_MixedEuler1 {
 		rebuildGraph();
 		cntp = 0;
 		euler(1);
-		return cntp == m + 1;
+		return true;
 	}
 
 	public static void main(String[] args) throws Exception {

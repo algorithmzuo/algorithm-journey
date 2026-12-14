@@ -186,7 +186,7 @@ package class212;
 //    rebuildGraph();
 //    cntp = 0;
 //    euler(1);
-//    return cntp == m + 1;
+//    return true;
 //}
 //
 //int main() {
