@@ -20,7 +20,7 @@ import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.util.Arrays;
 
-public class Code02_SecretMilkingMachine1 {
+public class Code03_SecretMilkingMachine1 {
 
 	public static int MAXN = 301;
 	public static int MAXM = 100001;

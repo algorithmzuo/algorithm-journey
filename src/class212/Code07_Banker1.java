@@ -1,33 +1,34 @@
 package class212;
 
-// 不同的路线，java版
-// 一共有n个点，m条有向边，给定每条边的起点和终点
-// 每条路线都从1号点出发，到达n号点结束，可选的路线可能有很多
-// 所有路线中，每条有向边最多使用一次，不同路线可以经过相同的点
-// 先打印路线最多有几条，然后对每条路线打印如下两行信息
-// 第一行打印经过点的数量，第二行按顺序打印点的编号
-// 如果有多个合法方案，打印任意一个即可
-// 2 <= n <= 500
-// 1 <= m <= 1000
-// 测试链接 : https://cses.fi/problemset/task/1711
-// 提交文件执行，去掉开头包名，类名改为"Main"，文件名改为"Main.java"，可以通过所有测试用例
+// 银行家，java版
+// 一共有b个箱子，给定数组coin，coin[i]表示i号箱子的初始金币数
+// 一共有k个客户，按编号从1到k依次到达，每个客户给定的数据如下
+// 数据格式 siz <给出siz个箱子的编号> need
+// 表示客户能使用的箱子数量，这些箱子的编号，这个客户的取款需求
+// 客户能在这些箱子中取款，金币充足则取走need枚，不充足则取走全部剩余
+// 每个客户离开前，可以在这些箱子之间任意分配剩余金币
+// 求所有客户取走的金币总数最大是多少，题目保证答案不超过100000
+// 1 <= b <= 2500
+// 1 <= k <= 600
+// 0 <= 初始金币数、取款需求 <= 10000 
+// 测试链接 : https://www.luogu.com.cn/problem/P4638
+// 提交以下的code，提交时请把类名改成"Main"，可以通过所有测试用例
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
-import java.util.Arrays;
 
-public class Code01_DistinctRoutes1 {
+public class Code07_Banker1 {
 
-	public static int MAXN = 501;
-	public static int MAXM = 1001;
+	public static int MAXB = 3001;
+	public static int MAXN = 701;
+	public static int MAXM = 2000001;
 	public static int INF = 1 << 30;
 	public static int n;
 
-	public static boolean[] vis = new boolean[MAXN];
-	public static int[] path = new int[MAXN];
-	public static int len;
+	public static int[] coin = new int[MAXB];
+	public static int[] lastCustomer = new int[MAXB];
 
 	public static int[] head = new int[MAXN];
 	public static int[] nxt = new int[MAXM << 1];
@@ -97,62 +98,41 @@ public class Code01_DistinctRoutes1 {
 		return flow;
 	}
 
-	// 找到一条路线，当前来到节点u，如果能走到汇点t返回true，否则返回false
-	// 找到汇点之后，在回溯的过程中记录节点，所以记录的是逆序的路线
-	public static boolean findPath(int u, int t) {
-		// 一直沿有实际流量的正向边移动，记录沿途的节点
-		// 遇到已经访问过的节点，直接返回，避免重复搜索和转圈
-		if (vis[u]) {
-			return false;
-		}
-		vis[u] = true;
-		if (u == t) {
-			path[++len] = u;
-			return true;
-		}
-		for (int e = head[u]; e > 0; e = nxt[e]) {
-			int v = to[e];
-			// 边的编号为偶数，说明该边为原图的正向边
-			// 反向边有剩余容量，说明该边有实际流量通过
-			// 递归找路线，一旦找到立即返回
-			if ((e & 1) == 0 && limit[e ^ 1] > 0 && findPath(v, t)) {
-				path[++len] = u;
-				limit[e]++;
-				limit[e ^ 1]--;
-				return true;
-			}
-		}
-		return false;
-	}
-
 	public static void main(String[] args) throws Exception {
 		FastReader in = new FastReader(System.in);
 		PrintWriter out = new PrintWriter(new OutputStreamWriter(System.out));
-		n = in.nextInt();
-		int m = in.nextInt();
-		int s = 1;
-		int t = n;
+		int b = in.nextInt();
+		int k = in.nextInt();
+		n = k;
+		int s = ++n;
+		int t = ++n;
 		cntg = 1;
-		for (int i = 1, u, v; i <= m; i++) {
-			u = in.nextInt();
-			v = in.nextInt();
-			addEdge(u, v, 1);
-			addEdge(v, u, 0);
+		for (int i = 1; i <= b; i++) {
+			coin[i] = in.nextInt();
 		}
-		int k = maxflow(s, t);
-		out.println(k);
-		// 每取出一条路线，剩余流量就减少1，一共取出k条路线
-		// 收集到的路径逆序打印，就是从1到n的路线
-		for (int i = 1; i <= k; i++) {
-			Arrays.fill(vis, 1, n + 1, false);
-			len = 0;
-			findPath(s, t);
-			out.println(len);
-			for (int j = len; j >= 1; j--) {
-				out.print(path[j] + " ");
+		for (int i = 1, siz, box, need; i <= k; i++) {
+			siz = in.nextInt();
+			for (int j = 1; j <= siz; j++) {
+				box = in.nextInt();
+				if (lastCustomer[box] == 0) {
+					// 第一次使用这个箱子，初始金币都可以流入当前客户节点
+					addEdge(s, i, coin[box]);
+					addEdge(i, s, 0);
+				} else {
+					// 上一位使用这个箱子的客户，可能把其他箱子的金币也移入了这个箱子
+					// 总之留在这个箱子里的任意数量的金币都可以由之前客户传给当前客户
+					addEdge(lastCustomer[box], i, INF);
+					addEdge(i, lastCustomer[box], 0);
+				}
+				// 当前客户成为最近一次使用这个箱子的人
+				lastCustomer[box] = i;
 			}
-			out.println();
+			// 连向汇点的边，容量根据当前客户的需求进行设置
+			need = in.nextInt();
+			addEdge(i, t, need);
+			addEdge(t, i, 0);
 		}
+		out.println(maxflow(s, t));
 		out.flush();
 		out.close();
 	}
