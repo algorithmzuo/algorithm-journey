@@ -1,0 +1,235 @@
+package class212;
+
+// 最后的机会，C++版
+// 一共有p个左点、m个右点，左点编号1~p，右点编号1~m
+// 给出每个左点选择右点的规则，格式如下
+// 规则 0 k <k个编号> : 给出k个右点的编号，最多选择一个
+// 规则 1 a b        : 右点编号在[a, b]范围内，最多选择一个
+// 规则 2 a b c      : 要么一个也不选，要么a、b、c三个编号中选两个
+// 题目保证，所有2型规则中出现的右点编号，一定没有重复
+// 要求每个右点最多被选一次，求最多能选出多少右点，打印一种最优方案即可
+// 第一行打印最多的右点数量，接下来每行打印，左点编号和选择的右点编号
+// 如果某个左点选择了两个右点，那么分成两行打印即可
+// 1 <= p、m <= 5 * 10^3    0型规则的编号数量总和 <= 10^5
+// 测试链接 : https://www.luogu.com.cn/problem/CF1045A
+// 测试链接 : https://codeforces.com/problemset/problem/1045/A
+// 如下实现是C++的版本，C++版本和java版本逻辑完全一样
+// 提交如下代码，可以通过所有测试用例
+
+//#include <bits/stdc++.h>
+//
+//using namespace std;
+//
+//const int MAXN = 20001;
+//const int MAXM = 300001;
+//int INF = 1 << 30;
+//int p, m, n;
+//
+//int op[MAXN];
+//
+//int head[MAXN];
+//int nxt[MAXM << 1];
+//int to[MAXM << 1];
+//int limit[MAXM << 1];
+//int cntg;
+//
+//int dis[MAXN];
+//int que[MAXN];
+//int cur[MAXN];
+//
+//int ls[MAXN];
+//int rs[MAXN];
+//int rootIn;
+//
+//int path[MAXN];
+//int pathLen;
+//int pathFlow;
+//
+//void addEdge(int u, int v, int w) {
+//    nxt[++cntg] = head[u];
+//    to[cntg] = v;
+//    limit[cntg] = w;
+//    head[u] = cntg;
+//}
+//
+//void bfs(int s) {
+//    for (int i = 1; i <= n; i++) {
+//        dis[i] = n;
+//        cur[i] = head[i];
+//    }
+//    dis[s] = 0;
+//    int l = 1, r = 0;
+//    que[++r] = s;
+//    while (l <= r) {
+//        int u = que[l++];
+//        for (int e = head[u]; e > 0; e = nxt[e]) {
+//            int v = to[e];
+//            int lim = limit[e];
+//            if (dis[v] == n && lim > 0) {
+//                dis[v] = dis[u] + 1;
+//                que[++r] = v;
+//            }
+//        }
+//    }
+//}
+//
+//int dfs(int u, int rest, int t) {
+//    if (u == t) {
+//        return rest;
+//    }
+//    int flow = 0;
+//    for (int e = cur[u]; e > 0 && rest > 0; e = nxt[e]) {
+//        cur[u] = e;
+//        int v = to[e];
+//        int lim = limit[e];
+//        if (dis[u] + 1 == dis[v] && lim > 0) {
+//            int f = dfs(v, min(rest, lim), t);
+//            flow += f;
+//            rest -= f;
+//            limit[e] -= f;
+//            limit[e ^ 1] += f;
+//        }
+//    }
+//    return flow;
+//}
+//
+//int maxflow(int s, int t) {
+//    int flow = 0;
+//    bfs(s);
+//    while (dis[t] != n) {
+//        flow += dfs(s, INF, t);
+//        bfs(s);
+//    }
+//    return flow;
+//}
+//
+//int buildIn(int l, int r) {
+//    int rt;
+//    if (l == r) {
+//        rt = l;
+//    } else {
+//        rt = ++n;
+//        int mid = (l + r) >> 1;
+//        ls[rt] = buildIn(l, mid);
+//        rs[rt] = buildIn(mid + 1, r);
+//        addEdge(rt, ls[rt], INF);
+//        addEdge(ls[rt], rt, 0);
+//        addEdge(rt, rs[rt], INF);
+//        addEdge(rs[rt], rt, 0);
+//    }
+//    return rt;
+//}
+//
+//void xToRange(int jobx, int jobl, int jobr, int l, int r, int i) {
+//    if (jobl <= l && r <= jobr) {
+//        addEdge(jobx, i, INF);
+//        addEdge(i, jobx, 0);
+//    } else {
+//        int mid = (l + r) >> 1;
+//        if (jobl <= mid) {
+//            xToRange(jobx, jobl, jobr, l, mid, ls[i]);
+//        }
+//        if (jobr > mid) {
+//            xToRange(jobx, jobl, jobr, mid + 1, r, rs[i]);
+//        }
+//    }
+//}
+//
+//int compute(int s, int t) {
+//    int ans = maxflow(s, t);
+//    for (int i = 1; i <= p; i++) {
+//        if (op[i] != 2) {
+//            addEdge(s, m + i, 1);
+//            addEdge(m + i, s, 0);
+//        }
+//    }
+//    ans += maxflow(s, t);
+//    return ans;
+//}
+//
+//void rebuildGraph() {
+//    for (int i = 1; i <= n; i++) {
+//        head[i] = 0;
+//    }
+//    int esiz = cntg;
+//    cntg = 1;
+//    for (int e = 2; e <= esiz; e += 2) {
+//        if (limit[e ^ 1] > 0) {
+//            addEdge(to[e ^ 1], to[e], limit[e ^ 1]);
+//        }
+//    }
+//}
+//
+//void findPath(int u, int rest, int t) {
+//    if (u == t) {
+//        path[++pathLen] = u;
+//        pathFlow = rest;
+//        return;
+//    }
+//    for (int e = cur[u]; e > 0; e = nxt[e], cur[u] = e) {
+//        int v = to[e];
+//        int lim = limit[e];
+//        if (dis[u] + 1 == dis[v] && lim > 0) {
+//            findPath(v, min(rest, lim), t);
+//            if (pathLen > 0) {
+//                path[++pathLen] = u;
+//                limit[e] -= pathFlow;
+//                return;
+//            }
+//        }
+//    }
+//}
+//
+//int main() {
+//    ios::sync_with_stdio(false);
+//    cin.tie(nullptr);
+//    cin >> p >> m;
+//    n = m + p;
+//    int s = ++n;
+//    int t = ++n;
+//    cntg = 1;
+//    for (int i = 1; i <= m; i++) {
+//        addEdge(i, t, 1);
+//        addEdge(t, i, 0);
+//    }
+//    rootIn = buildIn(1, m);
+//    for (int i = 1, l, r, k, a, b; i <= p; i++) {
+//        l = m + i;
+//        cin >> op[i];
+//        if (op[i] == 0) {
+//            cin >> k;
+//            for (int j = 1; j <= k; j++) {
+//                cin >> r;
+//                addEdge(l, r, 1);
+//                addEdge(r, l, 0);
+//            }
+//        } else if (op[i] == 1) {
+//            cin >> a >> b;
+//            xToRange(l, a, b, 1, m, rootIn);
+//        } else {
+//            addEdge(s, l, 2);
+//            addEdge(l, s, 0);
+//            for (int j = 1; j <= 3; j++) {
+//                cin >> r;
+//                addEdge(l, r, 1);
+//                addEdge(r, l, 0);
+//            }
+//        }
+//    }
+//    cout << compute(s, t) << '\n';
+//    rebuildGraph();
+//    bfs(s);
+//    while (dis[t] != n) {
+//        pathLen = 0;
+//        pathFlow = 0;
+//        findPath(s, INF, t);
+//        while (pathLen > 0) {
+//            cout << (path[pathLen - 1] - m) << ' ' << path[2] << '\n';
+//            pathLen = 0;
+//            pathFlow = 0;
+//            findPath(s, INF, t);
+//        }
+//        bfs(s);
+//    }
+//    return 0;
+//}
