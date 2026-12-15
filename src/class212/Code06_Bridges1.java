@@ -3,9 +3,9 @@ package class212;
 // 桥梁，java版
 // 一共有p个岛屿、m座双向桥，岛屿编号1~p，桥的编号1~m，题目保证图连通
 // 任意两个岛屿之间最多有一座桥，桥的格式 u v x y，含义如下
-// 从u到v的逆风速度为x，从v到u的逆风速度为y
+// 从u到v的风速为x，从v到u的风速为y
 // 从1号岛出发，每座桥恰好经过一次，最后回到1号岛
-// 一条路线的疲劳程度 = 沿途遇到的最大逆风速度
+// 一条路线的疲劳程度 = 沿途遇到的最大风速
 // 求最小的疲劳程度，并且打印最小疲劳程度的路线，任意一条即可
 // 如果无解，打印NIE
 // 如果有解，第一行打印最小的疲劳程度，第二行依次打印经过的m座桥的编号
@@ -25,8 +25,9 @@ public class Code06_Bridges1 {
 	public static int INF = 1 << 30;
 	public static int p, m, n;
 
-	// a -> b是逆风速度小的边，速度为low
-	// b -> a是逆风速度大的边，速度为high
+	// 读入数据时，重新组织一下
+	// 让风速较小的方向为a -> b，风速为low
+	// 让风速较大的方向为b -> a，风速为high
 	public static int[] a = new int[MAXM];
 	public static int[] b = new int[MAXM];
 	public static int[] low = new int[MAXM];
@@ -183,7 +184,7 @@ public class Code06_Bridges1 {
 		}
 	}
 
-	// 题目要求打印桥的编号，所以在回溯过程中记录经过的桥的编号，收集的是欧拉回路的逆序
+	// 题目要求打印桥的编号，所以在回溯过程中记录经过的桥的编号
 	public static void euler(int u) {
 		for (int e = cur[u]; e > 0; e = cur[u]) {
 			cur[u] = nxt[e];
