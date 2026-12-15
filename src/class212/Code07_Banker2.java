@@ -28,8 +28,7 @@ package class212;
 //int coin[MAXB];
 //
 //int lastCustomer[MAXB];
-//
-//int linked[MAXN];
+//bool linked[MAXN][MAXN];
 //
 //int head[MAXN];
 //int nxt[MAXM << 1];
@@ -119,8 +118,8 @@ package class212;
 //            if (pre == 0) {
 //                addEdge(s, i, coin[box]);
 //                addEdge(i, s, 0);
-//            } else if (linked[pre] != i) {
-//                linked[pre] = i;
+//            } else if (!linked[pre][i]) {
+//                linked[pre][i] = true;
 //                addEdge(pre, i, INF);
 //                addEdge(i, pre, 0);
 //            }

@@ -31,9 +31,8 @@ public class Code07_Banker1 {
 
 	// lastCustomer[i] = j，表示箱子i上次的客户是j
 	public static int[] lastCustomer = new int[MAXB];
-
-	// linked[i] == j，表示客户i向客户j连过边
-	public static int[] linked = new int[MAXN];
+	// linked[i][j]，表示客户i向客户j是否已经连边
+	public static boolean[][] linked = new boolean[MAXN][MAXN];
 
 	public static int[] head = new int[MAXN];
 	public static int[] nxt = new int[MAXM << 1];
@@ -124,11 +123,10 @@ public class Code07_Banker1 {
 					// 第一次使用这个箱子，初始金币都可以流入当前客户节点
 					addEdge(s, i, coin[box]);
 					addEdge(i, s, 0);
-				} else if (linked[pre] != i) {
+				} else if (!linked[pre][i]) {
 					// 这个箱子之前有人使用，并且之前的客人和当前的客人没有连边
 					// 上一位使用这个箱子的客户，可能把其他箱子的金币也移入了这个箱子
-					// 注意，不需要重复连边
-					linked[pre] = i;
+					linked[pre][i] = true;
 					addEdge(pre, i, INF);
 					addEdge(i, pre, 0);
 				}
