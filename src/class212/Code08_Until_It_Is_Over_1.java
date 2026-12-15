@@ -79,11 +79,11 @@ public class Code08_Until_It_Is_Over_1 {
 			int v = to[e];
 			int lim = limit[e];
 			if (dis[u] + 1 == dis[v] && lim > 0) {
-				int k = dfs(v, Math.min(rest, lim), t);
-				flow += k;
-				rest -= k;
-				limit[e] -= k;
-				limit[e ^ 1] += k;
+				int f = dfs(v, Math.min(rest, lim), t);
+				flow += f;
+				rest -= f;
+				limit[e] -= f;
+				limit[e ^ 1] += f;
 			}
 		}
 		return flow;

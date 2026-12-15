@@ -76,11 +76,11 @@ package class212;
 //        int v = to[e];
 //        int lim = limit[e];
 //        if (dis[u] + 1 == dis[v] && lim > 0) {
-//            int k = dfs(v, min(rest, lim), t);
-//            flow += k;
-//            rest -= k;
-//            limit[e] -= k;
-//            limit[e ^ 1] += k;
+//            int f = dfs(v, min(rest, lim), t);
+//            flow += f;
+//            rest -= f;
+//            limit[e] -= f;
+//            limit[e ^ 1] += f;
 //        }
 //    }
 //    return flow;
