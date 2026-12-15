@@ -35,8 +35,8 @@ package class212;
 //
 //int ls[MAXN];
 //int rs[MAXN];
-//int rootOut, rootIn;
-//int cntt;
+//int rootOut;
+//int rootIn;
 //
 //void addEdge(int u, int v, int w) {
 //    nxt[++cntg] = head[u];
@@ -101,7 +101,7 @@ package class212;
 //    if (l == r) {
 //        rt = l;
 //    } else {
-//        rt = ++cntt;
+//        rt = ++n;
 //        int mid = (l + r) >> 1;
 //        ls[rt] = buildOut(l, mid);
 //        rs[rt] = buildOut(mid + 1, r);
@@ -118,7 +118,7 @@ package class212;
 //    if (l == r) {
 //        rt = l;
 //    } else {
-//        rt = ++cntt;
+//        rt = ++n;
 //        int mid = (l + r) >> 1;
 //        ls[rt] = buildIn(l, mid);
 //        rs[rt] = buildIn(mid + 1, r);
@@ -161,8 +161,8 @@ package class212;
 //}
 //
 //void rangeToRange(int a, int b, int c, int d, int w) {
-//    int x = ++cntt;
-//    int y = ++cntt;
+//    int x = ++n;
+//    int y = ++n;
 //    rangeToX(a, b, x, 1, k, rootOut);
 //    xToRange(y, c, d, 1, k, rootIn);
 //    addEdge(x, y, w);
@@ -173,8 +173,14 @@ package class212;
 //    ios::sync_with_stdio(false);
 //    cin.tie(nullptr);
 //    cin >> p >> m >> k;
+//    n = k;
+//    int s = ++n;
+//    int t = ++n;
 //    cntg = 1;
-//    cntt = k;
+//    addEdge(s, 1, p);
+//    addEdge(1, s, 0);
+//    addEdge(k, t, p);
+//    addEdge(t, k, 0);
 //    rootOut = buildOut(1, k);
 //    rootIn = buildIn(1, k);
 //    for (int i = 1, op, w, a, b, c, d; i <= m; i++) {
@@ -193,13 +199,6 @@ package class212;
 //            rangeToRange(a, b, c, d, w);
 //        }
 //    }
-//    n = cntt;
-//    int s = ++n;
-//    int t = ++n;
-//    addEdge(s, 1, p);
-//    addEdge(1, s, 0);
-//    addEdge(k, t, p);
-//    addEdge(t, k, 0);
 //    cout << maxflow(s, t) << '\n';
 //    return 0;
 //}

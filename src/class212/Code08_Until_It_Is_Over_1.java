@@ -38,8 +38,8 @@ public class Code08_Until_It_Is_Over_1 {
 	// 线段树优化建图
 	public static int[] ls = new int[MAXN];
 	public static int[] rs = new int[MAXN];
-	public static int rootOut, rootIn;
-	public static int cntt;
+	public static int rootOut;
+	public static int rootIn;
 
 	public static void addEdge(int u, int v, int w) {
 		nxt[++cntg] = head[u];
@@ -105,7 +105,7 @@ public class Code08_Until_It_Is_Over_1 {
 		if (l == r) {
 			rt = l;
 		} else {
-			rt = ++cntt;
+			rt = ++n;
 			int mid = (l + r) >> 1;
 			ls[rt] = buildOut(l, mid);
 			rs[rt] = buildOut(mid + 1, r);
@@ -123,7 +123,7 @@ public class Code08_Until_It_Is_Over_1 {
 		if (l == r) {
 			rt = l;
 		} else {
-			rt = ++cntt;
+			rt = ++n;
 			int mid = (l + r) >> 1;
 			ls[rt] = buildIn(l, mid);
 			rs[rt] = buildIn(mid + 1, r);
@@ -167,8 +167,8 @@ public class Code08_Until_It_Is_Over_1 {
 
 	// [a, b]范围内的任意值，都能变成[c, d]范围内的任意值，使用次数上限为w
 	public static void rangeToRange(int a, int b, int c, int d, int w) {
-		int x = ++cntt;
-		int y = ++cntt;
+		int x = ++n;
+		int y = ++n;
 		rangeToX(a, b, x, 1, k, rootOut);
 		xToRange(y, c, d, 1, k, rootIn);
 		// 所有使用该操作的流量都经过x -> y，所以这条边的容量设置为w
@@ -182,8 +182,14 @@ public class Code08_Until_It_Is_Over_1 {
 		p = in.nextInt();
 		m = in.nextInt();
 		k = in.nextInt();
+		n = k;
+		int s = ++n;
+		int t = ++n;
 		cntg = 1;
-		cntt = k;
+		addEdge(s, 1, p);
+		addEdge(1, s, 0);
+		addEdge(k, t, p);
+		addEdge(t, k, 0);
 		rootOut = buildOut(1, k);
 		rootIn = buildIn(1, k);
 		for (int i = 1, op, w, a, b, c, d; i <= m; i++) {
@@ -211,13 +217,6 @@ public class Code08_Until_It_Is_Over_1 {
 				rangeToRange(a, b, c, d, w);
 			}
 		}
-		n = cntt;
-		int s = ++n;
-		int t = ++n;
-		addEdge(s, 1, p);
-		addEdge(1, s, 0);
-		addEdge(k, t, p);
-		addEdge(t, k, 0);
 		out.println(maxflow(s, t));
 		out.flush();
 		out.close();
