@@ -23,7 +23,7 @@ package class212;
 //const int MAXN = 201;
 //const int MAXM = 50001;
 //ll INF = 1LL << 60;
-//int n;
+//int n, m;
 //
 //int head[MAXN];
 //int nxt[MAXM << 1];
@@ -113,47 +113,27 @@ package class212;
 //    }
 //}
 //
-//void findPath(int u, ll rest, int t) {
+//bool findPath(int u, int i, ll f, int t) {
+//    path[i] = u;
 //    if (u == t) {
-//        path[++pathLen] = u;
-//        pathFlow = rest;
-//        return;
+//        pathLen = i;
+//        pathFlow = f;
+//        return true;
 //    }
 //    for (int e = cur[u]; e > 0; e = nxt[e], cur[u] = e) {
 //        int v = to[e];
 //        ll lim = limit[e];
-//        if (dis[u] + 1 == dis[v] && lim > 0) {
-//            findPath(v, min(rest, lim), t);
-//            if (pathLen > 0) {
-//                path[++pathLen] = u;
-//                limit[e] -= pathFlow;
-//                return;
-//            }
+//        if (dis[u] + 1 == dis[v] && lim > 0 && findPath(v, i + 1, min(f, lim), t)) {
+//            limit[e] -= pathFlow;
+//            return true;
 //        }
 //    }
-//}
-//
-//void generatePaths(int s, int t) {
-//    pathLen = 0;
-//    pathFlow = 0;
-//    findPath(s, INF, t);
-//    while (pathLen > 0) {
-//        pathSiz++;
-//        pathStr += to_string(pathFlow) + ' ' + to_string(pathLen);
-//        for (int j = pathLen; j >= 1; j--) {
-//            pathStr += ' ' + to_string(path[j]);
-//        }
-//        pathStr += '\n';
-//        pathLen = 0;
-//        pathFlow = 0;
-//        findPath(s, INF, t);
-//    }
+//    return false;
 //}
 //
 //int main() {
 //    ios::sync_with_stdio(false);
 //    cin.tie(nullptr);
-//    int m;
 //    cin >> n >> m;
 //    int s = 1;
 //    int t = n;
@@ -167,7 +147,14 @@ package class212;
 //    rebuildGraph();
 //    bfs(s);
 //    while (dis[t] != n) {
-//        generatePaths(s, t);
+//        while (findPath(s, 1, INF, t)) {
+//            pathSiz++;
+//            pathStr += to_string(pathFlow) + ' ' + to_string(pathLen);
+//            for (int j = 1; j <= pathLen; j++) {
+//                pathStr += ' ' + to_string(path[j]);
+//            }
+//            pathStr += '\n';
+//        }
 //        bfs(s);
 //    }
 //    cout << pathSiz << '\n';

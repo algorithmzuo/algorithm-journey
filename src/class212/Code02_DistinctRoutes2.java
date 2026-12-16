@@ -20,7 +20,7 @@ package class212;
 //const int MAXN = 501;
 //const int MAXM = 1001;
 //int INF = 1 << 30;
-//int n;
+//int n, m;
 //
 //int head[MAXN];
 //int nxt[MAXM << 1];
@@ -107,30 +107,27 @@ package class212;
 //    }
 //}
 //
-//void findPath(int u, int rest, int t) {
+//bool findPath(int u, int i, int f, int t) {
+//    path[i] = u;
 //    if (u == t) {
-//        path[++pathLen] = u;
-//        pathFlow = rest;
-//        return;
+//        pathLen = i;
+//        pathFlow = f;
+//        return true;
 //    }
 //    for (int e = cur[u]; e > 0; e = nxt[e], cur[u] = e) {
 //        int v = to[e];
 //        int lim = limit[e];
-//        if (dis[u] + 1 == dis[v] && lim > 0) {
-//            findPath(v, min(rest, lim), t);
-//            if (pathLen > 0) {
-//                path[++pathLen] = u;
-//                limit[e] -= pathFlow;
-//                return;
-//            }
+//        if (dis[u] + 1 == dis[v] && lim > 0 && findPath(v, i + 1, min(f, lim), t)) {
+//            limit[e] -= pathFlow;
+//            return true;
 //        }
 //    }
+//    return false;
 //}
 //
 //int main() {
 //    ios::sync_with_stdio(false);
 //    cin.tie(nullptr);
-//    int m;
 //    cin >> n >> m;
 //    int s = 1;
 //    int t = n;
@@ -144,18 +141,12 @@ package class212;
 //    rebuildGraph();
 //    bfs(s);
 //    while (dis[t] != n) {
-//        pathLen = 0;
-//        pathFlow = 0;
-//        findPath(s, INF, t);
-//        while (pathLen > 0) {
+//        while (findPath(s, 1, INF, t)) {
 //            cout << pathLen << '\n';
-//            for (int j = pathLen; j >= 1; j--) {
+//            for (int j = 1; j <= pathLen; j++) {
 //                cout << path[j] << ' ';
 //            }
 //            cout << '\n';
-//            pathLen = 0;
-//            pathFlow = 0;
-//            findPath(s, INF, t);
 //        }
 //        bfs(s);
 //    }

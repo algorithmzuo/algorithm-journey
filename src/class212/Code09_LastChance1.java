@@ -39,7 +39,7 @@ public class Code09_LastChance1 {
 	public static int[] que = new int[MAXN];
 	public static int[] cur = new int[MAXN];
 
-	// 线段树优化建图，只有入树
+	// 线段树优化建图，只需要入树
 	public static int[] ls = new int[MAXN];
 	public static int[] rs = new int[MAXN];
 	public static int rootIn;
@@ -171,24 +171,22 @@ public class Code09_LastChance1 {
 		}
 	}
 
-	public static void findPath(int u, int rest, int t) {
+	public static boolean findPath(int u, int i, int f, int t) {
+		path[i] = u;
 		if (u == t) {
-			path[++pathLen] = u;
-			pathFlow = rest;
-			return;
+			pathLen = i;
+			pathFlow = f;
+			return true;
 		}
 		for (int e = cur[u]; e > 0; e = nxt[e], cur[u] = e) {
 			int v = to[e];
 			int lim = limit[e];
-			if (dis[u] + 1 == dis[v] && lim > 0) {
-				findPath(v, Math.min(rest, lim), t);
-				if (pathLen > 0) {
-					path[++pathLen] = u;
-					limit[e] -= pathFlow;
-					return;
-				}
+			if (dis[u] + 1 == dis[v] && lim > 0 && findPath(v, i + 1, Math.min(f, lim), t)) {
+				limit[e] -= pathFlow;
+				return true;
 			}
 		}
+		return false;
 	}
 
 	public static void main(String[] args) throws Exception {
@@ -235,19 +233,12 @@ public class Code09_LastChance1 {
 		rebuildGraph();
 		bfs(s);
 		while (dis[t] != n) {
-			pathLen = 0;
-			pathFlow = 0;
-			findPath(s, INF, t);
-			// 每条路径的最后一条边都是右点连向汇点的边，容量一定为1
-			// 所以每次pathFlow一定为1，分解出的路径数量等于最大流
-			// 每次得到的path，源点是path[pathLen]，汇点是path[1]
-			// path[pathLen - 1]是左点，得到原始编号需要减去m
-			// path[2]是右点，就是原始编号，其他节点一律忽略
-			while (pathLen > 0) {
-				out.println((path[pathLen - 1] - m) + " " + path[2]);
-				pathLen = 0;
-				pathFlow = 0;
-				findPath(s, INF, t);
+			while (findPath(s, 1, INF, t)) {
+				// 每次pathFlow都是1，分解的路径数量等于最大流
+				// path[1]是源点，path[pathLen]是汇点
+				// path[2]是左点编号，减去m得到原始编号
+				// path[pathLen - 1]是右点编号，也是原始编号
+				out.println((path[2] - m) + " " + path[pathLen - 1]);
 			}
 			bfs(s);
 		}

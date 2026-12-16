@@ -22,7 +22,7 @@ public class Code02_DistinctRoutes1 {
 	public static int MAXN = 501;
 	public static int MAXM = 1001;
 	public static int INF = 1 << 30;
-	public static int n;
+	public static int n, m;
 
 	public static int[] head = new int[MAXN];
 	public static int[] nxt = new int[MAXM << 1];
@@ -109,31 +109,29 @@ public class Code02_DistinctRoutes1 {
 		}
 	}
 
-	public static void findPath(int u, int rest, int t) {
+	public static boolean findPath(int u, int i, int f, int t) {
+		path[i] = u;
 		if (u == t) {
-			path[++pathLen] = u;
-			pathFlow = rest;
-			return;
+			pathLen = i;
+			pathFlow = f;
+			return true;
 		}
 		for (int e = cur[u]; e > 0; e = nxt[e], cur[u] = e) {
 			int v = to[e];
 			int lim = limit[e];
-			if (dis[u] + 1 == dis[v] && lim > 0) {
-				findPath(v, Math.min(rest, lim), t);
-				if (pathLen > 0) {
-					path[++pathLen] = u;
-					limit[e] -= pathFlow;
-					return;
-				}
+			if (dis[u] + 1 == dis[v] && lim > 0 && findPath(v, i + 1, Math.min(f, lim), t)) {
+				limit[e] -= pathFlow;
+				return true;
 			}
 		}
+		return false;
 	}
 
 	public static void main(String[] args) throws Exception {
 		FastReader in = new FastReader(System.in);
 		PrintWriter out = new PrintWriter(new OutputStreamWriter(System.out));
 		n = in.nextInt();
-		int m = in.nextInt();
+		m = in.nextInt();
 		int s = 1;
 		int t = n;
 		cntg = 1;
@@ -147,18 +145,12 @@ public class Code02_DistinctRoutes1 {
 		rebuildGraph();
 		bfs(s);
 		while (dis[t] != n) {
-			pathLen = 0;
-			pathFlow = 0;
-			findPath(s, INF, t);
-			while (pathLen > 0) {
+			while (findPath(s, 1, INF, t)) {
 				out.println(pathLen);
-				for (int j = pathLen; j >= 1; j--) {
+				for (int j = 1; j <= pathLen; j++) {
 					out.print(path[j] + " ");
 				}
 				out.println();
-				pathLen = 0;
-				pathFlow = 0;
-				findPath(s, INF, t);
 			}
 			bfs(s);
 		}

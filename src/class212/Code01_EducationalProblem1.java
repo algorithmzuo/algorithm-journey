@@ -23,7 +23,7 @@ public class Code01_EducationalProblem1 {
 	public static int MAXN = 201;
 	public static int MAXM = 50001;
 	public static long INF = 1L << 60;
-	public static int n;
+	public static int n, m;
 
 	public static int[] head = new int[MAXN];
 	public static int[] nxt = new int[MAXM << 1];
@@ -35,6 +35,8 @@ public class Code01_EducationalProblem1 {
 	public static int[] que = new int[MAXN];
 	public static int[] cur = new int[MAXN];
 
+	// 分解最大流
+	// 每条路径依次经过的节点、路径长度、路径流量
 	public static int[] path = new int[MAXN];
 	public static int pathLen;
 	public static long pathFlow;
@@ -119,52 +121,32 @@ public class Code01_EducationalProblem1 {
 		}
 	}
 
-	// 当前来到节点u，从源点走到u，沿途各边尚未分解的流量最小值为rest
-	// 到达汇点时确定pathFlow，回溯时逆序记录路径，并扣除沿途边上的这部分流量
-	// 固定从上一层走向下一层，没有转圈风险，遍历过程使用当前弧优化
-	public static void findPath(int u, long rest, int t) {
+	// 当前节点u是路径的第i个节点，沿途边的流量最小值为f，汇点为t
+	// 找到汇点时，路径的长度和流量确定，返回过程扣减沿途边的流量
+	// 继续使用分层图，从上一层走向下一层，防止转圈，继续使用当前弧优化
+	public static boolean findPath(int u, int i, long f, int t) {
+		path[i] = u;
 		if (u == t) {
-			path[++pathLen] = u;
-			pathFlow = rest;
-			return;
+			pathLen = i;
+			pathFlow = f;
+			return true;
 		}
 		for (int e = cur[u]; e > 0; e = nxt[e], cur[u] = e) {
 			int v = to[e];
 			long lim = limit[e];
-			if (dis[u] + 1 == dis[v] && lim > 0) {
-				findPath(v, Math.min(rest, lim), t);
-				if (pathLen > 0) {
-					path[++pathLen] = u;
-					limit[e] -= pathFlow;
-					return;
-				}
+			if (dis[u] + 1 == dis[v] && lim > 0 && findPath(v, i + 1, Math.min(f, lim), t)) {
+				limit[e] -= pathFlow;
+				return true;
 			}
 		}
-	}
-
-	// 在当前分层图中不断取出路径，直到无法取出更多路径
-	public static void generatePaths(int s, int t) {
-		pathLen = 0;
-		pathFlow = 0;
-		findPath(s, INF, t);
-		while (pathLen > 0) {
-			pathSiz++;
-			pathStr.append(pathFlow).append(' ').append(pathLen);
-			for (int j = pathLen; j >= 1; j--) {
-				pathStr.append(' ').append(path[j]);
-			}
-			pathStr.append('\n');
-			pathLen = 0;
-			pathFlow = 0;
-			findPath(s, INF, t);
-		}
+		return false;
 	}
 
 	public static void main(String[] args) throws Exception {
 		FastReader in = new FastReader(System.in);
 		PrintWriter out = new PrintWriter(new OutputStreamWriter(System.out));
 		n = in.nextInt();
-		int m = in.nextInt();
+		m = in.nextInt();
 		int s = 1;
 		int t = n;
 		cntg = 1;
@@ -177,9 +159,18 @@ public class Code01_EducationalProblem1 {
 		}
 		out.println(maxflow(s, t));
 		rebuildGraph();
+		// 每次bfs都会重置当前弧，分解最大流依然使用当前弧优化
 		bfs(s);
 		while (dis[t] != n) {
-			generatePaths(s, t);
+			while (findPath(s, 1, INF, t)) {
+				// 统计路径数量 + 拼接答案字符串，最后统一打印
+				pathSiz++;
+				pathStr.append(pathFlow).append(' ').append(pathLen);
+				for (int j = 1; j <= pathLen; j++) {
+					pathStr.append(' ').append(path[j]);
+				}
+				pathStr.append('\n');
+			}
 			bfs(s);
 		}
 		out.println(pathSiz);

@@ -159,24 +159,22 @@ package class212;
 //    }
 //}
 //
-//void findPath(int u, int rest, int t) {
+//bool findPath(int u, int i, int f, int t) {
+//    path[i] = u;
 //    if (u == t) {
-//        path[++pathLen] = u;
-//        pathFlow = rest;
-//        return;
+//        pathLen = i;
+//        pathFlow = f;
+//        return true;
 //    }
 //    for (int e = cur[u]; e > 0; e = nxt[e], cur[u] = e) {
 //        int v = to[e];
 //        int lim = limit[e];
-//        if (dis[u] + 1 == dis[v] && lim > 0) {
-//            findPath(v, min(rest, lim), t);
-//            if (pathLen > 0) {
-//                path[++pathLen] = u;
-//                limit[e] -= pathFlow;
-//                return;
-//            }
+//        if (dis[u] + 1 == dis[v] && lim > 0 && findPath(v, i + 1, min(f, lim), t)) {
+//            limit[e] -= pathFlow;
+//            return true;
 //        }
 //    }
+//    return false;
 //}
 //
 //int main() {
@@ -219,14 +217,8 @@ package class212;
 //    rebuildGraph();
 //    bfs(s);
 //    while (dis[t] != n) {
-//        pathLen = 0;
-//        pathFlow = 0;
-//        findPath(s, INF, t);
-//        while (pathLen > 0) {
-//            cout << (path[pathLen - 1] - m) << ' ' << path[2] << '\n';
-//            pathLen = 0;
-//            pathFlow = 0;
-//            findPath(s, INF, t);
+//        while (findPath(s, 1, INF, t)) {
+//            cout << (path[2] - m) << ' ' << path[pathLen - 1] << '\n';
 //        }
 //        bfs(s);
 //    }
