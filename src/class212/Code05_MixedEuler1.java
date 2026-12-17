@@ -176,13 +176,13 @@ public class Code05_MixedEuler1 {
 				addEdge(u, v, 0);
 			}
 		}
-		// 设置当前弧
+		// Hierholzer算法也需要当前弧优化
 		for (int i = 1; i <= n; i++) {
 			cur[i] = head[i];
 		}
 	}
 
-	// 有向图的欧拉回路
+	// Hierholzer算法求解有向图的欧拉回路
 	public static void euler(int u) {
 		for (int e = cur[u]; e > 0; e = cur[u]) {
 			cur[u] = nxt[e];
