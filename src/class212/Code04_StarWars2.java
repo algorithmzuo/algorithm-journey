@@ -96,11 +96,11 @@ package class212;
 //    return flow;
 //}
 //
-//bool check(double x, double sum) {
+//bool check(double sec, double sum) {
 //    fill(head + 1, head + n + 1, 0);
 //    cntg = 1;
 //    for (int i = 1; i <= m; i++) {
-//        addEdge(s, i + k, x * b[i]);
+//        addEdge(s, i + k, sec * b[i]);
 //        addEdge(i + k, s, 0);
 //        for (int j = 1; j <= k; j++) {
 //            if (mat[i][j] == 1) {

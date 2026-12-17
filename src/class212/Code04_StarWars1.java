@@ -99,13 +99,13 @@ public class Code04_StarWars1 {
 		return flow;
 	}
 
-	// 检查能否在x秒内摧毁所有机甲，sum为所有机甲的初始装甲值之和
-	public static boolean check(double x, double sum) {
+	// 检查能否在sec秒内摧毁所有机甲，sum为所有机甲的初始装甲值之和
+	public static boolean check(double sec, double sum) {
 		Arrays.fill(head, 1, n + 1, 0);
 		cntg = 1;
 		for (int i = 1; i <= m; i++) {
 			// 武器i在x秒内最多造成的伤害值为 x * b[i]
-			addEdge(s, i + k, x * b[i]);
+			addEdge(s, i + k, sec * b[i]);
 			addEdge(i + k, s, 0);
 			for (int j = 1; j <= k; j++) {
 				// 武器i可以攻击机甲j，那么a[j]点伤害就足够摧毁它
