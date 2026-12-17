@@ -1,15 +1,15 @@
 package class212;
 
 // 桥梁，java版
-// 一共有p个岛屿、m座双向桥，题目保证图连通
-// 任意两个岛屿之间最多有一座桥，桥的格式 a b c d，含义如下
-// 桥的两个端点a、b，从a到b的风速为c，从b到a的风速为d
+// 一共有p个岛屿，m座双向桥，岛屿编号1~p，桥编号1~m，题目保证图连通
+// 任意两个岛屿之间最多有一座桥，桥的格式 u v x y，含义如下
+// 桥的两个端点u、v，从u到v的风速为x，从v到u的风速为y
 // 从1号岛出发，每座桥恰好经过一次，最后回到1号岛
 // 一条路线的疲劳程度 = 沿途遇到的最大风速
 // 求最小的疲劳程度，并且打印最小疲劳程度的路线，任意一条即可
-// 如果无解，打印NIE
+// 如果无解，打印 "NIE"
 // 如果有解，第一行打印最小的疲劳程度，第二行依次打印经过的m座桥的编号
-// 2 <= p <= 1000    1 <= m <= 2000    1 <= c、d <= 1000
+// 2 <= p <= 1000    1 <= m <= 2000    1 <= x、y <= 1000
 // 测试链接 : https://www.luogu.com.cn/problem/P3511
 // 提交以下的code，提交时请把类名改成"Main"，可以通过所有测试用例
 
@@ -232,14 +232,21 @@ public class Code06_Bridges1 {
 		PrintWriter out = new PrintWriter(new OutputStreamWriter(System.out));
 		p = in.nextInt();
 		m = in.nextInt();
-		for (int i = 1; i <= m; i++) {
-			a[i] = in.nextInt();
-			b[i] = in.nextInt();
-			low[i] = in.nextInt();
-			high[i] = in.nextInt();
-			if (low[i] > high[i]) {
-				int tmp = b[i]; b[i] = a[i]; a[i] = tmp;
-				tmp = low[i]; low[i] = high[i]; high[i] = tmp;
+		for (int i = 1, u, v, x, y; i <= m; i++) {
+			u = in.nextInt();
+			v = in.nextInt();
+			x = in.nextInt();
+			y = in.nextInt();
+			if (x <= y) {
+				a[i] = u;
+				b[i] = v;
+				low[i] = x;
+				high[i] = y;
+			} else {
+				a[i] = v;
+				b[i] = u;
+				low[i] = y;
+				high[i] = x;
 			}
 		}
 		int ans = compute();
