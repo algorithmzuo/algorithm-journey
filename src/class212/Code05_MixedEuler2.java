@@ -172,21 +172,6 @@ package class212;
 //    path[++cntp] = u;
 //}
 //
-//bool compute() {
-//    n = p;
-//    int s = ++n;
-//    int t = ++n;
-//    cntg = 1;
-//    buildGraph();
-//    if (!check(s, t)) {
-//        return false;
-//    }
-//    rebuildGraph();
-//    cntp = 0;
-//    euler(1);
-//    return true;
-//}
-//
 //int main() {
 //    ios::sync_with_stdio(false);
 //    cin.tie(nullptr);
@@ -197,7 +182,15 @@ package class212;
 //        for (int i = 1; i <= m; i++) {
 //            cin >> a[i] >> b[i] >> op[i];
 //        }
-//        if (compute()) {
+//        n = p;
+//        int s = ++n;
+//        int t = ++n;
+//        cntg = 1;
+//        buildGraph();
+//        if (check(s, t)) {
+//            rebuildGraph();
+//            cntp = 0;
+//            euler(1);
 //            for (int i = cntp; i >= 1; i--) {
 //                cout << path[i] << ' ';
 //            }

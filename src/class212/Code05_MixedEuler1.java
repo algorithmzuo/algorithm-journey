@@ -128,16 +128,7 @@ public class Code05_MixedEuler1 {
 		}
 	}
 
-	// 题目已经保证，如果忽略边的方向，图是连通的
-	// 在此前提下，如果每个点的出度等于入度，可以推出有向图是强连通的，课上已经证明
-	// 有向图是强连通的 + 每个点的出度等于入度，可以推出有向图存在欧拉回路
-	// 所以关键就是，能否让每个点的出度等于入度
-	// 所有无向边先按照输入顺序随意定向
-	// 定义，点的diff = 点的出度 - 点的入度
-	// 如果反转初始方向为u -> v的无向边，那么u的diff减少2，v的diff增加2
-	// 所以如果存在某点的diff是奇数，一定无解
-	// 如果所有点的diff都是偶数，那么每个点的w = diff / 2
-	// 此时反转一条边，相当于沿初始方向发送1单位流量
+	// 能否通过反转操作，让每个点的出度等于入度
 	public static boolean check(int s, int t) {
 		int diff, w;
 		int sum = 0;
@@ -151,19 +142,18 @@ public class Code05_MixedEuler1 {
 			}
 			w = diff / 2;
 			if (diff > 0) {
-				// 需要净流出
+				// i号点需要，出度减少w，入度增加w
 				addEdge(s, i, w);
 				addEdge(i, s, 0);
 				sum += w;
 			} else {
-				// 需要净流入
+				// i号点需要，入度减少w，出度增加w
 				addEdge(i, t, -w);
 				addEdge(t, i, 0);
 			}
 		}
-		// 所有点的diff累加和一定为0
-		// 所以源点所有出边的容量之和，等于汇点所有入边的容量之和，都是sum
-		// 如果最大流 == sum，说明每个点需要的净流出或者净流入都能满足
+		// 所有点的diff累加和一定为0，源点出边容量和 = 汇点入边容量和 = sum
+		// 如果最大流 == sum，说明每个点的需要都已经满足
 		return maxflow(s, t) == sum;
 	}
 
@@ -200,21 +190,6 @@ public class Code05_MixedEuler1 {
 		path[++cntp] = u;
 	}
 
-	public static boolean compute() {
-		n = p;
-		int s = ++n;
-		int t = ++n;
-		cntg = 1;
-		buildGraph();
-		if (!check(s, t)) {
-			return false;
-		}
-		rebuildGraph();
-		cntp = 0;
-		euler(1);
-		return true;
-	}
-
 	public static void main(String[] args) throws Exception {
 		FastReader in = new FastReader(System.in);
 		PrintWriter out = new PrintWriter(new OutputStreamWriter(System.out));
@@ -227,7 +202,15 @@ public class Code05_MixedEuler1 {
 				b[i] = in.nextInt();
 				op[i] = in.nextChar();
 			}
-			if (compute()) {
+			n = p;
+			int s = ++n;
+			int t = ++n;
+			cntg = 1;
+			buildGraph();
+			if (check(s, t)) {
+				rebuildGraph();
+				cntp = 0;
+				euler(1);
 				for (int i = cntp; i >= 1; i--) {
 					out.print(path[i] + " ");
 				}
