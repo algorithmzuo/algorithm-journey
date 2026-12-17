@@ -128,7 +128,7 @@ public class Code05_MixedEuler1 {
 		}
 	}
 
-	// 能否通过反转操作，让每个点的出度等于入度
+	// 检查能否通过反转操作，让每个点的出度等于入度
 	public static boolean check(int s, int t) {
 		int diff, w;
 		int sum = 0;
@@ -157,7 +157,7 @@ public class Code05_MixedEuler1 {
 		return maxflow(s, t) == sum;
 	}
 
-	// 根据最大流恢复每条边的方向，重新建立有向图
+	// 每条边的方向都已经确定，重新建立有向图
 	public static void rebuildGraph() {
 		// 清空head数组，但是不要清空cntg
 		// 重新建图，新加的边继续往后分配编号即可
@@ -182,6 +182,7 @@ public class Code05_MixedEuler1 {
 		}
 	}
 
+	// 有向图的欧拉回路
 	public static void euler(int u) {
 		for (int e = cur[u]; e > 0; e = cur[u]) {
 			cur[u] = nxt[e];
