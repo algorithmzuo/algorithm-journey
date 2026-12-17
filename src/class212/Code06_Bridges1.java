@@ -2,14 +2,14 @@ package class212;
 
 // 桥梁，java版
 // 一共有p个岛屿、m座双向桥，题目保证图连通
-// 任意两个岛屿之间最多有一座桥，桥的格式 u v x y，含义如下
-// 从u到v的风速为x，从v到u的风速为y
+// 任意两个岛屿之间最多有一座桥，桥的格式 a b c d，含义如下
+// 桥的两个端点a、b，从a到b的风速为c，从b到a的风速为d
 // 从1号岛出发，每座桥恰好经过一次，最后回到1号岛
 // 一条路线的疲劳程度 = 沿途遇到的最大风速
 // 求最小的疲劳程度，并且打印最小疲劳程度的路线，任意一条即可
 // 如果无解，打印NIE
 // 如果有解，第一行打印最小的疲劳程度，第二行依次打印经过的m座桥的编号
-// 2 <= p <= 1000    1 <= m <= 2000    1 <= x、y <= 1000
+// 2 <= p <= 1000    1 <= m <= 2000    1 <= c、d <= 1000
 // 测试链接 : https://www.luogu.com.cn/problem/P3511
 // 提交以下的code，提交时请把类名改成"Main"，可以通过所有测试用例
 
@@ -25,23 +25,23 @@ public class Code06_Bridges1 {
 	public static int INF = 1 << 30;
 	public static int p, m, n;
 
-	// 读入数据时，重新组织一下
-	// 让风速较小的方向为a -> b，风速为low
-	// 让风速较大的方向为b -> a，风速为high
+	// 读入桥的信息，并且整理一下数据，保证 low[i] <= high[i]
+	// 从a到b作为初始方向，风速为low，从b到a作为反转方向，风速为high
 	public static int[] a = new int[MAXM];
 	public static int[] b = new int[MAXM];
 	public static int[] low = new int[MAXM];
 	public static int[] high = new int[MAXM];
 
+	// 出度、入度
 	public static int[] outDeg = new int[MAXN];
 	public static int[] inDeg = new int[MAXN];
 
-	// 如果eid[i] == 0，说明第i座桥只能沿初始方向走
-	// 否则可以反转，eid[i]是该边在流网络中的正向边编号
-	public static int[] eid = new int[MAXM];
+	// 如果edgeId[i] > 0，说明第i座桥两个方向都能走，记录该桥对应的正向边编号
+	// 如果edgeId[i] = 0，说明第i座桥只能按照风速小的方向走
+	public static int[] edgeId = new int[MAXM];
 
-	// 重建有向图之后，pid[e]表示第e条边对应的原始桥编号
-	public static int[] pid = new int[MAXM << 1];
+	// 重建有向图之后，bridgeId[e]表示第e条边对应的原始桥的编号
+	public static int[] bridgeId = new int[MAXM << 1];
 
 	// 欧拉回路，记录经过的桥的编号
 	public static int[] path = new int[MAXM];
@@ -120,18 +120,19 @@ public class Code06_Bridges1 {
 			head[i] = outDeg[i] = inDeg[i] = 0;
 		}
 		for (int i = 1, u, v; i <= m; i++) {
+			// 风速小的方向，作为初始方向
 			u = a[i];
 			v = b[i];
 			outDeg[u]++;
 			inDeg[v]++;
-			if (high[i] > x) {
-				// 反方向不能走，只能从u走到v
-				eid[i] = 0;
-			} else {
-				// 两个方向都能走，每条无向边最多反转一次
+			if (high[i] <= x) {
+				// 两个方向都能走，可以反转
 				addEdge(u, v, 1);
-				eid[i] = cntg;
+				edgeId[i] = cntg;
 				addEdge(v, u, 0);
+			} else {
+				// 只能按照初始方向走
+				edgeId[i] = 0;
 			}
 		}
 	}
@@ -170,26 +171,26 @@ public class Code06_Bridges1 {
 		for (int i = 1, u, v, e; i <= m; i++) {
 			u = a[i];
 			v = b[i];
-			e = eid[i];
-			// 如果是无向边，又有实际流量，说明需要反转
+			e = edgeId[i];
+			// 当前的边可以反转，又有实际流量，说明需要反转
 			if (e > 0 && limit[e ^ 1] > 0) {
 				addEdge(v, u, 0);
 			} else {
 				addEdge(u, v, 0);
 			}
-			pid[cntg] = i;
+			bridgeId[cntg] = i;
 		}
 		for (int i = 1; i <= n; i++) {
 			cur[i] = head[i];
 		}
 	}
 
-	// 题目要求打印桥的编号，所以在回溯过程中记录经过的桥的编号
+	// 题目要求打印桥的编号，那么欧拉回路记录边即可
 	public static void euler(int u) {
 		for (int e = cur[u]; e > 0; e = cur[u]) {
 			cur[u] = nxt[e];
 			euler(to[e]);
-			path[++cntp] = pid[e];
+			path[++cntp] = bridgeId[e];
 		}
 	}
 
@@ -198,6 +199,8 @@ public class Code06_Bridges1 {
 		int s = ++n;
 		int t = ++n;
 		int l = 0, r = 0;
+		// 注意设置风速的下限，l = 所有桥的low数值的最大值
+		// 因为每座桥都必须经过，所以需要保证每座桥的初始方向都能走
 		for (int i = 1; i <= m; i++) {
 			l = Math.max(l, low[i]);
 			r = Math.max(r, high[i]);
@@ -229,21 +232,14 @@ public class Code06_Bridges1 {
 		PrintWriter out = new PrintWriter(new OutputStreamWriter(System.out));
 		p = in.nextInt();
 		m = in.nextInt();
-		for (int i = 1, u, v, x, y; i <= m; i++) {
-			u = in.nextInt();
-			v = in.nextInt();
-			x = in.nextInt();
-			y = in.nextInt();
-			if (x <= y) {
-				a[i] = u;
-				b[i] = v;
-				low[i] = x;
-				high[i] = y;
-			} else {
-				a[i] = v;
-				b[i] = u;
-				low[i] = y;
-				high[i] = x;
+		for (int i = 1; i <= m; i++) {
+			a[i] = in.nextInt();
+			b[i] = in.nextInt();
+			low[i] = in.nextInt();
+			high[i] = in.nextInt();
+			if (low[i] > high[i]) {
+				int tmp = b[i]; b[i] = a[i]; a[i] = tmp;
+				tmp = low[i]; low[i] = high[i]; high[i] = tmp;
 			}
 		}
 		int ans = compute();

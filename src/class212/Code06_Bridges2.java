@@ -2,14 +2,14 @@ package class212;
 
 // 桥梁，C++版
 // 一共有p个岛屿、m座双向桥，题目保证图连通
-// 任意两个岛屿之间最多有一座桥，桥的格式 u v x y，含义如下
-// 从u到v的风速为x，从v到u的风速为y
+// 任意两个岛屿之间最多有一座桥，桥的格式 a b c d，含义如下
+// 桥的两个端点a、b，从a到b的风速为c，从b到a的风速为d
 // 从1号岛出发，每座桥恰好经过一次，最后回到1号岛
 // 一条路线的疲劳程度 = 沿途遇到的最大风速
 // 求最小的疲劳程度，并且打印最小疲劳程度的路线，任意一条即可
 // 如果无解，打印NIE
 // 如果有解，第一行打印最小的疲劳程度，第二行依次打印经过的m座桥的编号
-// 2 <= p <= 1000    1 <= m <= 2000    1 <= x、y <= 1000
+// 2 <= p <= 1000    1 <= m <= 2000    1 <= c、d <= 1000
 // 测试链接 : https://www.luogu.com.cn/problem/P3511
 // 如下实现是C++的版本，C++版本和java版本逻辑完全一样
 // 提交如下代码，可以通过所有测试用例
@@ -31,8 +31,8 @@ package class212;
 //int outDeg[MAXN];
 //int inDeg[MAXN];
 //
-//int eid[MAXM];
-//int pid[MAXM << 1];
+//int edgeId[MAXM];
+//int bridgeId[MAXM << 1];
 //
 //int path[MAXM];
 //int cntp;
@@ -114,12 +114,12 @@ package class212;
 //        v = b[i];
 //        outDeg[u]++;
 //        inDeg[v]++;
-//        if (high[i] > x) {
-//            eid[i] = 0;
-//        } else {
+//        if (high[i] <= x) {
 //            addEdge(u, v, 1);
-//            eid[i] = cntg;
+//            edgeId[i] = cntg;
 //            addEdge(v, u, 0);
+//        } else {
+//            edgeId[i] = 0;
 //        }
 //    }
 //}
@@ -157,13 +157,13 @@ package class212;
 //    for (int i = 1, u, v, e; i <= m; i++) {
 //        u = a[i];
 //        v = b[i];
-//        e = eid[i];
+//        e = edgeId[i];
 //        if (e > 0 && limit[e ^ 1] > 0) {
 //            addEdge(v, u, 0);
 //        } else {
 //            addEdge(u, v, 0);
 //        }
-//        pid[cntg] = i;
+//        bridgeId[cntg] = i;
 //    }
 //    for (int i = 1; i <= n; i++) {
 //        cur[i] = head[i];
@@ -174,7 +174,7 @@ package class212;
 //    for (int e = cur[u]; e > 0; e = cur[u]) {
 //        cur[u] = nxt[e];
 //        euler(to[e]);
-//        path[++cntp] = pid[e];
+//        path[++cntp] = bridgeId[e];
 //    }
 //}
 //
@@ -211,18 +211,11 @@ package class212;
 //    ios::sync_with_stdio(false);
 //    cin.tie(nullptr);
 //    cin >> p >> m;
-//    for (int i = 1, u, v, x, y; i <= m; i++) {
-//        cin >> u >> v >> x >> y;
-//        if (x <= y) {
-//            a[i] = u;
-//            b[i] = v;
-//            low[i] = x;
-//            high[i] = y;
-//        } else {
-//            a[i] = v;
-//            b[i] = u;
-//            low[i] = y;
-//            high[i] = x;
+//    for (int i = 1; i <= m; i++) {
+//        cin >> a[i] >> b[i] >> low[i] >> high[i];
+//        if (low[i] > high[i]) {
+//            swap(a[i], b[i]);
+//            swap(low[i], high[i]);
 //        }
 //    }
 //    int ans = compute();
