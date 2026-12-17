@@ -235,9 +235,10 @@ public class Code09_LastChance1 {
 		while (dis[t] != n) {
 			while (findPath(s, 1, INF, t)) {
 				// 每次pathFlow都是1，分解的路径数量等于最大流
-				// path[1]是源点，path[pathLen]是汇点
-				// path[2]是左点编号，减去m得到原始编号
-				// path[pathLen - 1]是右点编号，也是原始编号
+				// path[1]是源点，path[2]是左点
+				// path[pathLen - 1]是右点，path[pathLen]是汇点
+				// 原始左点编号 = path[2] - m
+				// 原始右点编号 = path[pathLen - 1]
 				out.println((path[2] - m) + " " + path[pathLen - 1]);
 			}
 			bfs(s);
