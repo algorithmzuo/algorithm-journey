@@ -213,6 +213,7 @@ public class Code09_LastChance1 {
 		int t = ++n;
 		cntg = 1;
 		rootIn = buildIn(1, m);
+		// 不同类型的左点向右点连边
 		for (int i = 1, l, r, k, a, b; i <= p; i++) {
 			l = m + i;
 			op[i] = in.nextInt();
