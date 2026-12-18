@@ -26,6 +26,7 @@ package class212;
 //int coin[MAXB];
 //
 //int lastCustomer[MAXB];
+//
 //bool linked[MAXN][MAXN];
 //
 //int head[MAXN];
