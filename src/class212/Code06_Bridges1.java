@@ -163,7 +163,6 @@ public class Code06_Bridges1 {
 		return maxflow(s, t) == sum;
 	}
 
-	// 根据最大流恢复每座桥的方向，重新建立有向图
 	public static void rebuildGraph() {
 		for (int i = 1; i <= n; i++) {
 			head[i] = 0;
@@ -172,12 +171,12 @@ public class Code06_Bridges1 {
 			u = a[i];
 			v = b[i];
 			e = edgeId[i];
-			// 当前的边可以反转，又有实际流量，说明需要反转
 			if (e > 0 && limit[e ^ 1] > 0) {
 				addEdge(v, u, 0);
 			} else {
 				addEdge(u, v, 0);
 			}
+			// 记录当前边对应的桥的编号
 			bridgeId[cntg] = i;
 		}
 		for (int i = 1; i <= n; i++) {
@@ -185,7 +184,7 @@ public class Code06_Bridges1 {
 		}
 	}
 
-	// 题目要求打印桥的编号，那么欧拉回路记录边即可
+	// 本题要求欧拉回路记录依次通过的桥
 	public static void euler(int u) {
 		for (int e = cur[u]; e > 0; e = cur[u]) {
 			cur[u] = nxt[e];
@@ -218,8 +217,9 @@ public class Code06_Bridges1 {
 		if (ans == -1) {
 			return -1;
 		}
-		// ans一定是最优答案，但是后续的二分检查可能覆盖了最大流的结果
-		// 所以重新跑一次check，然后去生成方案
+		// ans一定是最优答案
+		// 但是后续的二分检查可能覆盖了最大流的结果
+		// 所以重新跑一次check，然后生成方案
 		check(ans, s, t);
 		rebuildGraph();
 		cntp = 0;
