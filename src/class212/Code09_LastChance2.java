@@ -135,6 +135,12 @@ package class212;
 //}
 //
 //int compute(int s, int t) {
+//    for (int i = 1; i <= p; i++) {
+//        if (op[i] == 2) {
+//            addEdge(s, m + i, 2);
+//            addEdge(m + i, s, 0);
+//        }
+//    }
 //    int ans = maxflow(s, t);
 //    for (int i = 1; i <= p; i++) {
 //        if (op[i] != 2) {
@@ -204,8 +210,6 @@ package class212;
 //            cin >> a >> b;
 //            xToRange(l, a, b, 1, m, rootIn);
 //        } else {
-//            addEdge(s, l, 2);
-//            addEdge(l, s, 0);
 //            for (int j = 1; j <= 3; j++) {
 //                cin >> r;
 //                addEdge(l, r, 1);
