@@ -138,19 +138,21 @@ public class Code09_LastChance1 {
 		}
 	}
 
-	// 题目追求选中的右点尽量多，无所谓哪个左点选中了当前右点
-	// 所有2型左点的候选集合互不相交，所以强制满足一个原本没选的2型左点
-	// 最多抢走两个0型或1型左点的选择，自己又能选中两个右点，答案不会变差
-	// 所以可以优先满足所有2型左点，但是不能固定具体选择
-	// 第一次跑最大流，源点只连向2型左点，每条边的容量为2
-	// 因为这些左点的候选集合互不相交，所以这些边一定全部满流
-	// 第二次跑最大流，源点再连向0型和1型左点，保留之前的残量网络，继续增广
-	// 因为增广路不会回到源点，所以源点连向2型左点的边不会退流
+	// 第一次跑最大流，先满足所有2型左点
+	// 再看看能不能满足更多的0型和1型左点
+	// 保留之前的残量网络，源点连向0型和1型左点
+	// 第二次跑最大流，继续增广
 	// 如果0型或1型左点抢走了某个2型左点已经选中的右点
-	// 那么这个2型左点必然换了其他候选右点，始终保持两个选择
-	// 当不存在新的增广路时，说明无论如何调整，都无法选中更多右点
-	// 此时既达到了最大流，又满足了原题的所有限制，所以方案最优
+	// 那么这个2型左点必然更换了选择，但始终保持选择两个右点
+	// 不存在新的增广路时，说明无论如何调整，都无法选中更多右点
+	// 既达到了最大流，又满足了原题的所有限制
 	public static int compute(int s, int t) {
+		// 右点向汇点连边，每个右点最多被选一次
+		for (int i = 1; i <= m; i++) {
+			addEdge(i, t, 1);
+			addEdge(t, i, 0);
+		}
+		// 源点向2型左点连边
 		for (int i = 1; i <= p; i++) {
 			if (op[i] == 2) {
 				addEdge(s, m + i, 2);
@@ -158,6 +160,7 @@ public class Code09_LastChance1 {
 			}
 		}
 		int ans = maxflow(s, t);
+		// 源点向0型和1型左点连边
 		for (int i = 1; i <= p; i++) {
 			if (op[i] != 2) {
 				addEdge(s, m + i, 1);
@@ -209,11 +212,6 @@ public class Code09_LastChance1 {
 		int s = ++n;
 		int t = ++n;
 		cntg = 1;
-		// 每个右点最多被选择一次
-		for (int i = 1; i <= m; i++) {
-			addEdge(i, t, 1);
-			addEdge(t, i, 0);
-		}
 		rootIn = buildIn(1, m);
 		for (int i = 1, l, r, k, a, b; i <= p; i++) {
 			l = m + i;
@@ -222,7 +220,7 @@ public class Code09_LastChance1 {
 				k = in.nextInt();
 				for (int j = 1; j <= k; j++) {
 					r = in.nextInt();
-					addEdge(l, r, 1);
+					addEdge(l, r, INF);
 					addEdge(r, l, 0);
 				}
 			} else if (op[i] == 1) {
@@ -232,7 +230,7 @@ public class Code09_LastChance1 {
 			} else {
 				for (int j = 1; j <= 3; j++) {
 					r = in.nextInt();
-					addEdge(l, r, 1);
+					addEdge(l, r, INF);
 					addEdge(r, l, 0);
 				}
 			}

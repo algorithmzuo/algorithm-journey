@@ -135,6 +135,10 @@ package class212;
 //}
 //
 //int compute(int s, int t) {
+//    for (int i = 1; i <= m; i++) {
+//        addEdge(i, t, 1);
+//        addEdge(t, i, 0);
+//    }
 //    for (int i = 1; i <= p; i++) {
 //        if (op[i] == 2) {
 //            addEdge(s, m + i, 2);
@@ -191,10 +195,6 @@ package class212;
 //    int s = ++n;
 //    int t = ++n;
 //    cntg = 1;
-//    for (int i = 1; i <= m; i++) {
-//        addEdge(i, t, 1);
-//        addEdge(t, i, 0);
-//    }
 //    rootIn = buildIn(1, m);
 //    for (int i = 1, l, r, k, a, b; i <= p; i++) {
 //        l = m + i;
@@ -203,7 +203,7 @@ package class212;
 //            cin >> k;
 //            for (int j = 1; j <= k; j++) {
 //                cin >> r;
-//                addEdge(l, r, 1);
+//                addEdge(l, r, INF);
 //                addEdge(r, l, 0);
 //            }
 //        } else if (op[i] == 1) {
@@ -212,7 +212,7 @@ package class212;
 //        } else {
 //            for (int j = 1; j <= 3; j++) {
 //                cin >> r;
-//                addEdge(l, r, 1);
+//                addEdge(l, r, INF);
 //                addEdge(r, l, 0);
 //            }
 //        }
