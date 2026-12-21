@@ -25,7 +25,8 @@ public class Code03_CableTV1 {
 	public static int INF = 1 << 30;
 	public static int p, m, n;
 
-	public static boolean[][] graph = new boolean[MAXN][MAXN];
+	// 检查重边
+	public static boolean[][] check = new boolean[MAXN][MAXN];
 
 	public static int[] head = new int[MAXN];
 	public static int[] nxt = new int[MAXM << 1];
@@ -99,16 +100,14 @@ public class Code03_CableTV1 {
 		int ans = p;
 		for (int i = 1; i <= p; i++) {
 			for (int j = i + 1; j <= p; j++) {
-				if (!graph[i][j]) {
-					// 恢复边的初始状况
-					for (int e = 2; e <= cntg; e += 2) {
-						limit[e] += limit[e ^ 1];
-						limit[e ^ 1] = 0;
-					}
-					ans = Math.min(ans, maxflow(i + p, j));
-					if (ans == 0) {
-						return 0;
-					}
+				// 恢复边的初始状况
+				for (int e = 2; e <= cntg; e += 2) {
+					limit[e] += limit[e ^ 1];
+					limit[e ^ 1] = 0;
+				}
+				ans = Math.min(ans, maxflow(i + p, j));
+				if (ans == 0) {
+					return 0;
 				}
 			}
 		}
@@ -128,7 +127,7 @@ public class Code03_CableTV1 {
 			}
 			for (int i = 1; i <= p; i++) {
 				for (int j = 1; j <= p; j++) {
-					graph[i][j] = false;
+					check[i][j] = false;
 				}
 				addEdge(i, i + p, 1);
 				addEdge(i + p, i, 0);
@@ -138,9 +137,8 @@ public class Code03_CableTV1 {
 				v = in.nextInt();
 				u++;
 				v++;
-				if (!graph[u][v]) {
-					graph[u][v] = true;
-					graph[v][u] = true;
+				if (!check[u][v]) {
+					check[u][v] = check[v][u] = true;
 					addEdge(u + p, v, INF);
 					addEdge(v, u + p, 0);
 					addEdge(v + p, u, INF);
