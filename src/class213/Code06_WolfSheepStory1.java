@@ -15,7 +15,7 @@ import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 
-public class Code06_WolfAndSheep1 {
+public class Code06_WolfSheepStory1 {
 
 	public static int MAXN = 20001;
 	public static int MAXM = 50001;
