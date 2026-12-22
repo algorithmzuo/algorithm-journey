@@ -98,10 +98,10 @@ public class Code01_Sabotage1 {
 		n = in.nextInt();
 		m = in.nextInt();
 		while (n != 0 || m != 0) {
+			cntg = 1;
 			for (int i = 1; i <= n; i++) {
 				head[i] = 0;
 			}
-			cntg = 1;
 			for (int i = 1, u, v, w; i <= m; i++) {
 				u = in.nextInt();
 				v = in.nextInt();

@@ -6,11 +6,11 @@ package class213;
 // 希望破坏若干个点，使得剩下的点中，至少有两个点是不连通的
 // 打印最少需要破坏的点数，如果原图不连通打印0
 // 如果无论怎么破坏，剩余的图都连通，打印p
-// 特别规定，空图和只有一个点的图是连通的
-// 可能包含多组测试数据，遇到文件结束符停止
+// 特别规定，没有点的图和只有一个点的图是连通的
+// 可能包含多组测试数据，测试组数会给出，最多20组
 // 0 <= p <= 50
-// 测试链接 : https://www.luogu.com.cn/problem/UVA1660
-// 测试链接 : https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=4535
+// 测试链接 : https://www.luogu.com.cn/problem/SP300
+// 测试链接 : https://www.spoj.com/problems/CABLETV/
 // 提交以下的code，提交时请把类名改成"Main"，可以通过所有测试用例
 
 import java.io.IOException;
@@ -25,8 +25,7 @@ public class Code03_CableTV1 {
 	public static int INF = 1 << 30;
 	public static int p, m, n;
 
-	// 检查重边
-	public static boolean[][] check = new boolean[MAXN][MAXN];
+	public static boolean[][] graph = new boolean[MAXN][MAXN];
 
 	public static int[] head = new int[MAXN];
 	public static int[] nxt = new int[MAXM << 1];
@@ -100,14 +99,16 @@ public class Code03_CableTV1 {
 		int ans = p;
 		for (int i = 1; i <= p; i++) {
 			for (int j = i + 1; j <= p; j++) {
-				// 恢复边的初始状况
-				for (int e = 2; e <= cntg; e += 2) {
-					limit[e] += limit[e ^ 1];
-					limit[e ^ 1] = 0;
-				}
-				ans = Math.min(ans, maxflow(i + p, j));
-				if (ans == 0) {
-					return 0;
+				if (!graph[i][j]) {
+					// 恢复初始容量
+					for (int e = 2; e <= cntg; e += 2) {
+						limit[e] += limit[e ^ 1];
+						limit[e ^ 1] = 0;
+					}
+					ans = Math.min(ans, maxflow(i + p, j));
+					if (ans == 0) {
+						return 0;
+					}
 				}
 			}
 		}
@@ -117,18 +118,21 @@ public class Code03_CableTV1 {
 	public static void main(String[] args) throws IOException {
 		FastReader in = new FastReader(System.in);
 		PrintWriter out = new PrintWriter(new OutputStreamWriter(System.out));
-		p = in.nextInt();
-		while (p != -1) {
+		int test = in.nextInt();
+		for (int c = 1; c <= test; c++) {
+			p = in.nextInt();
 			m = in.nextInt();
 			n = p << 1;
 			cntg = 1;
+			for (int i = 1; i <= p; i++) {
+				for (int j = 1; j <= p; j++) {
+					graph[i][j] = false;
+				}
+			}
 			for (int i = 1; i <= n; i++) {
 				head[i] = 0;
 			}
 			for (int i = 1; i <= p; i++) {
-				for (int j = 1; j <= p; j++) {
-					check[i][j] = false;
-				}
 				addEdge(i, i + p, 1);
 				addEdge(i + p, i, 0);
 			}
@@ -137,8 +141,9 @@ public class Code03_CableTV1 {
 				v = in.nextInt();
 				u++;
 				v++;
-				if (!check[u][v]) {
-					check[u][v] = check[v][u] = true;
+				if (!graph[u][v]) {
+					graph[u][v] = true;
+					graph[v][u] = true;
 					addEdge(u + p, v, INF);
 					addEdge(v, u + p, 0);
 					addEdge(v + p, u, INF);
@@ -146,14 +151,12 @@ public class Code03_CableTV1 {
 				}
 			}
 			out.println(compute());
-			p = in.nextInt();
 		}
 		out.flush();
 		out.close();
 	}
 
 	// 读写工具类
-	// 本题所有整数都非负，跳过空白、括号和逗号，读到文件结束返回-1
 	static class FastReader {
 
 		private final byte[] buffer = new byte[1 << 16];
@@ -174,20 +177,26 @@ public class Code03_CableTV1 {
 			return buffer[ptr++];
 		}
 
+		// 跳过无效字符，读取整数
 		int nextInt() throws IOException {
 			int c;
 			do {
 				c = readByte();
-				if (c == -1) {
-					return -1;
-				}
-			} while (c < '0' || c > '9');
+			} while ((c < '0' || c > '9') && c != '-' && c != -1);
+			if (c == -1) {
+				return -1;
+			}
+			boolean neg = false;
+			if (c == '-') {
+				neg = true;
+				c = readByte();
+			}
 			int val = 0;
 			while (c >= '0' && c <= '9') {
 				val = val * 10 + (c - '0');
 				c = readByte();
 			}
-			return val;
+			return neg ? -val : val;
 		}
 
 	}
