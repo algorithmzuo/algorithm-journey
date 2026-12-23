@@ -16,7 +16,7 @@ import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 
-public class Code09_LandPlan1 {
+public class Code11_LandPlan1 {
 
 	public static int MAXN = 201;
 	public static int MAXM = 1001;

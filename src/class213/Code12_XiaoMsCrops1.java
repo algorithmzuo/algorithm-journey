@@ -1,16 +1,17 @@
 package class213;
 
-// 有线电视网络，java版
-// 一共p个点，m条无向边，点编号从0到p-1，边格式为"(u,v)"，u < v
-// 如果破坏一个点，那么和该点相连的所有边都会失效
-// 希望破坏若干个点，使得剩下的点中，至少有两个点是不连通的
-// 打印最少需要破坏的点数，如果原图不连通打印0
-// 如果无论怎么破坏，剩余的图都连通，打印p
-// 特别规定，没有点的图和只有一个点的图是连通的
-// 可能包含多组测试数据，测试组数会给出，最多20组
-// 0 <= p <= 50
-// 测试链接 : https://www.luogu.com.cn/problem/SP300
-// 测试链接 : https://www.spoj.com/problems/CABLETV/
+// 小M的作物，java版
+// 一共p种作物，每种作物都要选择耕地A或者耕地B
+// 给定每种作物在耕地A的收益，再给定每种作物在耕地B的收益
+// 然后给定m个组合，格式 k c d <k个作物的编号>，含义如下
+// 如果这k种作物都种在A，额外获得c的收益
+// 如果这k种作物都种在B，额外获得d的收益
+// 如果这k种作物分开了，该组合没有额外收益
+// 打印能获得的最大收益总和
+// 1 <= k < p <= 1000
+// 1 <= m <= 1000
+// 0 <= 收益值 <= 1000
+// 测试链接 : https://www.luogu.com.cn/problem/P1361
 // 提交以下的code，提交时请把类名改成"Main"，可以通过所有测试用例
 
 import java.io.IOException;
@@ -18,14 +19,12 @@ import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 
-public class Code03_CableTV1 {
+public class Code12_XiaoMsCrops1 {
 
-	public static int MAXN = 101;
-	public static int MAXM = 3001;
+	public static int MAXN = 5001;
+	public static int MAXM = 3000001;
 	public static int INF = 1 << 30;
 	public static int p, m, n;
-
-	public static boolean[][] graph = new boolean[MAXN][MAXN];
 
 	public static int[] head = new int[MAXN];
 	public static int[] nxt = new int[MAXM << 1];
@@ -95,63 +94,60 @@ public class Code03_CableTV1 {
 		return flow;
 	}
 
-	public static int compute() {
-		int ans = p;
-		for (int i = 1; i <= p; i++) {
-			for (int j = i + 1; j <= p; j++) {
-				if (!graph[i][j]) {
-					// 恢复初始容量
-					for (int e = 2; e <= cntg; e += 2) {
-						limit[e] += limit[e ^ 1];
-						limit[e ^ 1] = 0;
-					}
-					ans = Math.min(ans, maxflow(i + p, j));
-					if (ans == 0) {
-						return 0;
-					}
-				}
-			}
-		}
-		return ans;
-	}
-
 	public static void main(String[] args) throws IOException {
 		FastReader in = new FastReader(System.in);
 		PrintWriter out = new PrintWriter(new OutputStreamWriter(System.out));
-		int test = in.nextInt();
-		for (int c = 1; c <= test; c++) {
-			p = in.nextInt();
-			m = in.nextInt();
-			n = p << 1;
-			cntg = 1;
-			for (int i = 1; i <= p; i++) {
-				for (int j = 1; j <= p; j++) {
-					graph[i][j] = false;
-				}
-			}
-			for (int i = 1; i <= n; i++) {
-				head[i] = 0;
-			}
-			for (int i = 1; i <= p; i++) {
-				addEdge(i, i + p, 1);
-				addEdge(i + p, i, 0);
-			}
-			for (int i = 1, u, v; i <= m; i++) {
-				u = in.nextInt();
-				v = in.nextInt();
-				u++;
-				v++;
-				if (!graph[u][v]) {
-					graph[u][v] = true;
-					graph[v][u] = true;
-					addEdge(u + p, v, INF);
-					addEdge(v, u + p, 0);
-					addEdge(v + p, u, INF);
-					addEdge(u, v + p, 0);
-				}
-			}
-			out.println(compute());
+		p = in.nextInt();
+		n = p;
+		int s = ++n;
+		int t = ++n;
+		cntg = 1;
+		int sum = 0;
+		// 源点阵营表示种在A，汇点阵营表示种在B
+		// 如果作物i种在B，割掉源点到i的边，损失为w
+		for (int i = 1, w; i <= p; i++) {
+			w = in.nextInt();
+			sum += w;
+			addEdge(s, i, w);
+			addEdge(i, s, 0);
 		}
+		// 如果作物i种在A，割掉i到汇点的边，损失为w
+		for (int i = 1, w; i <= p; i++) {
+			w = in.nextInt();
+			sum += w;
+			addEdge(i, t, w);
+			addEdge(t, i, 0);
+		}
+		m = in.nextInt();
+		for (int i = 1, k, c, d, x, y; i <= m; i++) {
+			k = in.nextInt();
+			c = in.nextInt();
+			d = in.nextInt();
+			sum += c + d;
+			// 建立两个辅助点，x负责都种在A的额外收益，y负责都种在B的额外收益
+			x = ++n;
+			y = ++n;
+			addEdge(s, x, c);
+			addEdge(x, s, 0);
+			addEdge(y, t, d);
+			addEdge(t, y, 0);
+			for (int j = 1, u; j <= k; j++) {
+				u = in.nextInt();
+				// 源点到x已经连边，x到该组合的每个点，都连容量为INF的边
+				// 最小割不会切掉容量为INF的边
+				// 所以只要有一种作物属于汇点阵营，x就一定属于汇点阵营
+				// 此时s到x的边被割掉，只损失一次c
+				addEdge(x, u, INF);
+				addEdge(u, x, 0);
+				// y到汇点已经连边，该组合的每个点到y，都连容量为INF的边
+				// 最小割不会切掉容量为INF的边
+				// 所以只要有一种作物属于源点阵营，y就一定属于源点阵营
+				// 此时y到t的边被割掉，只损失一次d
+				addEdge(u, y, INF);
+				addEdge(y, u, 0);
+			}
+		}
+		out.println(sum - maxflow(s, t));
 		out.flush();
 		out.close();
 	}
@@ -177,22 +173,18 @@ public class Code03_CableTV1 {
 			return buffer[ptr++];
 		}
 
-		// 跳过无效字符，读取整数
 		int nextInt() throws IOException {
 			int c;
 			do {
 				c = readByte();
-			} while ((c < '0' || c > '9') && c != '-' && c != -1);
-			if (c == -1) {
-				return -1;
-			}
+			} while (c <= ' ' && c != -1);
 			boolean neg = false;
 			if (c == '-') {
 				neg = true;
 				c = readByte();
 			}
 			int val = 0;
-			while (c >= '0' && c <= '9') {
+			while (c > ' ' && c != -1) {
 				val = val * 10 + (c - '0');
 				c = readByte();
 			}

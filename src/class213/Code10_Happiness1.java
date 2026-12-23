@@ -17,7 +17,7 @@ import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 
-public class Code08_Happiness1 {
+public class Code10_Happiness1 {
 
 	public static int MAXN = 20001;
 	public static int MAXM = 100001;

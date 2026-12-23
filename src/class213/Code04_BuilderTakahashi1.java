@@ -1,15 +1,15 @@
 package class213;
 
-// 善意的投票，java版
-// 一共p个小朋友，编号从1到p，通过投票决定是否睡午觉
-// 给定每个小朋友的原本意愿，1表示同意，0表示反对
-// 一共m对好朋友，给定每对好朋友的编号，保证没有重复对
-// 每有一个小朋友的实际投票和原本意愿不相同，冲突数加1
-// 每有一对好朋友的实际投票不相同，冲突数加1
-// 每个小朋友都可以选择投1或者投0，打印最小的冲突数
-// 2 <= p <= 300
-// 1 <= m <= p * (p - 1) / 2
-// 测试链接 : https://www.luogu.com.cn/problem/P2057
+// 建筑师高桥，java版
+// 一共p个点，m条无向边，给定每条边的两个端点
+// 保证图是连通的，没有重边和自环，1号点和p号点之间没有直接相连的边
+// 给定破坏每个点的代价，点被破坏就不能通过了，1号点和p号点的代价为0
+// 破坏1号点和p号点之外的其他点，希望使1号点和p号点不再连通
+// 第一行打印最小的总代价，第二行打印破坏的点数，第三行打印这些点的编号
+// 如果有多种最优方案，打印任意一种即可
+// 3 <= p <= 100
+// 1 <= 其他点的破坏代价 <= 10^9
+// 测试链接 : https://atcoder.jp/contests/abc239/tasks/abc239_g
 // 提交以下的code，提交时请把类名改成"Main"，可以通过所有测试用例
 
 import java.io.IOException;
@@ -17,24 +17,26 @@ import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 
-public class Code05_GoodwillVote1 {
+public class Code04_BuilderTakahashi1 {
 
-	public static int MAXN = 501;
-	public static int MAXM = 100001;
-	public static int INF = 1 << 30;
+	public static int MAXN = 201;
+	public static int MAXM = 10001;
+	public static long INF = 1L << 60;
 	public static int p, m, n;
 
 	public static int[] head = new int[MAXN];
 	public static int[] nxt = new int[MAXM << 1];
 	public static int[] to = new int[MAXM << 1];
-	public static int[] limit = new int[MAXM << 1];
+	public static long[] limit = new long[MAXM << 1];
 	public static int cntg;
 
 	public static int[] dis = new int[MAXN];
 	public static int[] que = new int[MAXN];
 	public static int[] cur = new int[MAXN];
 
-	public static void addEdge(int u, int v, int w) {
+	public static int[] ans = new int[MAXN];
+
+	public static void addEdge(int u, int v, long w) {
 		nxt[++cntg] = head[u];
 		to[cntg] = v;
 		limit[cntg] = w;
@@ -53,7 +55,7 @@ public class Code05_GoodwillVote1 {
 			int u = que[l++];
 			for (int e = head[u]; e > 0; e = nxt[e]) {
 				int v = to[e];
-				int lim = limit[e];
+				long lim = limit[e];
 				if (dis[v] == n && lim > 0) {
 					dis[v] = dis[u] + 1;
 					que[++r] = v;
@@ -62,17 +64,17 @@ public class Code05_GoodwillVote1 {
 		}
 	}
 
-	public static int dfs(int u, int rest, int t) {
+	public static long dfs(int u, long rest, int t) {
 		if (u == t) {
 			return rest;
 		}
-		int flow = 0;
+		long flow = 0;
 		for (int e = cur[u]; e > 0 && rest > 0; e = nxt[e]) {
 			cur[u] = e;
 			int v = to[e];
-			int lim = limit[e];
+			long lim = limit[e];
 			if (dis[u] + 1 == dis[v] && lim > 0) {
-				int k = dfs(v, Math.min(rest, lim), t);
+				long k = dfs(v, Math.min(rest, lim), t);
 				flow += k;
 				rest -= k;
 				limit[e] -= k;
@@ -82,8 +84,8 @@ public class Code05_GoodwillVote1 {
 		return flow;
 	}
 
-	public static int maxflow(int s, int t) {
-		int flow = 0;
+	public static long maxflow(int s, int t) {
+		long flow = 0;
 		bfs(s);
 		while (dis[t] != n) {
 			flow += dfs(s, INF, t);
@@ -97,36 +99,38 @@ public class Code05_GoodwillVote1 {
 		PrintWriter out = new PrintWriter(new OutputStreamWriter(System.out));
 		p = in.nextInt();
 		m = in.nextInt();
-		n = p;
-		int s = ++n;
-		int t = ++n;
+		// 点i的入点为i，出点为i + p
+		n = p << 1;
 		cntg = 1;
-		// 源点侧表示实际投1，汇点侧表示实际投0
-		// 原本想投1，实际投0时，割掉s到i的边，代价为1
-		// 原本想投0，实际投1时，割掉i到t的边，代价为1
-		for (int i = 1, v; i <= p; i++) {
-			v = in.nextInt();
-			if (v == 1) {
-				addEdge(s, i, 1);
-				addEdge(i, s, 0);
-			} else {
-				addEdge(i, t, 1);
-				addEdge(t, i, 0);
-			}
-		}
-		// 好朋友之间建立两条方向相反，容量都为1的有向边
-		// 两人投票相同，代价为0
-		// 两人投票不同，源点到汇点的那条边计入割，代价为1
+		// 点和点之间的边，容量设为INF
 		for (int i = 1, u, v; i <= m; i++) {
 			u = in.nextInt();
 			v = in.nextInt();
-			addEdge(u, v, 1);
-			addEdge(v, u, 0);
-			addEdge(v, u, 1);
-			addEdge(u, v, 0);
+			addEdge(u + p, v, INF);
+			addEdge(v, u + p, 0);
+			addEdge(v + p, u, INF);
+			addEdge(u, v + p, 0);
 		}
-		// 每种投票方案的冲突数等于对应的割容量
-		out.println(maxflow(s, t));
+		// 拆点边的容量，表示点的破坏代价
+		for (int i = 1, w; i <= p; i++) {
+			w = in.nextInt();
+			addEdge(i, i + p, w);
+			addEdge(i + p, i, 0);
+		}
+		// 不能破坏1号点和p号点，所以最大流是从1的出点到p的入点
+		out.println(maxflow(1 + p, p));
+		int k = 0;
+		for (int i = 2; i < p; i++) {
+			// 入点属于源点阵营，出点属于汇点阵营，说明拆点边被割掉，该点是被破坏的点
+			if (dis[i] != n && dis[i + p] == n) {
+				ans[++k] = i;
+			}
+		}
+		out.println(k);
+		for (int i = 1; i <= k; i++) {
+			out.print(ans[i] + " ");
+		}
+		out.println();
 		out.flush();
 		out.close();
 	}

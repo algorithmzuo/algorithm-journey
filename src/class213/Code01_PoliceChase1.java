@@ -1,30 +1,27 @@
 package class213;
 
-// 小M的作物，java版
-// 一共p种作物，每种作物都要选择耕地A或者耕地B
-// 给定每种作物在耕地A的收益，再给定每种作物在耕地B的收益
-// 然后给定m个组合，格式 k c d <k个作物的编号>，含义如下
-// 如果这k种作物都种在A，额外获得c的收益
-// 如果这k种作物都种在B，额外获得d的收益
-// 如果这k种作物分开了，该组合没有额外收益
-// 打印能获得的最大收益总和
-// 1 <= k < p <= 1000
+// 警察追捕，java版
+// 一共n个点，m条无向边，图中没有重边，给定每条边的两个端点
+// 希望删除最少的边，使1号点和n号点不再连通
+// 第一行打印最少需要删除的边数k
+// 然后每行打印一条被删除的边的两个端点
+// 如果有多种最优方案，打印任意一种即可
+// 2 <= n <= 500
 // 1 <= m <= 1000
-// 0 <= 收益值 <= 1000
-// 测试链接 : https://www.luogu.com.cn/problem/P1361
-// 提交以下的code，提交时请把类名改成"Main"，可以通过所有测试用例
+// 测试链接 : https://cses.fi/problemset/task/1695
+// 提交文件执行，去掉开头包名，类名改为"Main"，文件名改为"Main.java"，可以通过所有测试用例
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 
-public class Code10_XiaoMsCrops1 {
+public class Code01_PoliceChase1 {
 
-	public static int MAXN = 5001;
-	public static int MAXM = 3000001;
+	public static int MAXN = 501;
+	public static int MAXM = 2001;
 	public static int INF = 1 << 30;
-	public static int p, m, n;
+	public static int n, m;
 
 	public static int[] head = new int[MAXN];
 	public static int[] nxt = new int[MAXM << 1];
@@ -97,57 +94,35 @@ public class Code10_XiaoMsCrops1 {
 	public static void main(String[] args) throws IOException {
 		FastReader in = new FastReader(System.in);
 		PrintWriter out = new PrintWriter(new OutputStreamWriter(System.out));
-		p = in.nextInt();
-		n = p;
-		int s = ++n;
-		int t = ++n;
-		cntg = 1;
-		int sum = 0;
-		// 源点阵营表示种在A，汇点阵营表示种在B
-		// 如果作物i种在B，割掉源点到i的边，损失为w
-		for (int i = 1, w; i <= p; i++) {
-			w = in.nextInt();
-			sum += w;
-			addEdge(s, i, w);
-			addEdge(i, s, 0);
-		}
-		// 如果作物i种在A，割掉i到汇点的边，损失为w
-		for (int i = 1, w; i <= p; i++) {
-			w = in.nextInt();
-			sum += w;
-			addEdge(i, t, w);
-			addEdge(t, i, 0);
-		}
+		n = in.nextInt();
 		m = in.nextInt();
-		for (int i = 1, k, c, d, x, y; i <= m; i++) {
-			k = in.nextInt();
-			c = in.nextInt();
-			d = in.nextInt();
-			sum += c + d;
-			// 建立两个辅助点，x负责都种在A的额外收益，y负责都种在B的额外收益
-			x = ++n;
-			y = ++n;
-			addEdge(s, x, c);
-			addEdge(x, s, 0);
-			addEdge(y, t, d);
-			addEdge(t, y, 0);
-			for (int j = 1, u; j <= k; j++) {
-				u = in.nextInt();
-				// 源点到x已经连边，x到该组合的每个点，都连容量为INF的边
-				// 最小割不会切掉容量为INF的边
-				// 所以只要有一种作物属于汇点阵营，x就一定属于汇点阵营
-				// 此时s到x的边被割掉，只损失一次c
-				addEdge(x, u, INF);
-				addEdge(u, x, 0);
-				// y到汇点已经连边，该组合的每个点到y，都连容量为INF的边
-				// 最小割不会切掉容量为INF的边
-				// 所以只要有一种作物属于源点阵营，y就一定属于源点阵营
-				// 此时y到t的边被割掉，只损失一次d
-				addEdge(u, y, INF);
-				addEdge(y, u, 0);
+		cntg = 1;
+		// 每条无向边拆成两条容量为1的有向边
+		// 每条有向边建立正反两条边
+		for (int i = 1, u, v; i <= m; i++) {
+			u = in.nextInt();
+			v = in.nextInt();
+			addEdge(u, v, 1);
+			addEdge(v, u, 0);
+			addEdge(v, u, 1);
+			addEdge(u, v, 0);
+		}
+		out.println(maxflow(1, n));
+		// 最后一次bfs，在残量网络中从源点出发，能到达的点是源点阵营，其余点是汇点阵营
+		for (int u = 1; u <= n; u++) {
+			if (dis[u] != n) {
+				for (int e = head[u]; e > 0; e = nxt[e]) {
+					int v = to[e];
+					// 只关心正向边，反向边忽略
+					// dis[u] != n，说明源点能到u
+					// dis[v] == n，说明源点不能到v
+					// 那么当前的边被割掉了
+					if ((e & 1) == 0 && dis[v] == n) {
+						out.println(u + " " + v);
+					}
+				}
 			}
 		}
-		out.println(sum - maxflow(s, t));
 		out.flush();
 		out.close();
 	}

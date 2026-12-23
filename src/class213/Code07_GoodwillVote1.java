@@ -1,14 +1,15 @@
 package class213;
 
-// 奶牛的电信，java版
-// 一共p个点，m条无向边，没有重边，给定每条边的两个端点
-// 如果破坏一个点，那么和该点相连的所有边都会失效
-// 给定两个点的编号a和b，保证a和b之间没有直接相连的边
-// 希望使a和b不再连通，但是只能破坏其他点
-// 打印最少需要破坏几个点
-// 1 <= p <= 100
-// 1 <= m <= 600
-// 测试链接 : https://www.luogu.com.cn/problem/P1345
+// 善意的投票，java版
+// 一共p个小朋友，编号从1到p，通过投票决定是否睡午觉
+// 给定每个小朋友的原本意愿，1表示同意，0表示反对
+// 一共m对好朋友，给定每对好朋友的编号，保证没有重复对
+// 每有一个小朋友的实际投票和原本意愿不相同，冲突数加1
+// 每有一对好朋友的实际投票不相同，冲突数加1
+// 每个小朋友都可以选择投1或者投0，打印最小的冲突数
+// 2 <= p <= 300
+// 1 <= m <= p * (p - 1) / 2
+// 测试链接 : https://www.luogu.com.cn/problem/P2057
 // 提交以下的code，提交时请把类名改成"Main"，可以通过所有测试用例
 
 import java.io.IOException;
@@ -16,12 +17,12 @@ import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 
-public class Code02_Telecowmunication1 {
+public class Code07_GoodwillVote1 {
 
-	public static int MAXN = 201;
-	public static int MAXM = 2001;
+	public static int MAXN = 501;
+	public static int MAXM = 100001;
 	public static int INF = 1 << 30;
-	public static int p, m, a, b, n;
+	public static int p, m, n;
 
 	public static int[] head = new int[MAXN];
 	public static int[] nxt = new int[MAXM << 1];
@@ -96,25 +97,36 @@ public class Code02_Telecowmunication1 {
 		PrintWriter out = new PrintWriter(new OutputStreamWriter(System.out));
 		p = in.nextInt();
 		m = in.nextInt();
-		a = in.nextInt();
-		b = in.nextInt();
-		// 节点i的入点为i，出点为i + p
-		n = p << 1;
+		n = p;
+		int s = ++n;
+		int t = ++n;
 		cntg = 1;
-		for (int i = 1; i <= p; i++) {
-			// 破坏每个点的代价都是1，作为拆点边的容量
-			addEdge(i, i + p, 1);
-			addEdge(i + p, i, 0);
+		// 源点侧表示实际投1，汇点侧表示实际投0
+		// 原本想投1，实际投0时，割掉s到i的边，代价为1
+		// 原本想投0，实际投1时，割掉i到t的边，代价为1
+		for (int i = 1, v; i <= p; i++) {
+			v = in.nextInt();
+			if (v == 1) {
+				addEdge(s, i, 1);
+				addEdge(i, s, 0);
+			} else {
+				addEdge(i, t, 1);
+				addEdge(t, i, 0);
+			}
 		}
+		// 好朋友之间建立两条方向相反，容量都为1的有向边
+		// 两人投票相同，代价为0
+		// 两人投票不同，源点到汇点的那条边计入割，代价为1
 		for (int i = 1, u, v; i <= m; i++) {
 			u = in.nextInt();
 			v = in.nextInt();
-			addEdge(u + p, v, INF);
-			addEdge(v, u + p, 0);
-			addEdge(v + p, u, INF);
-			addEdge(u, v + p, 0);
+			addEdge(u, v, 1);
+			addEdge(v, u, 0);
+			addEdge(v, u, 1);
+			addEdge(u, v, 0);
 		}
-		out.println(maxflow(a + p, b));
+		// 每种投票方案的冲突数等于对应的割容量
+		out.println(maxflow(s, t));
 		out.flush();
 		out.close();
 	}

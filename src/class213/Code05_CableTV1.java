@@ -1,13 +1,16 @@
 package class213;
 
-// 狼和羊的故事，java版
-// 给定a行b列的矩阵，1表示狼的格子，2表示羊的格子，0表示空地
-// 矩阵外围已经修好了篱笆，格子之间上下左右相邻
-// 如果把两个相邻格子的公共边变成篱笆，代价为1，该边就不能直接穿过了
-// 希望从任意狼的格子出发，都无法到达任何羊的格子
-// 打印修建篱笆的最小总代价
-// 1 <= a, b <= 100
-// 测试链接 : https://www.luogu.com.cn/problem/P2598
+// 有线电视网络，java版
+// 一共p个点，m条无向边，点编号从0到p-1，边格式为"(u,v)"，u < v
+// 如果破坏一个点，那么和该点相连的所有边都会失效
+// 希望破坏若干个点，使得剩下的点中，至少有两个点是不连通的
+// 打印最少需要破坏的点数，如果原图不连通打印0
+// 如果无论怎么破坏，剩余的图都连通，打印p
+// 特别规定，没有点的图和只有一个点的图是连通的
+// 可能包含多组测试数据，测试组数会给出，最多20组
+// 0 <= p <= 50
+// 测试链接 : https://www.luogu.com.cn/problem/SP300
+// 测试链接 : https://www.spoj.com/problems/CABLETV/
 // 提交以下的code，提交时请把类名改成"Main"，可以通过所有测试用例
 
 import java.io.IOException;
@@ -15,12 +18,14 @@ import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 
-public class Code06_WolfSheepStory1 {
+public class Code05_CableTV1 {
 
-	public static int MAXN = 20001;
-	public static int MAXM = 50001;
+	public static int MAXN = 101;
+	public static int MAXM = 3001;
 	public static int INF = 1 << 30;
-	public static int a, b, n;
+	public static int p, m, n;
+
+	public static boolean[][] graph = new boolean[MAXN][MAXN];
 
 	public static int[] head = new int[MAXN];
 	public static int[] nxt = new int[MAXM << 1];
@@ -90,50 +95,63 @@ public class Code06_WolfSheepStory1 {
 		return flow;
 	}
 
-	public static void main(String[] args) throws IOException {
-		FastReader in = new FastReader(System.in);
-		PrintWriter out = new PrintWriter(new OutputStreamWriter(System.out));
-		a = in.nextInt();
-		b = in.nextInt();
-		n = a * b;
-		// 源点侧表示狼的阵营，汇点侧表示羊的阵营
-		// 空地自由选择阵营，不用和源点、汇点连边
-		int s = ++n;
-		int t = ++n;
-		cntg = 1;
-		for (int i = 1, op, u, v; i <= a; i++) {
-			for (int j = 1; j <= b; j++) {
-				op = in.nextInt();
-				u = (i - 1) * b + j;
-				// 狼和羊的阵营不可更改，即更改的代价极大
-				if (op == 1) {
-					addEdge(s, u, INF);
-					addEdge(u, s, 0);
-				}
-				if (op == 2) {
-					addEdge(u, t, INF);
-					addEdge(t, u, 0);
-				}
-				// 不用四个方向都枚举，枚举上方和左侧即可
-				// 两个相邻格子之间建立两条方向相反、容量都为1的有向边
-				// 每条有向边建立正反两条边，两个格子属于不同阵营时，代价为1
-				if (i > 1) {
-					v = u - b;
-					addEdge(u, v, 1);
-					addEdge(v, u, 0);
-					addEdge(v, u, 1);
-					addEdge(u, v, 0);
-				}
-				if (j > 1) {
-					v = u - 1;
-					addEdge(u, v, 1);
-					addEdge(v, u, 0);
-					addEdge(v, u, 1);
-					addEdge(u, v, 0);
+	public static int compute() {
+		int ans = p;
+		for (int i = 1; i <= p; i++) {
+			for (int j = i + 1; j <= p; j++) {
+				if (!graph[i][j]) {
+					// 恢复初始容量
+					for (int e = 2; e <= cntg; e += 2) {
+						limit[e] += limit[e ^ 1];
+						limit[e ^ 1] = 0;
+					}
+					ans = Math.min(ans, maxflow(i + p, j));
+					if (ans == 0) {
+						return 0;
+					}
 				}
 			}
 		}
-		out.println(maxflow(s, t));
+		return ans;
+	}
+
+	public static void main(String[] args) throws IOException {
+		FastReader in = new FastReader(System.in);
+		PrintWriter out = new PrintWriter(new OutputStreamWriter(System.out));
+		int test = in.nextInt();
+		for (int c = 1; c <= test; c++) {
+			p = in.nextInt();
+			m = in.nextInt();
+			n = p << 1;
+			cntg = 1;
+			for (int i = 1; i <= p; i++) {
+				for (int j = 1; j <= p; j++) {
+					graph[i][j] = false;
+				}
+			}
+			for (int i = 1; i <= n; i++) {
+				head[i] = 0;
+			}
+			for (int i = 1; i <= p; i++) {
+				addEdge(i, i + p, 1);
+				addEdge(i + p, i, 0);
+			}
+			for (int i = 1, u, v; i <= m; i++) {
+				u = in.nextInt();
+				v = in.nextInt();
+				u++;
+				v++;
+				if (!graph[u][v]) {
+					graph[u][v] = true;
+					graph[v][u] = true;
+					addEdge(u + p, v, INF);
+					addEdge(v, u + p, 0);
+					addEdge(v + p, u, INF);
+					addEdge(u, v + p, 0);
+				}
+			}
+			out.println(compute());
+		}
 		out.flush();
 		out.close();
 	}
@@ -159,18 +177,22 @@ public class Code06_WolfSheepStory1 {
 			return buffer[ptr++];
 		}
 
+		// 跳过无效字符，读取整数
 		int nextInt() throws IOException {
 			int c;
 			do {
 				c = readByte();
-			} while (c <= ' ' && c != -1);
+			} while ((c < '0' || c > '9') && c != '-' && c != -1);
+			if (c == -1) {
+				return -1;
+			}
 			boolean neg = false;
 			if (c == '-') {
 				neg = true;
 				c = readByte();
 			}
 			int val = 0;
-			while (c > ' ' && c != -1) {
+			while (c >= '0' && c <= '9') {
 				val = val * 10 + (c - '0');
 				c = readByte();
 			}

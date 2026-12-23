@@ -18,7 +18,7 @@ import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 
-public class Code07_OptimalMarks1 {
+public class Code09_OptimalMarks1 {
 
 	public static int MAXN = 1001;
 	public static int MAXM = 10001;

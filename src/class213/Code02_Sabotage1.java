@@ -1,27 +1,26 @@
 package class213;
 
-// 路径，java版
-// 一共n个点，m条有向边，可能有重边，给定每条边的起点、终点和长度w
-// 封锁一条边的代价为这条边的长度，封锁后不能再经过这条边
-// 希望封锁若干条边，使1号点到n号点的最短路变长，或者无法到达
-// 打印最小的封锁总代价，如果一开始1号点就无法到达n号点，打印0
-// 第一行给定测试数据组数t，每组数据先给定n和m，然后给定m条边
-// 1 <= t <= 10
-// 1 <= n, m <= 10^4
-// 1 <= w <= 10^9
-// 测试链接 : https://acm.hdu.edu.cn/showproblem.php?pid=6582
+// 破坏，java版
+// 一共n个点，m条无向边，图中没有重边，给定每条边的两个端点和权值
+// 破坏一条边的代价为该边的边权，希望破坏若干边，能使1号点和2号点不连通
+// 要求破坏的总代价最小，打印每条被破坏的边的两个端点，输出任意一种最优方案
+// 包含多组测试数据，每组测试结果打印后，额外打印一个空行
+// 2 <= n <= 50
+// 1 <= m <= 500
+// 1 <= w <= 40000000
+// 测试链接 : https://www.luogu.com.cn/problem/UVA10480
+// 测试链接 : https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&category=16&page=show_problem&problem=1421
 // 提交以下的code，提交时请把类名改成"Main"，可以通过所有测试用例
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
-import java.util.PriorityQueue;
 
-public class Code04_Path1 {
+public class Code02_Sabotage1 {
 
-	public static int MAXN = 10001;
-	public static int MAXM = 10001;
+	public static int MAXN = 51;
+	public static int MAXM = 1001;
 	public static long INF = 1L << 60;
 	public static int n, m;
 
@@ -34,11 +33,6 @@ public class Code04_Path1 {
 	public static int[] dis = new int[MAXN];
 	public static int[] que = new int[MAXN];
 	public static int[] cur = new int[MAXN];
-
-	// dijkstra算法
-	public static PriorityQueue<long[]> heap = new PriorityQueue<>((a, b) -> Long.compare(a[0], b[0]));
-	public static long[] dist = new long[MAXN];
-	public static boolean[] vis = new boolean[MAXN];
 
 	public static void addEdge(int u, int v, long w) {
 		nxt[++cntg] = head[u];
@@ -98,71 +92,47 @@ public class Code04_Path1 {
 		return flow;
 	}
 
-	public static void dijkstra(int s) {
-		for (int i = 1; i <= n; i++) {
-			dist[i] = INF;
-			vis[i] = false;
-		}
-		dist[s] = 0;
-		heap.clear();
-		heap.add(new long[] { 0, s });
-		while (!heap.isEmpty()) {
-			long[] c = heap.poll();
-			long d = c[0];
-			int u = (int) c[1];
-			if (!vis[u]) {
-				vis[u] = true;
-				for (int e = head[u]; e > 0; e = nxt[e]) {
-					int v = to[e];
-					long w = limit[e];
-					if ((e & 1) == 0 && !vis[v] && dist[v] > d + w) {
-						dist[v] = d + w;
-						heap.add(new long[] { dist[v], v });
-					}
-				}
-			}
-		}
-	}
-
-	public static long compute() {
-		if (1 == n) {
-			return 0;
-		}
-		dijkstra(1);
-		if (dist[n] == INF) {
-			return 0;
-		}
-		// 保留可能构成最短路的边，其他边一律删掉
-		for (int e = 2; e <= cntg; e += 2) {
-			int u = to[e ^ 1];
-			int v = to[e];
-			long w = limit[e];
-			if (dist[u] + w != dist[v]) {
-				limit[e] = 0;
-			}
-		}
-		return maxflow(1, n);
-	}
-
 	public static void main(String[] args) throws IOException {
 		FastReader in = new FastReader(System.in);
 		PrintWriter out = new PrintWriter(new OutputStreamWriter(System.out));
-		int test = in.nextInt();
-		for (int c = 1; c <= test; c++) {
-			n = in.nextInt();
-			m = in.nextInt();
+		n = in.nextInt();
+		m = in.nextInt();
+		while (n != 0 || m != 0) {
 			cntg = 1;
 			for (int i = 1; i <= n; i++) {
 				head[i] = 0;
 			}
+			// 每条无向边拆成两条容量为w的有向边
+			// 每条有向边建立正反两条边
 			for (int i = 1, u, v, w; i <= m; i++) {
 				u = in.nextInt();
 				v = in.nextInt();
 				w = in.nextInt();
 				addEdge(u, v, w);
 				addEdge(v, u, 0);
+				addEdge(v, u, w);
+				addEdge(u, v, 0);
 			}
-			out.println(compute());
+			// 1号点是源点，2号点是汇点
+			maxflow(1, 2);
+			// 最后一次bfs，在残量网络中从源点出发，能到达的点是源点阵营，其余点是汇点阵营
+			for (int u = 1; u <= n; u++) {
+				if (dis[u] != n) {
+					for (int e = head[u]; e > 0; e = nxt[e]) {
+						int v = to[e];
+						// 只关心正向边，反向边忽略
+						// dis[u] != n，说明源点能到u
+						// dis[v] == n，说明源点不能到v
+						// 那么当前的边被割掉了
+						if ((e & 1) == 0 && dis[v] == n) {
+							out.println(u + " " + v);
+						}
+					}
+				}
+			}
+			out.println();
+			n = in.nextInt();
+			m = in.nextInt();
 		}
 		out.flush();
 		out.close();

@@ -1,15 +1,13 @@
 package class213;
 
-// 破坏，java版
-// 一共n个点，m条无向边，图中没有重边，给定每条边的两个端点和权值
-// 破坏一条边的代价为该边的边权，希望破坏若干边，能使1号点和2号点不连通
-// 要求破坏的总代价最小，打印每条被破坏的边的两个端点，输出任意一种最优方案
-// 包含多组测试数据，每组测试结果打印后，额外打印一个空行
-// 2 <= n <= 50
-// 1 <= m <= 500
-// 1 <= w <= 40000000
-// 测试链接 : https://www.luogu.com.cn/problem/UVA10480
-// 测试链接 : https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&category=16&page=show_problem&problem=1421
+// 狼和羊的故事，java版
+// 给定a行b列的矩阵，1表示狼的格子，2表示羊的格子，0表示空地
+// 矩阵外围已经修好了篱笆，格子之间上下左右相邻
+// 如果把两个相邻格子的公共边变成篱笆，代价为1，该边就不能直接穿过了
+// 希望从任意狼的格子出发，都无法到达任何羊的格子
+// 打印修建篱笆的最小总代价
+// 1 <= a, b <= 100
+// 测试链接 : https://www.luogu.com.cn/problem/P2598
 // 提交以下的code，提交时请把类名改成"Main"，可以通过所有测试用例
 
 import java.io.IOException;
@@ -17,24 +15,24 @@ import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 
-public class Code01_Sabotage1 {
+public class Code08_WolfSheepStory1 {
 
-	public static int MAXN = 51;
-	public static int MAXM = 1001;
-	public static long INF = 1L << 60;
-	public static int n, m;
+	public static int MAXN = 20001;
+	public static int MAXM = 50001;
+	public static int INF = 1 << 30;
+	public static int a, b, n;
 
 	public static int[] head = new int[MAXN];
 	public static int[] nxt = new int[MAXM << 1];
 	public static int[] to = new int[MAXM << 1];
-	public static long[] limit = new long[MAXM << 1];
+	public static int[] limit = new int[MAXM << 1];
 	public static int cntg;
 
 	public static int[] dis = new int[MAXN];
 	public static int[] que = new int[MAXN];
 	public static int[] cur = new int[MAXN];
 
-	public static void addEdge(int u, int v, long w) {
+	public static void addEdge(int u, int v, int w) {
 		nxt[++cntg] = head[u];
 		to[cntg] = v;
 		limit[cntg] = w;
@@ -53,7 +51,7 @@ public class Code01_Sabotage1 {
 			int u = que[l++];
 			for (int e = head[u]; e > 0; e = nxt[e]) {
 				int v = to[e];
-				long lim = limit[e];
+				int lim = limit[e];
 				if (dis[v] == n && lim > 0) {
 					dis[v] = dis[u] + 1;
 					que[++r] = v;
@@ -62,17 +60,17 @@ public class Code01_Sabotage1 {
 		}
 	}
 
-	public static long dfs(int u, long rest, int t) {
+	public static int dfs(int u, int rest, int t) {
 		if (u == t) {
 			return rest;
 		}
-		long flow = 0;
+		int flow = 0;
 		for (int e = cur[u]; e > 0 && rest > 0; e = nxt[e]) {
 			cur[u] = e;
 			int v = to[e];
-			long lim = limit[e];
+			int lim = limit[e];
 			if (dis[u] + 1 == dis[v] && lim > 0) {
-				long k = dfs(v, Math.min(rest, lim), t);
+				int k = dfs(v, Math.min(rest, lim), t);
 				flow += k;
 				rest -= k;
 				limit[e] -= k;
@@ -82,8 +80,8 @@ public class Code01_Sabotage1 {
 		return flow;
 	}
 
-	public static long maxflow(int s, int t) {
-		long flow = 0;
+	public static int maxflow(int s, int t) {
+		int flow = 0;
 		bfs(s);
 		while (dis[t] != n) {
 			flow += dfs(s, INF, t);
@@ -95,44 +93,47 @@ public class Code01_Sabotage1 {
 	public static void main(String[] args) throws IOException {
 		FastReader in = new FastReader(System.in);
 		PrintWriter out = new PrintWriter(new OutputStreamWriter(System.out));
-		n = in.nextInt();
-		m = in.nextInt();
-		while (n != 0 || m != 0) {
-			cntg = 1;
-			for (int i = 1; i <= n; i++) {
-				head[i] = 0;
-			}
-			for (int i = 1, u, v, w; i <= m; i++) {
-				u = in.nextInt();
-				v = in.nextInt();
-				w = in.nextInt();
-				// 每条无向边拆成两条容量为w的有向边
-				// 每条有向边建立正反两条边
-				addEdge(u, v, w);
-				addEdge(v, u, 0);
-				addEdge(v, u, w);
-				addEdge(u, v, 0);
-			}
-			// 1号点是源点，2号点是汇点
-			maxflow(1, 2);
-			for (int u = 1; u <= n; u++) {
-				if (dis[u] != n) {
-					for (int e = head[u]; e > 0; e = nxt[e]) {
-						int v = to[e];
-						// 只关心正向边，反向边忽略
-						// dis[u] != n，说明源点能到u
-						// dis[v] == n，说明源点不能到v
-						// 那么当前边为分割边
-						if ((e & 1) == 0 && dis[v] == n) {
-							out.println(u + " " + v);
-						}
-					}
+		a = in.nextInt();
+		b = in.nextInt();
+		n = a * b;
+		// 源点侧表示狼的阵营，汇点侧表示羊的阵营
+		// 空地自由选择阵营，不用和源点、汇点连边
+		int s = ++n;
+		int t = ++n;
+		cntg = 1;
+		for (int i = 1, op, u, v; i <= a; i++) {
+			for (int j = 1; j <= b; j++) {
+				op = in.nextInt();
+				u = (i - 1) * b + j;
+				// 狼和羊的阵营不可更改，即更改的代价极大
+				if (op == 1) {
+					addEdge(s, u, INF);
+					addEdge(u, s, 0);
+				}
+				if (op == 2) {
+					addEdge(u, t, INF);
+					addEdge(t, u, 0);
+				}
+				// 不用四个方向都枚举，枚举上方和左侧即可
+				// 两个相邻格子之间建立两条方向相反、容量都为1的有向边
+				// 每条有向边建立正反两条边，两个格子属于不同阵营时，代价为1
+				if (i > 1) {
+					v = u - b;
+					addEdge(u, v, 1);
+					addEdge(v, u, 0);
+					addEdge(v, u, 1);
+					addEdge(u, v, 0);
+				}
+				if (j > 1) {
+					v = u - 1;
+					addEdge(u, v, 1);
+					addEdge(v, u, 0);
+					addEdge(v, u, 1);
+					addEdge(u, v, 0);
 				}
 			}
-			out.println();
-			n = in.nextInt();
-			m = in.nextInt();
 		}
+		out.println(maxflow(s, t));
 		out.flush();
 		out.close();
 	}
