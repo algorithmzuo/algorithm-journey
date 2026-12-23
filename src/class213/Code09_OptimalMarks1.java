@@ -23,7 +23,7 @@ public class Code09_OptimalMarks1 {
 	public static int MAXN = 1001;
 	public static int MAXM = 10001;
 	public static int INF = 1 << 30;
-	public static int p, m, k, n;
+	public static int p, m, n;
 
 	// 每条边的两个端点
 	public static int[] a = new int[MAXM];
@@ -163,7 +163,7 @@ public class Code09_OptimalMarks1 {
 				val[i] = -1;
 				ans[i] = 0;
 			}
-			k = in.nextInt();
+			int k = in.nextInt();
 			for (int i = 1, u; i <= k; i++) {
 				u = in.nextInt();
 				val[u] = in.nextInt();

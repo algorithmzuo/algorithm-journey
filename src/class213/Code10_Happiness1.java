@@ -22,7 +22,7 @@ public class Code10_Happiness1 {
 	public static int MAXN = 20001;
 	public static int MAXM = 100001;
 	public static int INF = 1 << 30;
-	public static int a, b, n, s, t;
+	public static int a, b, n;
 
 	public static int[] head = new int[MAXN];
 	public static int[] nxt = new int[MAXM << 1];
@@ -96,7 +96,7 @@ public class Code10_Happiness1 {
 	// 如果u选理科，割掉s到u的边，损失w
 	// 如果u选文科、v选理科，割掉u到v的边，损失w
 	// 两种情况互斥，所以这份喜悦值最多损失一次
-	public static void bothArt(int u, int v, int w) {
+	public static void bothArt(int u, int v, int w, int s) {
 		addEdge(s, u, w);
 		addEdge(u, s, 0);
 		addEdge(u, v, w);
@@ -107,7 +107,7 @@ public class Code10_Happiness1 {
 	// 如果u选文科，割掉u到t的边，损失w
 	// 如果u选理科、v选文科，割掉v到u的边，损失w
 	// 两种情况互斥，所以这份喜悦值最多损失一次
-	public static void bothScience(int u, int v, int w) {
+	public static void bothScience(int u, int v, int w, int t) {
 		addEdge(u, t, w);
 		addEdge(t, u, 0);
 		addEdge(v, u, w);
@@ -121,8 +121,8 @@ public class Code10_Happiness1 {
 		b = in.nextInt();
 		// 源点侧表示选择文科，汇点侧表示选择理科
 		n = a * b;
-		s = ++n;
-		t = ++n;
+		int s = ++n;
+		int t = ++n;
 		cntg = 1;
 		// 累加六个矩阵的所有喜悦值
 		int sum = 0;
@@ -153,7 +153,7 @@ public class Code10_Happiness1 {
 				v = u + b;
 				w = in.nextInt();
 				sum += w;
-				bothArt(u, v, w);
+				bothArt(u, v, w, s);
 			}
 		}
 		// 第四个矩阵，任意两个上下相邻的同学都选理科
@@ -163,7 +163,7 @@ public class Code10_Happiness1 {
 				v = u + b;
 				w = in.nextInt();
 				sum += w;
-				bothScience(u, v, w);
+				bothScience(u, v, w, t);
 			}
 		}
 		// 第五个矩阵，任意两个左右相邻的同学都选文科
@@ -173,7 +173,7 @@ public class Code10_Happiness1 {
 				v = u + 1;
 				w = in.nextInt();
 				sum += w;
-				bothArt(u, v, w);
+				bothArt(u, v, w, s);
 			}
 		}
 		// 第六个矩阵，任意两个左右相邻的同学都选理科
@@ -183,7 +183,7 @@ public class Code10_Happiness1 {
 				v = u + 1;
 				w = in.nextInt();
 				sum += w;
-				bothScience(u, v, w);
+				bothScience(u, v, w, t);
 			}
 		}
 		// 所有喜悦值之和 - 最小割(最小损失) = 能获得的最大喜悦值总和
