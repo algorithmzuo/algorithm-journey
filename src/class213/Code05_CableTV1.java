@@ -106,9 +106,6 @@ public class Code05_CableTV1 {
 						limit[e ^ 1] = 0;
 					}
 					ans = Math.min(ans, maxflow(i + p, j));
-					if (ans == 0) {
-						return 0;
-					}
 				}
 			}
 		}
