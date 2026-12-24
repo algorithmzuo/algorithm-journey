@@ -2,6 +2,7 @@ package class115;
 
 // 矩形周长并
 // 测试链接 : https://www.luogu.com.cn/problem/P1856
+// 测试链接 : https://ac.nowcoder.com/acm/problem/51141
 // 请同学们务必参考如下代码中关于输入、输出的处理
 // 这是输入输出处理效率很高的写法
 // 提交以下的code，提交时请把类名改成"Main"，可以直接通过
@@ -104,10 +105,10 @@ public class Code04_PerimeterSum {
 		in.nextToken();
 		int n = (int) in.nval;
 		for (int i = 1; i <= n; i++) {
-			// 左下角下标
+			// 左下角坐标
 			in.nextToken(); rec[i][0] = (int) in.nval;
 			in.nextToken(); rec[i][1] = (int) in.nval;
-			// 右上角下标
+			// 右上角坐标
 			in.nextToken(); rec[i][2] = (int) in.nval;
 			in.nextToken(); rec[i][3] = (int) in.nval;
 		}
@@ -147,8 +148,8 @@ public class Code04_PerimeterSum {
 		// 这里有个坑
 		// 在排序时，如果同一个位置的扫描线有多条，也就是a[0] == b[0]时
 		// 应该先处理区间覆盖+1的扫描线，然后再处理区间覆盖-1的扫描线
-		// 不然投影长度会频繁变化，导致答案错误
-		// 不过测试数据并没有安排这方面的测试
+		// 否则两个矩形如果有公共边，可能会先取消覆盖，然后重新覆盖
+		// 导致本来不应该计算的内部公共边，被错误地计算两次
 		Arrays.sort(line, 1, n + 1, (a, b) -> a[0] != b[0] ? (a[0] - b[0]) : (b[3] - a[3]));
 		long ans = 0;
 		for (int i = 1, pre; i <= n; i++) {
