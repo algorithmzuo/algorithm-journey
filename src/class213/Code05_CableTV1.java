@@ -25,6 +25,7 @@ public class Code05_CableTV1 {
 	public static int INF = 1 << 30;
 	public static int p, m, n;
 
+	// 两点之间是否有直接边
 	public static boolean[][] graph = new boolean[MAXN][MAXN];
 
 	public static int[] head = new int[MAXN];
@@ -100,7 +101,7 @@ public class Code05_CableTV1 {
 		for (int i = 1; i <= p; i++) {
 			for (int j = i + 1; j <= p; j++) {
 				if (!graph[i][j]) {
-					// 恢复初始容量
+					// 恢复正向边的初始容量
 					for (int e = 2; e <= cntg; e += 2) {
 						limit[e] += limit[e ^ 1];
 						limit[e ^ 1] = 0;
