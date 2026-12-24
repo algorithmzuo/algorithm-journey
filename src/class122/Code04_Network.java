@@ -5,7 +5,8 @@ package class122;
 // 有n个节点，给定n-1条老边使其连接成一棵树，再给定m条新边额外加在树上
 // 你可以切断两条边让这个图不连通，切断的两条边必须是一条老边和一条新边
 // 返回方法数
-// 测试链接 : http://poj.org/problem?id=3417
+// 测试链接 : https://www.luogu.com.cn/problem/P10931
+// 测试链接 : https://ac.nowcoder.com/acm/problem/51254
 // 提交以下的code，提交时请把类名改成"Main"，可以通过所有用例
 
 import java.io.BufferedReader;

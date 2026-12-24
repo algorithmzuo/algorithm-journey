@@ -3,7 +3,7 @@ package class138;
 // 题目3，最优比率生成树，另一种二分的写法
 // 思路是不变的，二分的写法多种多样
 // 代码中打注释的位置，就是更简单的二分逻辑，其他代码没有变化
-// 测试链接 : http://poj.org/problem?id=2728
+// 测试链接 : https://ac.nowcoder.com/acm/problem/51251
 // 提交以下的code，提交时请把类名改成"Main"，可以通过所有测试用例
 
 import java.io.BufferedReader;
@@ -83,7 +83,7 @@ public class Other3 {
 					}
 				}
 			}
-			double l = 0, r = 100, x;
+			double l = 0, r = 1e7, x;
 			// 二分进行60次，足够达到题目要求的精度
 			// 二分完成后，l就是答案
 			for (int i = 1; i <= 60; i++) {

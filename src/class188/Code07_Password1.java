@@ -5,8 +5,11 @@ package class188;
 // 密码有(10^n)个可能性，构造一个字符串，其中的连续子串包含所有可能的密码
 // 先保证字符串的长度最短，然后保证字典序尽量的小，返回这个字符串
 // 1 <= n <= 6
-// 测试链接 : http://poj.org/problem?id=1780
-// 提交以下的code，提交时请把类名改成"Main"，可以通过所有测试用例
+// 测试链接 : https://www.luogu.com.cn/problem/SP1785
+// 测试链接 : https://www.spoj.com/problems/CODE/
+// 提交以下的code，提交时请把类名改成"Main"，本题卡常，java实现超时
+// 想通过用C++实现，本节课Code07_Password2文件就是C++的实现
+// 两个版本的逻辑完全一样，C++版本可以通过所有测试
 
 import java.io.IOException;
 import java.io.InputStream;

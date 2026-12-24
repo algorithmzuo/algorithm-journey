@@ -10,7 +10,7 @@ package class138;
 // 2 <= n <= 10^3
 // 0 <= x、y <= 10^4
 // 0 <= z <= 10^7
-// 测试链接 : http://poj.org/problem?id=2728
+// 测试链接 : https://ac.nowcoder.com/acm/problem/51251
 // 提交以下的code，提交时请把类名改成"Main"，可以通过所有测试用例
 
 import java.io.BufferedReader;
@@ -101,7 +101,7 @@ public class Code03_DesertKing {
 					}
 				}
 			}
-			double l = 0, r = 100, x, ans = 0;
+			double l = 0, r = 1e7, x, ans = 0;
 			while (l < r && r - l >= sml) {
 				x = (l + r) / 2;
 				// 如果最小生成树的权值 <= 0，达标，左侧二分找寻更小比值

@@ -6,7 +6,7 @@ package class193;
 // 1 <= n <= 10^4
 // 1 <= m <= 2 * 10^4
 // 测试链接 : https://loj.ac/p/10103
-// 测试链接 : http://poj.org/problem?id=2117
+// 测试链接 : https://qoj.ac/problem/14684
 // 提交以下的code，提交时请把类名改成"Main"，可以通过所有测试用例
 
 import java.io.IOException;

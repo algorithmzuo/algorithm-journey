@@ -8,7 +8,7 @@ package class138;
 // 1 <= n <= 100
 // 0 <= a、b <= 10^9
 // 测试链接 : https://www.luogu.com.cn/problem/P10505
-// 测试链接 : http://poj.org/problem?id=2976
+// 测试链接 : https://ac.nowcoder.com/acm/problem/51093
 // 提交以下的code，提交时请把类名改成"Main"，可以通过所有测试用例
 
 import java.io.BufferedReader;

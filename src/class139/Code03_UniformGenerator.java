@@ -9,7 +9,8 @@ package class139;
 // 如果无法产生0 ~ mod-1所有数字，step和mod的组合叫 "Bad Choice"
 // 根据step和mod，打印结果
 // 1 <= step、mod <= 10^5
-// 测试链接 : http://poj.org/problem?id=1597
+// 测试链接 : https://www.luogu.com.cn/problem/UVA408
+// 测试链接 : https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=349
 // 提交以下的code，提交时请把类名改成"Main"，可以通过所有测试用例
 
 import java.io.BufferedReader;
@@ -35,7 +36,7 @@ public class Code03_UniformGenerator {
 			int mod = (int) in.nval;
 			out.print(String.format("%10d", step) + String.format("%10d", mod) + "    ");
 			out.println(gcd(step, mod) == 1 ? "Good Choice" : "Bad Choice");
-			out.println(" ");
+			out.println();
 		}
 		out.flush();
 		out.close();

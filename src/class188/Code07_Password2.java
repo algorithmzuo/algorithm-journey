@@ -5,7 +5,8 @@ package class188;
 // 密码有(10^n)个可能性，构造一个字符串，其中的连续子串包含所有可能的密码
 // 先保证字符串的长度最短，然后保证字典序尽量的小，返回这个字符串
 // 1 <= n <= 6
-// 测试链接 : http://poj.org/problem?id=1780
+// 测试链接 : https://www.luogu.com.cn/problem/SP1785
+// 测试链接 : https://www.spoj.com/problems/CODE/
 // 如下实现是C++的版本，C++版本和java版本逻辑完全一样
 // 提交如下代码，可以通过所有测试用例
 

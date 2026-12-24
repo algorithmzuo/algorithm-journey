@@ -1,6 +1,6 @@
 package class115;
 
-// 矩形周长并(洛谷测试)
+// 矩形周长并
 // 测试链接 : https://www.luogu.com.cn/problem/P1856
 // 请同学们务必参考如下代码中关于输入、输出的处理
 // 这是输入输出处理效率很高的写法
@@ -14,7 +14,7 @@ import java.io.PrintWriter;
 import java.io.StreamTokenizer;
 import java.util.Arrays;
 
-public class Code04_PerimeterSum1 {
+public class Code04_PerimeterSum {
 
 	public static int MAXN = 10001;
 

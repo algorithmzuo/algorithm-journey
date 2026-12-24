@@ -11,8 +11,8 @@ package class075;
 // m = 10
 // 那么在1~10范围上，只有钱数是3、6、9时，可以成功找零
 // 所以返回3表示有3种钱数可以找零成功
-// 测试链接 : http://poj.org/problem?id=1742
 // 测试链接 : https://www.luogu.com.cn/problem/P10973
+// 测试链接 : https://acm.hdu.edu.cn/showproblem.php?pid=2844
 // 请同学们务必参考如下代码中关于输入、输出的处理
 // 这是输入输出处理效率很高的写法
 // 提交以下的code，提交时请把类名改成"Main"，可以直接通过
@@ -66,6 +66,10 @@ public class Code05_MixedKnapsack {
 
 	// 直接提供空间压缩版
 	public static int compute() {
+		// 如果 m <= 0，表示没有钱
+		if (m <= 0) {
+			return 0;
+		}
 		Arrays.fill(dp, 1, m + 1, false);
 		dp[0] = true;
 		for (int i = 1; i <= n; i++) {

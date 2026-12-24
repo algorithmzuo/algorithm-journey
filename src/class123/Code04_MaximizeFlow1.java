@@ -4,7 +4,8 @@ package class123;
 // 给定一棵n个点的树，边的边权代表流量限制
 // 从边上流过的流量，不能超过流量限制
 // 现在想知道以某个节点做根时，流到所有叶节点的流量，最大是多少
-// 测试链接 : http://poj.org/problem?id=3585
+// 测试链接 : https://www.luogu.com.cn/problem/P10974
+// 测试链接 : https://ac.nowcoder.com/acm/problem/51180
 // 提交以下的code，提交时请把类名改成"Main"
 // C++这么写能通过，java会因为递归层数太多而爆栈
 // java能通过的写法参考本节课Code04_MaximizeFlow2文件
@@ -83,8 +84,18 @@ public class Code04_MaximizeFlow1 {
 				if (degree[u] == 1) {
 					dp[v] = flow[v] + weight[e];
 				} else {
-					// uOut : u流向外的流量
-					int uOut = dp[u] - Math.min(flow[v], weight[e]);
+					// uv，表示u -> v方向的最大流量
+					// 如果v是叶节点，边容量就是最大流量
+					// 如果v不是叶节点，边容量、v能向子树流出的量，两者取最小值
+					int uv;
+					if (degree[v] == 1) {
+						uv = weight[e];
+					} else {
+						uv = Math.min(flow[v], weight[e]);
+					}
+					// uOut，表示u流向v子树之外的最大流量
+					// 总流量 - 流向v子树的流量
+					int uOut = dp[u] - uv;
 					dp[v] = flow[v] + Math.min(uOut, weight[e]);
 				}
 				dfs2(v, u);

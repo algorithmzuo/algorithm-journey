@@ -4,7 +4,7 @@ package class138;
 // 思路是不变的，二分的写法多种多样
 // 代码中打注释的位置，就是更简单的二分逻辑，其他代码没有变化
 // 测试链接 : https://www.luogu.com.cn/problem/P10505
-// 测试链接 : http://poj.org/problem?id=2976
+// 测试链接 : https://ac.nowcoder.com/acm/problem/51093
 // 提交以下的code，提交时请把类名改成"Main"，可以通过所有测试用例
 
 import java.io.BufferedReader;

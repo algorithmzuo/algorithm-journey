@@ -5,7 +5,7 @@ package class147;
 // 返回排列的方法数，答案对 1000000 取模
 // 1 <= n <= 1000
 // 测试链接 : https://www.luogu.com.cn/problem/SP7897
-// 测试链接 : https://www.spoj.com/problems/SKYLINE
+// 测试链接 : https://www.spoj.com/problems/SKYLINE/
 // 提交以下的code，提交时请把类名改成"Main"，可以通过所有测试用例
 
 import java.io.BufferedReader;

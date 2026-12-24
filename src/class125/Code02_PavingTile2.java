@@ -5,7 +5,8 @@ package class125;
 // 有无限多的1*2规格的瓷砖，目标是严丝合缝的铺满所有的空白区域
 // 返回有多少种铺满的方法
 // 1 <= n, m <= 11
-// 测试链接 : http://poj.org/problem?id=2411
+// 测试链接 : https://www.luogu.com.cn/problem/P10975
+// 测试链接 : https://ac.nowcoder.com/acm/problem/51189
 // 提交以下的code，提交时请把类名改成"Main"，可以通过所有用例
 
 import java.io.BufferedReader;

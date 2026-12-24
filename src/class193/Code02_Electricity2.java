@@ -6,7 +6,7 @@ package class193;
 // 1 <= n <= 10^4
 // 1 <= m <= 2 * 10^4
 // 测试链接 : https://loj.ac/p/10103
-// 测试链接 : http://poj.org/problem?id=2117
+// 测试链接 : https://qoj.ac/problem/14684
 // 如下实现是C++的版本，C++版本和java版本逻辑完全一样
 // 提交如下代码，可以通过所有测试用例
 

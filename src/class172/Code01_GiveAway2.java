@@ -8,7 +8,7 @@ package class172;
 // 1 <= m <= 10^5
 // 1 <= 数组中的值 <= 10^9
 // 测试链接 : https://www.luogu.com.cn/problem/SP18185
-// 测试链接 : https://www.spoj.com/problems/GIVEAWAY
+// 测试链接 : https://www.spoj.com/problems/GIVEAWAY/
 // 如下实现是C++的版本，C++版本和java版本逻辑完全一样
 // 提交如下代码，可以通过所有测试用例
 

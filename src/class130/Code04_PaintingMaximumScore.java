@@ -10,7 +10,8 @@ package class130;
 // 1 <= n <= 16000
 // 1 <= m <= 100
 // 1 <= pi <= 10000
-// 测试链接 : http://poj.org/problem?id=1821
+// 测试链接 : https://www.luogu.com.cn/problem/P10978
+// 测试链接 : https://ac.nowcoder.com/acm/contest/1049/A
 // 提交以下的code，提交时请把类名改成"Main"，可以通过所有用例
 
 import java.io.BufferedReader;

@@ -12,7 +12,9 @@ package class135;
 // 如果记录无法确定每种工具的制作天数，打印"Multiple solutions."
 // 如果记录能够确定每种工具的制作天数，打印所有结果
 // 1 <= n、m <= 300
-// 测试链接 : http://poj.org/problem?id=2947
+// 测试链接 : https://www.luogu.com.cn/problem/SP2883
+// 测试链接 : https://www.spoj.com/problems/WIDGET/
+// 测试链接 : https://ac.nowcoder.com/acm/problem/51080
 // 提交以下的code，提交时请把类名改成"Main"，可以通过所有测试用例
 
 import java.io.BufferedReader;

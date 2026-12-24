@@ -6,8 +6,10 @@ package class111;
 // 每张海报都给出张贴位置(xi, yi)，表示第i张海报从墙的左边界xi一直延伸到右边界yi
 // 有可能发生后面的海报把前面的海报完全覆盖，导致看不到的情况
 // 当所有海报贴完，返回能看到海报的数量，哪怕只漏出一点的海报都算
-// 1 <= n <= 10^5，1 <= xi、yi <= 10^7
-// 测试链接 : http://poj.org/problem?id=2528
+// 1 <= n <= 4 * 10^4
+// 1 <= xi < yi <= 10^7
+// 测试链接 : https://www.luogu.com.cn/problem/SP138
+// 测试链接 : https://www.spoj.com/problems/POSTERS/
 // 请同学们务必参考如下代码中关于输入、输出的处理
 // 这是输入输出处理效率很高的写法
 // 提交以下的code，提交时请把类名改成"Main"，可以直接通过
@@ -22,7 +24,7 @@ import java.util.Arrays;
 
 public class Code05_Posters2 {
 
-	public static int MAXN = 10001;
+	public static int MAXN = 50001;
 
 	public static int[] pl = new int[MAXN];
 
@@ -30,9 +32,9 @@ public class Code05_Posters2 {
 
 	public static int[] num = new int[MAXN << 2];
 
-	// 线段树的某个范围上是否被设置成了统一的海报
-	// 如果poster[i] != 0，poster[i]表示统一海报的编号
-	// 如果poster[i] == 0，表示该范围上没有海报或者海报编号没统一
+	// poster[i]表示线段树当前节点的懒标记
+	// 如果poster[i] != 0，表示整个范围都被该编号的海报覆盖
+	// 如果poster[i] == 0，表示当前节点没有赋值标记
 	public static int[] poster = new int[MAXN << 4];
 
 	// 某种海报编号是否已经被统计过了
