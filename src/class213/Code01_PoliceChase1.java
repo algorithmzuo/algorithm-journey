@@ -108,19 +108,14 @@ public class Code01_PoliceChase1 {
 			addEdge(u, v, 0);
 		}
 		out.println(maxflow(1, n));
-		// 最后一次bfs，在残量网络中从源点出发，能到达的点是源点阵营，其余点是汇点阵营
-		for (int u = 1; u <= n; u++) {
-			if (dis[u] != n) {
-				for (int e = head[u]; e > 0; e = nxt[e]) {
-					int v = to[e];
-					// 只关心正向边，反向边忽略
-					// dis[u] != n，说明源点能到u
-					// dis[v] == n，说明源点不能到v
-					// 那么当前的边被割掉了
-					if ((e & 1) == 0 && dis[v] == n) {
-						out.println(u + " " + v);
-					}
-				}
+		// 最后一次bfs，在最终的残量网络中，确定每个点的阵营
+		// 枚举每条正向边 u -> v，如果u属于源点阵营，v属于汇点阵营
+		// 那么这条边属于当前找到的最小割
+		for (int e = 2; e <= cntg; e += 2) {
+			int u = to[e ^ 1];
+			int v = to[e];
+			if (dis[u] != n && dis[v] == n) {
+				out.println(u + " " + v);
 			}
 		}
 		out.flush();

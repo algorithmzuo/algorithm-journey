@@ -109,14 +109,11 @@ package class213;
 //            addEdge(u, v, 0);
 //        }
 //        maxflow(1, 2);
-//        for (int u = 1; u <= n; u++) {
-//            if (dis[u] != n) {
-//                for (int e = head[u]; e > 0; e = nxt[e]) {
-//                    int v = to[e];
-//                    if ((e & 1) == 0 && dis[v] == n) {
-//                        cout << u << ' ' << v << '\n';
-//                    }
-//                }
+//        for (int e = 2; e <= cntg; e += 2) {
+//            int u = to[e ^ 1];
+//            int v = to[e];
+//            if (dis[u] != n && dis[v] == n) {
+//                cout << u << ' ' << v << '\n';
 //            }
 //        }
 //        cout << '\n';

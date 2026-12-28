@@ -113,21 +113,13 @@ public class Code02_Sabotage1 {
 				addEdge(v, u, w);
 				addEdge(u, v, 0);
 			}
-			// 1号点是源点，2号点是汇点
+			// 注意，1号点是源点，2号点是汇点
 			maxflow(1, 2);
-			// 最后一次bfs，在残量网络中从源点出发，能到达的点是源点阵营，其余点是汇点阵营
-			for (int u = 1; u <= n; u++) {
-				if (dis[u] != n) {
-					for (int e = head[u]; e > 0; e = nxt[e]) {
-						int v = to[e];
-						// 只关心正向边，反向边忽略
-						// dis[u] != n，说明源点能到u
-						// dis[v] == n，说明源点不能到v
-						// 那么当前的边被割掉了
-						if ((e & 1) == 0 && dis[v] == n) {
-							out.println(u + " " + v);
-						}
-					}
+			for (int e = 2; e <= cntg; e += 2) {
+				int u = to[e ^ 1];
+				int v = to[e];
+				if (dis[u] != n && dis[v] == n) {
+					out.println(u + " " + v);
 				}
 			}
 			out.println();
