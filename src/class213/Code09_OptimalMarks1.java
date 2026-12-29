@@ -29,8 +29,8 @@ public class Code09_OptimalMarks1 {
 	public static int[] a = new int[MAXM];
 	public static int[] b = new int[MAXM];
 
-	// val[i]表示一开始给定的点权，-1表示没有给定
-	public static int[] val = new int[MAXN];
+	// init[i]表示初始给定的点权，-1表示没有给定
+	public static int[] init = new int[MAXN];
 
 	// ans[i]表示最终确定的点权
 	public static int[] ans = new int[MAXN];
@@ -118,8 +118,8 @@ public class Code09_OptimalMarks1 {
 			// 汇点侧表示当前位为0
 			// 给定点权的点不能更改阵营
 			for (int i = 1; i <= p; i++) {
-				if (val[i] != -1) {
-					if ((val[i] & curb) != 0) {
+				if (init[i] != -1) {
+					if ((init[i] & curb) != 0) {
 						addEdge(s, i, INF);
 						addEdge(i, s, 0);
 					} else {
@@ -129,7 +129,7 @@ public class Code09_OptimalMarks1 {
 				}
 			}
 			// 一条边的两个端点在当前位上不同，当前位才会对边权和贡献(1 << bit)
-			// 只需要让这样的边尽量少，两个方向都设置边，容量为1
+			// 只需要让这样的边尽量少，注意两个方向都连边
 			for (int i = 1; i <= m; i++) {
 				addEdge(a[i], b[i], 1);
 				addEdge(b[i], a[i], 0);
@@ -160,13 +160,13 @@ public class Code09_OptimalMarks1 {
 				b[i] = in.nextInt();
 			}
 			for (int i = 1; i <= p; i++) {
-				val[i] = -1;
+				init[i] = -1;
 				ans[i] = 0;
 			}
 			int k = in.nextInt();
 			for (int i = 1, u; i <= k; i++) {
 				u = in.nextInt();
-				val[u] = in.nextInt();
+				init[u] = in.nextInt();
 			}
 			compute();
 			for (int i = 1; i <= p; i++) {

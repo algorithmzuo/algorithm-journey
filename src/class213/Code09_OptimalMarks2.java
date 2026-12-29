@@ -26,7 +26,7 @@ package class213;
 //int a[MAXM];
 //int b[MAXM];
 //
-//int val[MAXN];
+//int init[MAXN];
 //int ans[MAXN];
 //
 //int head[MAXN];
@@ -108,8 +108,8 @@ package class213;
 //        }
 //        int curb = 1 << bit;
 //        for (int i = 1; i <= p; i++) {
-//            if (val[i] != -1) {
-//                if ((val[i] & curb) != 0) {
+//            if (init[i] != -1) {
+//                if ((init[i] & curb) != 0) {
 //                    addEdge(s, i, INF);
 //                    addEdge(i, s, 0);
 //                } else {
@@ -144,14 +144,14 @@ package class213;
 //            cin >> a[i] >> b[i];
 //        }
 //        for (int i = 1; i <= p; i++) {
-//            val[i] = -1;
+//            init[i] = -1;
 //            ans[i] = 0;
 //        }
 //        int k;
 //        cin >> k;
 //        for (int i = 1, u; i <= k; i++) {
 //            cin >> u;
-//            cin >> val[u];
+//            cin >> init[u];
 //        }
 //        compute();
 //        for (int i = 1; i <= p; i++) {
