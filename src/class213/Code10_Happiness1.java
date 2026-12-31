@@ -186,7 +186,7 @@ public class Code10_Happiness1 {
 				bothScience(u, v, w, t);
 			}
 		}
-		// 所有喜悦值之和 - 最小割(最小损失) = 能获得的最大喜悦值总和
+		// 收益上限 - 最小割(最小损失) = 能获得的最大喜悦值总和
 		out.println(sum - maxflow(s, t));
 		out.flush();
 		out.close();
