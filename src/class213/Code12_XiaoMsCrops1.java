@@ -147,6 +147,7 @@ public class Code12_XiaoMsCrops1 {
 				addEdge(y, u, 0);
 			}
 		}
+		// 收益上限 - 最小损失 = 能获得的最大收益
 		out.println(sum - maxflow(s, t));
 		out.flush();
 		out.close();
