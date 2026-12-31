@@ -1,17 +1,14 @@
 package class213;
 
-// 小M的作物，java版
-// 一共p种作物，每种作物都要选择耕地A或者耕地B
-// 给定每种作物在耕地A的收益，再给定每种作物在耕地B的收益
-// 然后给定m个组合，格式 k c d <k个作物的编号>，含义如下
-// 如果这k种作物都种在A，额外获得c的收益
-// 如果这k种作物都种在B，额外获得d的收益
-// 如果这k种作物没有种在一起，该组合没有额外收益
+// 圈地计划，java版
+// 土地划分成a行b列的区域，每个格子都要建成商业区或者工业区
+// 每个格子的上下左右都算相邻格子，给定三个a行b列的矩阵A、B、C
+// 对于格子(i, j)，建成商业区的收益为A[i][j]，建成工业区的收益为B[i][j]
+// 如果有k个相邻的格子和当前格子的类型不同，当前格子获得k * C[i][j]的额外收益
 // 打印能获得的最大收益总和
-// 1 <= k < p <= 1000
-// 1 <= m <= 1000
-// 0 <= 收益值 <= 1000
-// 测试链接 : https://www.luogu.com.cn/problem/P1361
+// 1 <= a, b <= 10
+// 0 <= A[i][j]、B[i][j]、C[i][j] <= 1000
+// 测试链接 : https://www.luogu.com.cn/problem/P1935
 // 提交以下的code，提交时请把类名改成"Main"，可以通过所有测试用例
 
 import java.io.IOException;
@@ -19,12 +16,14 @@ import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 
-public class Code12_XiaoMsCrops1 {
+public class Code12_LandPlan1 {
 
-	public static int MAXN = 5001;
-	public static int MAXM = 3000001;
+	public static int MAXN = 201;
+	public static int MAXM = 1001;
 	public static int INF = 1 << 30;
-	public static int p, m, n;
+	public static int a, b, n;
+
+	public static int[] C = new int[MAXN];
 
 	public static int[] head = new int[MAXN];
 	public static int[] nxt = new int[MAXM << 1];
@@ -97,54 +96,77 @@ public class Code12_XiaoMsCrops1 {
 	public static void main(String[] args) throws IOException {
 		FastReader in = new FastReader(System.in);
 		PrintWriter out = new PrintWriter(new OutputStreamWriter(System.out));
-		p = in.nextInt();
-		n = p;
+		a = in.nextInt();
+		b = in.nextInt();
+		n = a * b;
 		int s = ++n;
 		int t = ++n;
 		cntg = 1;
 		int sum = 0;
-		// 源点阵营表示种在A，汇点阵营表示种在B
-		// 如果作物i种在B，割掉源点到i的边，损失为w
-		for (int i = 1, w; i <= p; i++) {
-			w = in.nextInt();
-			sum += w;
-			addEdge(s, i, w);
-			addEdge(i, s, 0);
+		// i + j为偶数的格子为偶数组，i + j为奇数的格子为奇数组
+		// 按照以上的分组策略，相邻的格子一定属于不同的组
+		// 偶数组的格子在源点阵营表示商业区，在汇点阵营表示工业区
+		// 奇数组的格子在源点阵营表示工业区，在汇点阵营表示商业区
+		// 如果相邻的格子在同一阵营，那么建造的类型一定不同
+		// 第一个矩阵，每个格子建成商业区的收益
+		for (int i = 1, u, w; i <= a; i++) {
+			for (int j = 1; j <= b; j++) {
+				u = (i - 1) * b + j;
+				w = in.nextInt();
+				sum += w;
+				if (((i + j) & 1) == 0) {
+					addEdge(s, u, w);
+					addEdge(u, s, 0);
+				} else {
+					addEdge(u, t, w);
+					addEdge(t, u, 0);
+				}
+			}
 		}
-		// 如果作物i种在A，割掉i到汇点的边，损失为w
-		for (int i = 1, w; i <= p; i++) {
-			w = in.nextInt();
-			sum += w;
-			addEdge(i, t, w);
-			addEdge(t, i, 0);
+		// 第二个矩阵，每个格子建成工业区的收益
+		for (int i = 1, u, w; i <= a; i++) {
+			for (int j = 1; j <= b; j++) {
+				u = (i - 1) * b + j;
+				w = in.nextInt();
+				sum += w;
+				if (((i + j) & 1) == 0) {
+					addEdge(u, t, w);
+					addEdge(t, u, 0);
+				} else {
+					addEdge(s, u, w);
+					addEdge(u, s, 0);
+				}
+			}
 		}
-		m = in.nextInt();
-		for (int i = 1, k, c, d, x, y; i <= m; i++) {
-			k = in.nextInt();
-			c = in.nextInt();
-			d = in.nextInt();
-			sum += c + d;
-			// 建立两个辅助点，x负责都种在A的额外收益，y负责都种在B的额外收益
-			x = ++n;
-			y = ++n;
-			addEdge(s, x, c);
-			addEdge(x, s, 0);
-			addEdge(y, t, d);
-			addEdge(t, y, 0);
-			for (int j = 1, u; j <= k; j++) {
-				u = in.nextInt();
-				// 源点到x已经连边，x到该组合的每个点，都连容量为INF的边
-				// 最小割不会切掉容量为INF的边
-				// 所以只要有一种作物属于汇点阵营，x就一定属于汇点阵营
-				// 此时s到x的边被割掉，只损失一次c
-				addEdge(x, u, INF);
-				addEdge(u, x, 0);
-				// y到汇点已经连边，该组合的每个点到y，都连容量为INF的边
-				// 最小割不会切掉容量为INF的边
-				// 所以只要有一种作物属于源点阵营，y就一定属于源点阵营
-				// 此时y到t的边被割掉，只损失一次d
-				addEdge(u, y, INF);
-				addEdge(y, u, 0);
+		// 第三个矩阵，读入每个格子的C值，计算每对相邻格子的额外收益
+		// 如果相邻格子u和v的建造类型不同，u获得C[u]，v获得C[v]
+		// 所以这对相邻格子获得的额外收益为w = C[u] + C[v]
+		// 两个方向都建容量为w的有向边
+		// 如果相邻格子属于不同阵营，说明实际建造类型相同
+		// 此时只有源点阵营到汇点阵营的边计入割，恰好损失w
+		// 只枚举上方和左侧的格子，每对相邻格子只处理一次
+		for (int i = 1, u, v, w; i <= a; i++) {
+			for (int j = 1; j <= b; j++) {
+				u = (i - 1) * b + j;
+				C[u] = in.nextInt();
+				if (i > 1) {
+					v = u - b;
+					w = C[u] + C[v];
+					sum += w;
+					addEdge(u, v, w);
+					addEdge(v, u, 0);
+					addEdge(v, u, w);
+					addEdge(u, v, 0);
+				}
+				if (j > 1) {
+					v = u - 1;
+					w = C[u] + C[v];
+					sum += w;
+					addEdge(u, v, w);
+					addEdge(v, u, 0);
+					addEdge(v, u, w);
+					addEdge(u, v, 0);
+				}
 			}
 		}
 		// 收益上限 - 最小损失 = 能获得的最大收益

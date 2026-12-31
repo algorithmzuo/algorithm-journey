@@ -17,8 +17,8 @@ package class213;
 //
 //using namespace std;
 //
-//const int MAXN = 20001;
-//const int MAXM = 100001;
+//const int MAXN = 50001;
+//const int MAXM = 200001;
 //int INF = 1 << 30;
 //int a, b, n;
 //
@@ -91,17 +91,23 @@ package class213;
 //}
 //
 //void bothArt(int u, int v, int w, int s) {
-//    addEdge(s, u, w);
-//    addEdge(u, s, 0);
-//    addEdge(u, v, w);
-//    addEdge(v, u, 0);
+//    int x = ++n;
+//    addEdge(s, x, w);
+//    addEdge(x, s, 0);
+//    addEdge(x, u, INF);
+//    addEdge(u, x, 0);
+//    addEdge(x, v, INF);
+//    addEdge(v, x, 0);
 //}
 //
 //void bothScience(int u, int v, int w, int t) {
-//    addEdge(u, t, w);
-//    addEdge(t, u, 0);
-//    addEdge(v, u, w);
-//    addEdge(u, v, 0);
+//    int x = ++n;
+//    addEdge(x, t, w);
+//    addEdge(t, x, 0);
+//    addEdge(u, x, INF);
+//    addEdge(x, u, 0);
+//    addEdge(v, x, INF);
+//    addEdge(x, v, 0);
 //}
 //
 //int main() {
