@@ -16,8 +16,8 @@ package class213;
 //
 //using namespace std;
 //
-//const int MAXN = 201;
-//const int MAXM = 1001;
+//const int MAXN = 501;
+//const int MAXM = 2001;
 //int INF = 1 << 30;
 //int a, b, n;
 //
@@ -91,6 +91,23 @@ package class213;
 //    return flow;
 //}
 //
+//void link(int u, int v, int w, int s, int t) {
+//    int x = ++n;
+//    addEdge(s, x, w);
+//    addEdge(x, s, 0);
+//    addEdge(x, u, INF);
+//    addEdge(u, x, 0);
+//    addEdge(x, v, INF);
+//    addEdge(v, x, 0);
+//    int y = ++n;
+//    addEdge(y, t, w);
+//    addEdge(t, y, 0);
+//    addEdge(u, y, INF);
+//    addEdge(y, u, 0);
+//    addEdge(v, y, INF);
+//    addEdge(y, v, 0);
+//}
+//
 //int main() {
 //    ios::sync_with_stdio(false);
 //    cin.tie(nullptr);
@@ -135,20 +152,14 @@ package class213;
 //            if (i > 1) {
 //                v = u - b;
 //                w = C[u] + C[v];
-//                sum += w;
-//                addEdge(u, v, w);
-//                addEdge(v, u, 0);
-//                addEdge(v, u, w);
-//                addEdge(u, v, 0);
+//                sum += 2 * w;
+//                link(u, v, w, s, t);
 //            }
 //            if (j > 1) {
 //                v = u - 1;
 //                w = C[u] + C[v];
-//                sum += w;
-//                addEdge(u, v, w);
-//                addEdge(v, u, 0);
-//                addEdge(v, u, w);
-//                addEdge(u, v, 0);
+//                sum += 2 * w;
+//                link(u, v, w, s, t);
 //            }
 //        }
 //    }

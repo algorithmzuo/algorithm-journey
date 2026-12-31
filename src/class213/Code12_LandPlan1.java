@@ -18,8 +18,8 @@ import java.io.PrintWriter;
 
 public class Code12_LandPlan1 {
 
-	public static int MAXN = 201;
-	public static int MAXM = 1001;
+	public static int MAXN = 501;
+	public static int MAXM = 2001;
 	public static int INF = 1 << 30;
 	public static int a, b, n;
 
@@ -93,6 +93,26 @@ public class Code12_LandPlan1 {
 		return flow;
 	}
 
+	// u和v相邻
+	// 如果u和v不都在源点阵营，损失w的收益
+	// 如果u和v不都在汇点阵营，损失w的收益
+	public static void link(int u, int v, int w, int s, int t) {
+		int x = ++n;
+		addEdge(s, x, w);
+		addEdge(x, s, 0);
+		addEdge(x, u, INF);
+		addEdge(u, x, 0);
+		addEdge(x, v, INF);
+		addEdge(v, x, 0);
+		int y = ++n;
+		addEdge(y, t, w);
+		addEdge(t, y, 0);
+		addEdge(u, y, INF);
+		addEdge(y, u, 0);
+		addEdge(v, y, INF);
+		addEdge(y, v, 0);
+	}
+
 	public static void main(String[] args) throws IOException {
 		FastReader in = new FastReader(System.in);
 		PrintWriter out = new PrintWriter(new OutputStreamWriter(System.out));
@@ -141,9 +161,10 @@ public class Code12_LandPlan1 {
 		// 第三个矩阵，读入每个格子的C值，计算每对相邻格子的额外收益
 		// 如果相邻格子u和v的建造类型不同，u获得C[u]，v获得C[v]
 		// 所以这对相邻格子获得的额外收益为w = C[u] + C[v]
-		// 两个方向都建容量为w的有向边
-		// 如果相邻格子属于不同阵营，说明实际建造类型相同
-		// 此时只有源点阵营到汇点阵营的边计入割，恰好损失w
+		// u和v同在源点阵营的收益w，u和v同在汇点阵营的收益w，两份收益先都算上
+		// 实际情况是不可能都获得的，跑最小割的时候确定损失多少
+		// 如果属于相同阵营，实际建造类型不同，损失w，获得w
+		// 如果属于不同阵营，实际建造类型相同，损失2w，获得0
 		// 只枚举上方和左侧的格子，每对相邻格子只处理一次
 		for (int i = 1, u, v, w; i <= a; i++) {
 			for (int j = 1; j <= b; j++) {
@@ -152,20 +173,14 @@ public class Code12_LandPlan1 {
 				if (i > 1) {
 					v = u - b;
 					w = C[u] + C[v];
-					sum += w;
-					addEdge(u, v, w);
-					addEdge(v, u, 0);
-					addEdge(v, u, w);
-					addEdge(u, v, 0);
+					sum += 2 * w;
+					link(u, v, w, s, t);
 				}
 				if (j > 1) {
 					v = u - 1;
 					w = C[u] + C[v];
-					sum += w;
-					addEdge(u, v, w);
-					addEdge(v, u, 0);
-					addEdge(v, u, w);
-					addEdge(u, v, 0);
+					sum += 2 * w;
+					link(u, v, w, s, t);
 				}
 			}
 		}
