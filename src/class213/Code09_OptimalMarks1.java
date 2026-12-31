@@ -113,13 +113,10 @@ public class Code09_OptimalMarks1 {
 			for (int i = 1; i <= n; i++) {
 				head[i] = 0;
 			}
-			int curb = 1 << bit;
-			// 源点侧表示当前位为1
-			// 汇点侧表示当前位为0
-			// 给定点权的点不能更改阵营
+			// 源点侧表示当前位为1，汇点侧表示当前位为0，初始给定点权就不能改变阵营
 			for (int i = 1; i <= p; i++) {
 				if (init[i] != -1) {
-					if ((init[i] & curb) != 0) {
+					if ((init[i] & (1 << bit)) != 0) {
 						addEdge(s, i, INF);
 						addEdge(i, s, 0);
 					} else {
@@ -142,7 +139,7 @@ public class Code09_OptimalMarks1 {
 			// 只让这些点的当前位为1，就能在最小割的前提下，让这一位为1的点最少
 			for (int i = 1; i <= p; i++) {
 				if (dis[i] != n) {
-					ans[i] |= curb;
+					ans[i] |= 1 << bit;
 				}
 			}
 		}

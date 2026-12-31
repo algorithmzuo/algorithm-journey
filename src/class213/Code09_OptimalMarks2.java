@@ -106,10 +106,9 @@ package class213;
 //        for (int i = 1; i <= n; i++) {
 //            head[i] = 0;
 //        }
-//        int curb = 1 << bit;
 //        for (int i = 1; i <= p; i++) {
 //            if (init[i] != -1) {
-//                if ((init[i] & curb) != 0) {
+//                if ((init[i] & (1 << bit)) != 0) {
 //                    addEdge(s, i, INF);
 //                    addEdge(i, s, 0);
 //                } else {
@@ -127,7 +126,7 @@ package class213;
 //        maxflow(s, t);
 //        for (int i = 1; i <= p; i++) {
 //            if (dis[i] != n) {
-//                ans[i] |= curb;
+//                ans[i] |= 1 << bit;
 //            }
 //        }
 //    }
