@@ -184,7 +184,7 @@ public class Code12_LandPlan1 {
 				}
 			}
 		}
-		// 收益上限 - 最小损失 = 能获得的最大收益
+		// 收益上限 - 最小损失 = 最大收益
 		out.println(sum - maxflow(s, t));
 		out.flush();
 		out.close();

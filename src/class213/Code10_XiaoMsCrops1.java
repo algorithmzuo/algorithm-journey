@@ -103,14 +103,14 @@ public class Code10_XiaoMsCrops1 {
 		cntg = 1;
 		int sum = 0;
 		// 源点阵营表示种在A，汇点阵营表示种在B
-		// 如果作物i种在B，割掉源点到i的边，损失为w
+		// 先给出每种作物种在A的收益
 		for (int i = 1, w; i <= p; i++) {
 			w = in.nextInt();
 			sum += w;
 			addEdge(s, i, w);
 			addEdge(i, s, 0);
 		}
-		// 如果作物i种在A，割掉i到汇点的边，损失为w
+		// 再给出每种作物种在B的收益
 		for (int i = 1, w; i <= p; i++) {
 			w = in.nextInt();
 			sum += w;
@@ -123,9 +123,7 @@ public class Code10_XiaoMsCrops1 {
 			c = in.nextInt();
 			d = in.nextInt();
 			sum += c + d;
-			// 建立两个辅助点
-			// x负责都种在A的额外收益
-			// y负责都种在B的额外收益
+			// 建立两个虚点
 			x = ++n;
 			y = ++n;
 			addEdge(s, x, c);
@@ -140,7 +138,7 @@ public class Code10_XiaoMsCrops1 {
 				addEdge(y, u, 0);
 			}
 		}
-		// 收益上限 - 最小损失 = 能获得的最大收益
+		// 收益上限 - 最小损失 = 最大收益
 		out.println(sum - maxflow(s, t));
 		out.flush();
 		out.close();
