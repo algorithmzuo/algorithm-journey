@@ -105,13 +105,13 @@ public class Code11_Happiness1 {
 
 	// 共同选理科的连边
 	public static void bothScience(int u, int v, int w, int t) {
-		int x = ++n;
-		addEdge(x, t, w);
-		addEdge(t, x, 0);
-		addEdge(u, x, INF);
-		addEdge(x, u, 0);
-		addEdge(v, x, INF);
-		addEdge(x, v, 0);
+		int y = ++n;
+		addEdge(y, t, w);
+		addEdge(t, y, 0);
+		addEdge(u, y, INF);
+		addEdge(y, u, 0);
+		addEdge(v, y, INF);
+		addEdge(y, v, 0);
 	}
 
 	public static void main(String[] args) throws IOException {
