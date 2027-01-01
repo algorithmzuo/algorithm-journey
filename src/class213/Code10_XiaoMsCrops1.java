@@ -1,13 +1,12 @@
 package class213;
 
 // 小M的作物，java版
-// 一共p种作物，每种作物都要选择耕地A或者耕地B
+// 一共p种作物，每种作物都要选择耕种的土地，耕地A或者耕地B，二选一
 // 给定每种作物在耕地A的收益，再给定每种作物在耕地B的收益
-// 然后给定m个组合，格式 k c d <k个作物的编号>，含义如下
-// 如果这k种作物都种在A，额外获得c的收益
-// 如果这k种作物都种在B，额外获得d的收益
-// 如果这k种作物没有种在一起，该组合没有额外收益
-// 打印能获得的最大收益总和
+// 一共m个组合，格式为 k c d <k个作物的编号>，含义如下
+// 组合涉及k种作物，给出k个编号，都种在A的额外收益为c，都种在B的额外收益为d
+// 如果这k种作物没有都种在一起，那么该组合没有额外收益
+// 你来确定每种作物耕种在哪，打印能获得的最大收益总和
 // 1 <= k < p <= 1000
 // 1 <= m <= 1000
 // 0 <= 收益值 <= 1000
@@ -19,7 +18,7 @@ import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 
-public class Code11_XiaoMsCrops1 {
+public class Code10_XiaoMsCrops1 {
 
 	public static int MAXN = 5001;
 	public static int MAXM = 3000001;
